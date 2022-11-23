@@ -1,0 +1,19 @@
+#ifndef LISTE_MOT_H
+#define LISTE_MOT_H
+
+#include <string.h>
+#include <stdlib.h>
+
+typedef struct element_liste{
+	char *mot;
+	struct element_liste *next;
+}element_liste;
+
+typedef struct liste_mot{
+	element_liste *next;
+}liste_mot;
+
+char* ajout_mot(liste_mot *l, char *string);
+void free_liste(liste_mot *l);
+
+#endif
