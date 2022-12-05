@@ -2,6 +2,7 @@
 #define PARSE_FILE_H
 
 #include "arbre.h"
+#include "algos.h"
 #include <string.h>
 
 
@@ -12,13 +13,17 @@
 // 1 si impossible d'ouvrir le fichier
 // 2 si erreur rencontrée lors de la lecture
 
-void safe_exit(int status);
+void safe_exit(int status,Graphe *G);
 
 void handle_data(Options *o);
 
-void parse_csv(Options *o,int ligne);
+void parse_csv(Options *o);
 
-void load_data(Options *o);
+void load_data(Options *o,Graphe *g);
+
+void save_result(Options *o,Graphe *g);
+
+void clean_exit_on_sig(int n);
 
 
 #endif

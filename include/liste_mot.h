@@ -16,4 +16,8 @@ typedef struct liste_mot{
 char* ajout_mot(liste_mot *l, char *string);
 void free_liste(liste_mot *l);
 
+extern liste_mot DICO_GENRE;
+extern liste_mot DICO_LIBELLE;
+void free_dicos();
+
 #endif

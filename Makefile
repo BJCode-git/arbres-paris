@@ -1,22 +1,38 @@
-CFLAGS= -g -Wall -Werror
 
-liste_mot.o: 
-	gcc -c src/liste_mot.c -o object/liste_mot.o $(CFLAGS)
+CC=gcc
+LD=gcc
+BIN = exe
+SRCS=$(wildcard src/*.c)
+OBJS = $(SRCS:src/%.c=object/%.o)
+CFLAGS = -W -Wall -Werror -Wno-implicit-fallthrough
 
-parse_cmd.o:
-	gcc -c src/parse_cmd.c -o object/parse_cmd.o $(CFLAGS)
+all: $(BIN)
+$(BIN): $(OBJS)
+	$(CC) -o $@ main.c $(OBJS)
 
-arbre.o: 
-	gcc -c src/arbre.c -o object/arbre.o $(CFLAGS)
-
-parse_files.o: 
-	gcc -c src/parse_files.c -o object/parse_files.o $(CFLAGS)
-
-exe: parse_cmd.o liste_mot.o arbre.o parse_files.o
-	gcc object/parse_cmd.o object/liste_mot.o object/arbre.o object/parse_files.o main.c -o exe $(CFLAGS)
+object/%.o: src/%.c
+	$(CC) -o $@ -c $< $(CFLAGS)
 
 doc:
 	doxygen -g
 
 clean:
-	rm -f exe *.o object/*.o *.out
+	rm -f exe *.o object/*.o *.out data/*
+
+# CFLAGS= -g -Wall -Werror
+# liste_mot.o: 
+# 	gcc -c src/liste_mot.c -o object/liste_mot.o $(CFLAGS)
+
+# parse_cmd.o:
+# 	gcc -c src/parse_cmd.c -o object/parse_cmd.o $(CFLAGS)
+
+# arbre.o: 
+# 	gcc -c src/arbre.c -o object/arbre.o $(CFLAGS)
+
+# parse_files.o: 
+# 	gcc -c src/parse_files.c -o object/parse_files.o $(CFLAGS)
+
+# exe: parse_cmd.o liste_mot.o arbre.o parse_files.o
+# 	gcc object/parse_cmd.o object/liste_mot.o object/arbre.o object/parse_files.o main.c -o exe $(CFLAGS)
+
+

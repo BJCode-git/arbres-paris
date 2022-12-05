@@ -51,3 +51,12 @@ void free_liste(liste_mot *l){
 		return;
 	free_element(l->next);
 }
+
+
+liste_mot DICO_GENRE = {.next=NULL};
+liste_mot DICO_LIBELLE = {.next=NULL};
+
+void free_dicos(){
+	free_liste(&DICO_GENRE);
+	free_liste(&DICO_LIBELLE);
+}

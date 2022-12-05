@@ -4,6 +4,8 @@
 #include <stdio.h>
 #include <stdlib.h> 
 #include <string.h>
+#include <getopt.h>
+//#include <time.h> 
 
 typedef enum bool{
 	false = 0,
@@ -23,12 +25,13 @@ typedef struct Point{
 }Point;
 
 
-
 typedef struct Options{
 
 	Actions action;
+	int n_limite;
 	
-	char *base_de_donnees; 
+	char *base_de_donnees; // -i
+	char *fichier_binaire_sauvegarde; // -o 
 	char *fichier_sauvegarde_resultats; // -t
 	bool afficher_statistiques; // -s
 
@@ -38,11 +41,15 @@ typedef struct Options{
 	Point p_limite_1,p_limite_2;// -f
 
 }Options;
-
+// i:o:t:g:l:h:f:
 void init_Options(Options *o);
-void print_help(void); //--h ou -help
+void print_options(Options *o);
+
 void split_string(char **tab, char *s, char c);
+
+void print_help(void); //--h ou -help
 void parse_cmd(int argc, char **argv,Options *o);
+//void parse_cmd_bis(int argc, char **argv,Options *o);
 
 
 #endif
