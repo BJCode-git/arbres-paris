@@ -4,9 +4,9 @@
 #define max(a,b) a > b ? a : b
 
 
-
-	#include "parse_cmd.h"
-	#include "liste_mot.h"
+#include <math.h>	
+#include "parse_cmd.h"
+#include "liste_mot.h"
 
 
 //extern Graphe GRAPHE_ARBRES;

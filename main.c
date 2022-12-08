@@ -16,11 +16,12 @@ int main(int argc, char **argv){
 	signal((int) SIGSEGV,clean_exit_on_sig);
 
 	Options o;
+	Graphe G;
 	parse_cmd(argc,argv,&o);
 	print_options(&o);
-	handle_data(&o);
-	//parse_csv(&o,300000);
-	//load_data(&o);
+	handle_data(&o,&G);
+	
+	//affichage_graphique(&G);
 	
 	//free_dicos();
 	return 0;

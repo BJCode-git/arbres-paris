@@ -4,14 +4,14 @@ LD=gcc
 BIN = exe
 SRCS=$(wildcard src/*.c)
 OBJS = $(SRCS:src/%.c=object/%.o)
-CFLAGS = -W -Wall -Werror -Wno-implicit-fallthrough
+CFLAGS = -W -Wall  -Wno-implicit-fallthrough #-Werror
 
 all: $(BIN)
 $(BIN): $(OBJS)
-	$(CC) -o $@ main.c $(OBJS)
+	$(CC) -o $@ main.c $(OBJS) -g `pkg-config sdl2 --libs`
 
 object/%.o: src/%.c
-	$(CC) -o $@ -c $< $(CFLAGS)
+	$(CC) -o $@ -c $< $(CFLAGS) `pkg-config sdl2 --cflags`
 
 doc:
 	doxygen -g

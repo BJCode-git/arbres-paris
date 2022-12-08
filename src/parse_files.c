@@ -13,11 +13,12 @@ void safe_exit(int status,Graphe *G){
 void clean_exit_on_sig(__attribute_maybe_unused__ int n){
 	
 	//printf("ie arbre lu : %lu, sig : %i \n", ie_arbre_lu,n);
-	ERROR
+	//ERROR
+	fprintf(stderr,"\n \t  Arbre couvrant := nb_arbres_traites : %lu | indice_arbre_traite : %lu \n",nb_arbres_traites, indice_arbre_traite);
 	safe_exit(1,NULL);
 }
 
-void handle_data(Options *o){
+void handle_data(Options *o,Graphe *G){
 
 	switch (o->action){
 
@@ -29,19 +30,25 @@ void handle_data(Options *o){
 				break;
 
 		case trouve_poids_min :
+			if( o->n_limite != __INT_MAX__ )
+				initiate_Graphe(G,o->n_limite,o->n_limite -1);
+			else
+				initiate_Graphe(G,0,0);
+				
+			printf("\n Initialisation Graphe -> ok\n");
 
-			Graphe G;
-			initiate_Graphe(&G,o->n_limite,o->n_limite -1);
-			printf("\nInitialisation Graphe -> ok\n");
-			load_data(o,&G);
-			shrink_to_fit_sommets(&G);
-			printf("Data load-> ok\n");
+			load_data(o,G);
+			shrink_to_fit_sommets(G);
+			printf("Chargement des données -> ok\n");
+
 			printf("Recherche arbre couvrant ...\n");
-			arbre_couvrant(&G);
+			arbre_couvrant(G);
 			printf("arbre couvrant-> ok\n");
-			save_result(o,&G);
-			//print_Graphe(&G);
-			free_Graphe(&G);
+			
+			if(o->afficher_statistiques) shrink_to_fit_arcs(G);
+
+			save_result(o,G);
+			free_Graphe(G);
 
 		break;
 

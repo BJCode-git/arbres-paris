@@ -13,9 +13,12 @@
 // 1 si impossible d'ouvrir le fichier
 // 2 si erreur rencontrée lors de la lecture
 
+extern size_t nb_arbres_traites;
+extern size_t indice_arbre_traite;
+
 void safe_exit(int status,Graphe *G);
 
-void handle_data(Options *o);
+void handle_data(Options *o, Graphe *G);
 
 void parse_csv(Options *o);
 
