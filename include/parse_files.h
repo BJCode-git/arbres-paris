@@ -4,6 +4,7 @@
 #include "arbre.h"
 #include "algos.h"
 #include <string.h>
+#include <signal.h>
 
 
 //IDBASE;TYPE EMPLACEMENT;DOMANIALITE;ARRONDISSEMENT;COMPLEMENT ADRESSE;NUMERO;LIEU / ADRESSE;IDEMPLACEMENT;LIBELLE FRANCAIS;GENRE;ESPECE;VARIETE OUCULTIVAR;CIRCONFERENCE (cm);HAUTEUR (m);STADE DE DEVELOPPEMENT;REMARQUABLE;geo_point_2d
@@ -16,17 +17,17 @@
 extern size_t nb_arbres_traites;
 extern size_t indice_arbre_traite;
 
-void safe_exit(int status,Graphe *G);
+void safe_exit(int status,Options *o,Graphe *G);
 
 void handle_data(Options *o, Graphe *G);
 
 void parse_csv(Options *o);
 
-void load_data(Options *o,Graphe *g);
+void load_data(Options *o,Graphe *G);
 
-void save_result(Options *o,Graphe *g);
+void save_result(Options *o,Graphe *G);
 
-void clean_exit_on_sig(int n);
+void clean_exit_on_sig(int signum,Options *o,Graphe *G);
 
 
 #endif

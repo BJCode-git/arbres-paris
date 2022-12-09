@@ -4,22 +4,24 @@ __LINE__, __FILE__ );}
 
 //size_t 	ie_arbre_lu=0;
 
-void safe_exit(int status,Graphe *G){
+void safe_exit(int status,Options *o,Graphe *G){
 	free_dicos();
 	free_Graphe(G);
+	free_Options(o);
 	exit(status);
 }
 
-void clean_exit_on_sig(__attribute_maybe_unused__ int n){
+void clean_exit_on_sig(int signum, Options *o,Graphe *G){
 	
 	//printf("ie arbre lu : %lu, sig : %i \n", ie_arbre_lu,n);
 	//ERROR
+	fprintf(stderr,"\n Interruption programme : %s \n",strsignal(signum));
 	fprintf(stderr,"\n \t  Arbre couvrant := nb_arbres_traites : %lu | indice_arbre_traite : %lu \n",nb_arbres_traites, indice_arbre_traite);
-	safe_exit(1,NULL);
+	safe_exit(1,o,G);
 }
 
 void handle_data(Options *o,Graphe *G){
-
+	
 	switch (o->action){
 
 		case genere_et_trouve:
@@ -48,7 +50,7 @@ void handle_data(Options *o,Graphe *G){
 			if(o->afficher_statistiques) shrink_to_fit_arcs(G);
 
 			save_result(o,G);
-			free_Graphe(G);
+			//free_Graphe(G);
 
 		break;
 
@@ -86,12 +88,12 @@ void save_arbre(FILE *f, Arbre *a){
 void parse_csv(Options *o){
 
 	FILE *f = fopen(o->base_de_donnees,"r");
-	if(f==NULL) safe_exit(1,NULL);
+	if(f==NULL) safe_exit(1,o,NULL);
 	
 	FILE *save_file =fopen(o->fichier_binaire_sauvegarde,"wb");
 	if(save_file==NULL){
 		fclose(f);
-		safe_exit(1,NULL);
+		safe_exit(1,o,NULL);
 	}
 	
 	int error_occured=0;
@@ -179,7 +181,7 @@ void parse_csv(Options *o){
 
 	if(error_occured){
 		fprintf(stderr,"Erreur lors de la lecture du fichier, l'intégrité a été compromise à l'étape : %i, à la ligne : %i \n", pas_ok_etape,counter_l);
-		safe_exit(1,NULL);
+		safe_exit(1,o,NULL);
 	}
 
 	free_dicos();
@@ -251,7 +253,7 @@ void load_data(Options *o, /*__attribute__((unused))*/ Graphe *G){
 		f = fopen(o->fichier_binaire_sauvegarde,"rb");
 	if(f==NULL){
 		fprintf(stderr,"\n Impossible d'ouvrir le fichier ! \n");
-		safe_exit(1,G);
+		safe_exit(1,o,G);
 	}
 
 	//printf("Lecture Arbres ...\n");
@@ -295,7 +297,7 @@ void save_result(Options *o,Graphe *G){
 	FILE *f= fopen(o->fichier_sauvegarde_resultats,"w");
 	if(f==NULL){
 		fprintf(stderr,"\n Impossible d'ouvrir le fichier ! \n");
-		safe_exit(1,G);
+		safe_exit(1,o,G);
 	}
 
 	fprint_Graphe(f,G);

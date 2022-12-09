@@ -25,7 +25,7 @@ typedef struct Point{
 	double y;
 }Point;
 
-
+ 
 typedef struct Options{
 
 	Actions action;
@@ -34,6 +34,7 @@ typedef struct Options{
 	char *base_de_donnees; // -i
 	char *fichier_binaire_sauvegarde; // -o 
 	char *fichier_sauvegarde_resultats; // -t
+	char dynamically_allocated;
 	bool afficher_statistiques; // -s
 
 	char *genre; // -g
@@ -50,6 +51,8 @@ void split_string(char **tab, char *s, char c);
 
 void print_help(void); //--h ou -help
 void parse_cmd(int argc, char **argv,Options *o);
+
+void free_Options(Options *o);
 //void parse_cmd_bis(int argc, char **argv,Options *o);
 
 

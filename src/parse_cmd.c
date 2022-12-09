@@ -8,6 +8,7 @@ void init_Options(Options *o){
 	o->base_de_donnees = NULL; 
 	o->fichier_binaire_sauvegarde = NULL; // -o
 	o->fichier_sauvegarde_resultats=NULL; // -t
+	o->dynamically_allocated=0x0;
 	o->afficher_statistiques = false; // -s
 
 	o->genre =NULL; // -g
@@ -253,6 +254,10 @@ void parse_cmd(int argc, char **argv,Options *o){
 				print_help();
 		}
 	}
+	if(o->action==action_indefinie || o->base_de_donnees==NULL){
+		fprintf(stderr,"Veuillez indiquer une action et un fichier à exploiter ! \n");
+		print_help();
+	}
 
 	if(o->base_de_donnees!=NULL && o->fichier_binaire_sauvegarde==NULL && o->action!=trouve_poids_min){
 
@@ -265,14 +270,10 @@ void parse_cmd(int argc, char **argv,Options *o){
 		}
 
 		o->fichier_binaire_sauvegarde[k+5]='.';o->fichier_binaire_sauvegarde[k+6]='d';o->fichier_binaire_sauvegarde[k+7]='a';o->fichier_binaire_sauvegarde[k+8]='t';o->fichier_binaire_sauvegarde[k+9]='a';o->fichier_binaire_sauvegarde[k+10]='\0';
-		
+		o->dynamically_allocated+=1;
 	}
 
-	if(o->action==action_indefinie || o->base_de_donnees==NULL){
-		fprintf(stderr,"Veuillez indiquer une action et un fichier à exploiter ! \n");
-		print_help();
-	}
-
+	
 	if(o->base_de_donnees!=NULL && o->fichier_sauvegarde_resultats==NULL && o->action!=generer_fichier_binaire){
 		int k=0;
 		if(o->action==trouve_poids_min){
@@ -290,9 +291,9 @@ void parse_cmd(int argc, char **argv,Options *o){
 
 		o->fichier_sauvegarde_resultats[k]='.';o->fichier_sauvegarde_resultats[k+1]='r';o->fichier_sauvegarde_resultats[k+2]='e';o->fichier_sauvegarde_resultats[k+3]='s';
 		o->fichier_sauvegarde_resultats[k+4]='\0';
-	}
 
-	
+		o->dynamically_allocated+=2;
+	}
 	/*
 	if(o->fichier_binaire_sauvegarde==NULL && o->action!=trouve_poids_min){
 		time_t t = time(NULL);
@@ -300,6 +301,16 @@ void parse_cmd(int argc, char **argv,Options *o){
 		o->fichier_binaire_sauvegarde=malloc(100);
 		strftime( o->fichier_binaire_sauvegarde, 100,"data/%d-%m-%Y_%H_%M_%S.data", tm );
 	} */
+}
+
+void free_Options(Options *o){
+	if(o==NULL)
+		return;
+
+	if(o->dynamically_allocated & 0x1)
+		free(o->fichier_binaire_sauvegarde);
+	if(o->dynamically_allocated & 0x2)
+		free(o->fichier_sauvegarde_resultats);
 }
 
 /* Structure qui servait à définir les arguments attendu lorsque je parsais
