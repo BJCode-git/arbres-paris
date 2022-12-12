@@ -36,7 +36,7 @@ int main(int argc, char **argv){
 	print_options(&options);
 	handle_data(&options,&graphe);
 	
-	//affichage_graphique(&G);
+	affichage_graphique(&graphe);
 	
 	//free_dicos();
 	free_Graphe(&graphe);

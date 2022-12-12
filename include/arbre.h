@@ -2,6 +2,10 @@
 #define ARBRE_H
 #define min(a,b) a < b ? a : b
 #define max(a,b) a > b ? a : b
+#define DEMI_GRAND_AXE 6378137.0
+#define APLATISSEMENT 1/(298.257223563) 
+#define DEMI_PETIT_AXE 6356752.314245179497563967
+#define PREMIERE_EXCENTRICITE 0.081819190842622
 
 
 #include <math.h>	
