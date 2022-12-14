@@ -15,6 +15,8 @@ void clean_exit_on_sig(int signum, Options *o,Graphe *G){
 	
 	//printf("ie arbre lu : %lu, sig : %i \n", ie_arbre_lu,n);
 	//ERROR
+	printf("\033[0;0m");
+	fprintf(stderr,"\033[0;0m");
 	fprintf(stderr,"\n Interruption programme : %s \n",strsignal(signum));
 	fprintf(stderr,"\n \t  Arbre couvrant := nb_arbres_traites : %lu | indice_arbre_traite : %lu \n",nb_arbres_traites, indice_arbre_traite);
 	safe_exit(1,o,G);
@@ -30,6 +32,7 @@ void handle_data(Options *o,Graphe *G){
 			parse_csv(o);
 			if(o->action==generer_fichier_binaire)
 				break;
+			//free_dicos();
 
 		case trouve_poids_min :
 			if( o->n_limite != __INT_MAX__ )
@@ -45,6 +48,7 @@ void handle_data(Options *o,Graphe *G){
 
 			printf("Recherche arbre couvrant ...\n");
 			arbre_couvrant(G);
+			//arbre_couvrant_light_memory_(G);
 			printf("arbre couvrant-> ok\n");
 			
 			if(o->afficher_statistiques) shrink_to_fit_arcs(G);
@@ -101,7 +105,7 @@ void parse_csv(Options *o){
 	char *words[17];
 
 	fgets(ligne,350,f);// on lit la première ligne, on en fait rien, c'est juste l'organisation des données
-	size_t memory=0;
+	//size_t memory=0;
 
 	int counter_l=0;
 	int pas_ok_etape=0;
@@ -123,7 +127,7 @@ void parse_csv(Options *o){
 			pas_ok_etape=1;
 			break;
 		}
-		memory+=sizeof(a->idbase);
+		//memory+=sizeof(a->idbase);
 
 		a->circonferenceencm = strtoul( words[12], &end, 10 );
 		if(end==words[12]){
@@ -131,7 +135,7 @@ void parse_csv(Options *o){
 			pas_ok_etape=2;
 			break;
 		}
-		memory+=sizeof(a->circonferenceencm);
+		//memory+=sizeof(a->circonferenceencm);
 
 		a->hauteurenm = (unsigned char) strtoul( words[13], &end, 10 );
 		if(end==words[13]){
@@ -139,7 +143,7 @@ void parse_csv(Options *o){
 			pas_ok_etape=3;
 			break;
 		}
-		memory+=sizeof(a->hauteurenm);
+		//memory+=sizeof(a->hauteurenm);
 
 		char *str_points[2];
 		split_string(str_points,words[16],',');
@@ -158,26 +162,32 @@ void parse_csv(Options *o){
 			pas_ok_etape=5;
 			break;
 		}
-		memory+=sizeof(a->position);
+		//memory+=sizeof(a->position);
 
-		a->libellefrancais = ajout_mot(&DICO_LIBELLE,words[8]);
-		memory+=sizeof(char)*(strlen(words[8])+1);
+		//ajout_mot(&DICO_LIBELLE,words[8]);
+		a->libellefrancais = malloc(strlen(words[8])+1);
+		strcpy(a->libellefrancais,words[8]);
+		//memory+=sizeof(char)*(strlen(words[8])+1);
 
-		a->genre = ajout_mot(&DICO_GENRE,words[9]);
-		memory+=sizeof(char)*(strlen(words[9])+1);
+		//a->genre = ajout_mot(&DICO_GENRE,words[9]);
+		a->genre = malloc(strlen(words[9])+1);
+		strcpy(a->genre,words[9]);
+		//memory+=sizeof(char)*(strlen(words[9])+1);
 
 		//if(counter_l%50000==0)
 			//fprint_arbre(stdout,a);
 			//fprintf(stdout,"\n");
 		
 		save_arbre(save_file,a);
+		free(a->libellefrancais);
+		free(a->genre);
 		free(a);
 		//fprint_arbre(stdout,&a);
 	}
 
 	fclose(f);
 	fclose(save_file);
-	fprintf(stdout,"Memory = %lu \n",memory);
+	//fprintf(stdout,"Memory = %lu \n",memory);
 
 	if(error_occured){
 		fprintf(stderr,"Erreur lors de la lecture du fichier, l'intégrité a été compromise à l'étape : %i, à la ligne : %i \n", pas_ok_etape,counter_l);

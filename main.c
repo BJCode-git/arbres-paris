@@ -16,6 +16,7 @@
 
 	#include "include/parse_cmd.h"
 	#include "include/parse_files.h"
+	#include "include/SDL.h"
 
 Options options;
 Graphe graphe;
@@ -27,18 +28,19 @@ void interrupt_handler(int signum){
 int main(int argc, char **argv){
 	
 
-	SIGNAL((int) SIGSEGV,interrupt_handler);
+	//SIGNAL((int) SIGSEGV,interrupt_handler);
 	SIGNAL((int) SIGINT,interrupt_handler);
 
 	
 	
 	parse_cmd(argc,argv,&options);
-	print_options(&options);
+	//print_options(&options);
 	handle_data(&options,&graphe);
 	
 	affichage_graphique(&graphe);
 	
 	//free_dicos();
 	free_Graphe(&graphe);
+	free_Options(&options);
 	return 0;
 }

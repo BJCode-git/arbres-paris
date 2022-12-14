@@ -66,9 +66,6 @@ l'option -h HAUTEUR p
 	exit(EXIT_SUCCESS);
 }
 
-
-
-
 // fonction qui va servir à découper une chaine en plusieurs (utilisée pour récupérer les points)
 void split_string(char **tab, char *s, char c){
 	int j=0;

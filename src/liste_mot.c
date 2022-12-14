@@ -1,5 +1,8 @@
 #include "../include/liste_mot.h"
 
+liste_mot DICO_GENRE = {.next=NULL};
+liste_mot DICO_LIBELLE = {.next=NULL};
+
 char* ajout_mot(liste_mot *l, char *s){
 
 		if(l==NULL || s==NULL)
@@ -50,11 +53,9 @@ void free_liste(liste_mot *l){
 	if(l==NULL)
 		return;
 	free_element(l->next);
+	l->next=NULL;
 }
 
-
-liste_mot DICO_GENRE = {.next=NULL};
-liste_mot DICO_LIBELLE = {.next=NULL};
 
 void free_dicos(){
 	free_liste(&DICO_GENRE);

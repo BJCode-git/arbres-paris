@@ -1,9 +1,6 @@
 #include "../include/arbre.h"
 
 
-
-
-
 void fprint_arbre(FILE *f, Arbre *a){
 	fprintf(f,"\t id : %i \n", a->idbase);
 	fprintf(f,"\t libelle : %s \n", a->libellefrancais);
