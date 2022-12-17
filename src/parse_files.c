@@ -47,7 +47,8 @@ void handle_data(Options *o,Graphe *G){
 			printf("Chargement des données -> ok\n");
 
 			printf("Recherche arbre couvrant ...\n");
-			arbre_couvrant(G);
+			//arbre_couvrant(G);
+			arbre_couvrant_heavy_memory(G);
 			//arbre_couvrant_light_memory_(G);
 			printf("arbre couvrant-> ok\n");
 			
