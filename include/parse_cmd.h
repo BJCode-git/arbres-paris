@@ -5,12 +5,11 @@
 #include <stdlib.h> 
 #include <string.h>
 #include <getopt.h>
-#include <math.h>
 //#include <time.h> 
 
 typedef enum bool{
 	false = 0,
-	true
+	true =1
 }bool;
 
 typedef enum Actions{
@@ -35,6 +34,7 @@ typedef struct Options{
 	char *fichier_binaire_sauvegarde; // -o 
 	char *fichier_sauvegarde_resultats; // -t
 	char dynamically_allocated;
+	FILE *f,*f2;
 	bool afficher_statistiques; // -s
 
 	char *genre; // -g

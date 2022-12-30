@@ -1,9 +1,13 @@
 #ifndef PARSE_FILE_H
 #define PARSE_FILE_H
 
+#include <SDL2/SDL.h>
+#include <string.h>
+
 #include "arbre.h"
 #include "algos.h"
-#include <string.h>
+#include "signal_handler.h"
+
 
 
 //IDBASE;TYPE EMPLACEMENT;DOMANIALITE;ARRONDISSEMENT;COMPLEMENT ADRESSE;NUMERO;LIEU / ADRESSE;IDEMPLACEMENT;LIBELLE FRANCAIS;GENRE;ESPECE;VARIETE OUCULTIVAR;CIRCONFERENCE (cm);HAUTEUR (m);STADE DE DEVELOPPEMENT;REMARQUABLE;geo_point_2d

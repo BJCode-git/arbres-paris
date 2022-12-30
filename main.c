@@ -5,12 +5,18 @@
 #include <stdlib.h>
 #include <signal.h>
 #include <unistd.h>
-#define SIGNAL(signum, handler){\
-  if(signal((signum), (handler)) == SIG_ERR) {\
+
+
+/* #define SIGACTION(signum, handler){\
+	struct sigaction action; \
+	sigemptyset(&action.sa_mask); \
+	action.sa_flags = 0; \
+	action.sa_handler = handler; \
+  if(sigaction( signum, &action,NULL) == SIG_ERR) {\
     perror("Tentative de récupération de l'erreur échouée \n");\
     exit(2);\
   }\
-} 
+}  */
  
 /* Personnal headers */
 
@@ -20,24 +26,36 @@
 
 Options options;
 Graphe graphe;
+MainWindow w;
 
 void interrupt_handler(int signum){
 	clean_exit_on_sig(signum,&options,&graphe);
+	quitter_affichage(&w);
 }
 
+
 int main(int argc, char **argv){
+	struct sigaction action;
+	//bzero(&action, sizeof(action));
+	sigemptyset(&action.sa_mask); 
+	action.sa_flags = 0;
+	action.sa_handler = &interrupt_handler;
 	
+	set_default_handler(&action);
+	//sigaction((int) SIGINT, &action,NULL);
 
-	//SIGNAL((int) SIGSEGV,interrupt_handler);
-	SIGNAL((int) SIGINT,interrupt_handler);
-
-	
 	
 	parse_cmd(argc,argv,&options);
 	//print_options(&options);
 	handle_data(&options,&graphe);
 	
-	affichage_graphique(&graphe);
+	if(options.action==trouve_poids_min || options.action == genere_et_trouve){
+		MainWindowConstructor(&w);
+		affichage_graphique(&w,&graphe);
+		quitter_affichage(&w);
+
+	}
+	
 	
 	//free_dicos();
 	free_Graphe(&graphe);

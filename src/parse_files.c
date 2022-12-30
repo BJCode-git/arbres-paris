@@ -5,9 +5,19 @@ __LINE__, __FILE__ );}
 //size_t 	ie_arbre_lu=0;
 
 void safe_exit(int status,Options *o,Graphe *G){
-	free_dicos();
+
+	if(o->f!=NULL)
+		fclose(o->f);
+	if(o->f2!=NULL)
+		fclose(o->f2);
+
+	if(o->action != trouve_poids_min)
+		remove(o->fichier_binaire_sauvegarde);
+
+	//free_dicos();
 	free_Graphe(G);
 	free_Options(o);
+
 	exit(status);
 }
 
@@ -29,10 +39,12 @@ void handle_data(Options *o,Graphe *G){
 		case genere_et_trouve:
 
 		case generer_fichier_binaire :
+			printf("\n Parse csv ...\n");
 			parse_csv(o);
+			printf("\t -> ok\n");
 			if(o->action==generer_fichier_binaire)
 				break;
-			//free_dicos();
+			////free_dicos();
 
 		case trouve_poids_min :
 			if( o->n_limite != __INT_MAX__ )
@@ -44,15 +56,28 @@ void handle_data(Options *o,Graphe *G){
 
 			load_data(o,G);
 			shrink_to_fit_sommets(G);
+
 			printf("Chargement des données -> ok\n");
 
 			printf("Recherche arbre couvrant ...\n");
 			//arbre_couvrant(G);
-			arbre_couvrant_heavy_memory(G,o->distance_limite);
+			if(arbre_couvrant_heavy_memory(G,o->distance_limite))
+				clean_exit_on_sig(SIGINT,o,G);
+			
 			//arbre_couvrant_light_memory_(G);
 			printf("arbre couvrant-> ok\n");
+
 			
-			if(o->afficher_statistiques) shrink_to_fit_arcs(G);
+			if (est_connexe(G))
+				printf("G est connexe \n");
+			else{
+				printf("G n'est pas connexe \n");
+				extrait_plus_grande_composante_connexe(G);
+			}
+			
+			if(o->afficher_statistiques){
+				shrink_to_fit_arcs(G);
+			}
 
 			save_result(o,G);
 			//free_Graphe(G);
@@ -92,12 +117,15 @@ void save_arbre(FILE *f, Arbre *a){
 
 void parse_csv(Options *o){
 
-	FILE *f = fopen(o->base_de_donnees,"r");
-	if(f==NULL) safe_exit(1,o,NULL);
+	//FILE *f = fopen(o->base_de_donnees,"r");
+	o->f = fopen(o->base_de_donnees,"r");
+	if(o->f==NULL) safe_exit(1,o,NULL);
 	
-	FILE *save_file =fopen(o->fichier_binaire_sauvegarde,"wb");
-	if(save_file==NULL){
-		fclose(f);
+	//FILE *save_file = fopen(o->fichier_binaire_sauvegarde,"wb");
+	o->f2 = fopen(o->fichier_binaire_sauvegarde,"wb");
+	if(o->f2==NULL){
+		fclose(o->f);
+		o->f = NULL;
 		safe_exit(1,o,NULL);
 	}
 	
@@ -105,21 +133,21 @@ void parse_csv(Options *o){
 	char ligne[350];
 	char *words[17];
 
-	fgets(ligne,350,f);// on lit la première ligne, on en fait rien, c'est juste l'organisation des données
-	//size_t memory=0;
+	fgets(ligne,349,o->f);// on lit la première ligne, on en fait rien, c'est juste l'organisation des données
 
 	int counter_l=0;
 	int pas_ok_etape=0;
 
-	while (!feof(f) && counter_l <= o->n_limite)
+	ignore_temporairement_signal(SIGINT);
+
+	while (!feof(o->f) && counter_l <= o->n_limite && !is_signal_blocked(SIGINT))
 	{
 		counter_l++;
-		fgets(ligne,350,f);
-		//fprintf(stdout,"%s\n",ligne);
+		fgets(ligne,349,o->f);
 		split_string(words, ligne,';');
 		
 
-		Arbre *a =malloc(sizeof(Arbre));//={}.;
+		Arbre *a = (Arbre *) malloc(sizeof(Arbre));//={}.;
 		char *end= words[1];
 
         a->idbase = strtol( words[0], &end, 10 );
@@ -128,7 +156,6 @@ void parse_csv(Options *o){
 			pas_ok_etape=1;
 			break;
 		}
-		//memory+=sizeof(a->idbase);
 
 		a->circonferenceencm = strtoul( words[12], &end, 10 );
 		if(end==words[12]){
@@ -136,7 +163,6 @@ void parse_csv(Options *o){
 			pas_ok_etape=2;
 			break;
 		}
-		//memory+=sizeof(a->circonferenceencm);
 
 		a->hauteurenm = (unsigned char) strtoul( words[13], &end, 10 );
 		if(end==words[13]){
@@ -144,14 +170,12 @@ void parse_csv(Options *o){
 			pas_ok_etape=3;
 			break;
 		}
-		//memory+=sizeof(a->hauteurenm);
 
 		char *str_points[2];
 		split_string(str_points,words[16],',');
 
 		a->position.x = strtod( str_points[0], &end );
 		if(end==str_points[0]){
-			//printf("Pas un point : %s \n",str_points[0]);
 			error_occured++;
 			pas_ok_etape=4;
 			break;
@@ -163,31 +187,30 @@ void parse_csv(Options *o){
 			pas_ok_etape=5;
 			break;
 		}
-		//memory+=sizeof(a->position);
 
-		//ajout_mot(&DICO_LIBELLE,words[8]);
-		a->libellefrancais = malloc(strlen(words[8])+1);
+		//a->libellefrancais = ajout_mot(&DICO_LIBELLE,words[8]);
+		a->libellefrancais = (char *)  malloc(strlen(words[8])+1);
 		strcpy(a->libellefrancais,words[8]);
-		//memory+=sizeof(char)*(strlen(words[8])+1);
 
 		//a->genre = ajout_mot(&DICO_GENRE,words[9]);
-		a->genre = malloc(strlen(words[9])+1);
+		a->genre = (char *) malloc(strlen(words[9])+1);
 		strcpy(a->genre,words[9]);
-		//memory+=sizeof(char)*(strlen(words[9])+1);
 
 		//if(counter_l%50000==0)
 			//fprint_arbre(stdout,a);
 			//fprintf(stdout,"\n");
 		
-		save_arbre(save_file,a);
+		save_arbre(o->f2,a);
 		free(a->libellefrancais);
 		free(a->genre);
 		free(a);
 		//fprint_arbre(stdout,&a);
 	}
 
-	fclose(f);
-	fclose(save_file);
+	fclose(o->f);
+	o->f = NULL;
+	fclose(o->f2);
+	o->f2 = NULL;
 	//fprintf(stdout,"Memory = %lu \n",memory);
 
 	if(error_occured){
@@ -195,7 +218,13 @@ void parse_csv(Options *o){
 		safe_exit(1,o,NULL);
 	}
 
-	free_dicos();
+	//free_dicos();
+
+	if(is_signal_blocked(SIGINT))
+		safe_exit(1,o,NULL);
+	
+	reset_signal_flag(SIGINT);
+
 }
 
 int load_arbre_bis(FILE *f, Arbre *a){
@@ -216,7 +245,9 @@ int load_arbre_bis(FILE *f, Arbre *a){
 		fread( &c,sizeof(char),1,f);
 	}
 	temp[i]='\0';
-	a->libellefrancais=malloc(strlen(temp)+1);
+
+	//a->libellefrancais = ajout_mot(&DICO_LIBELLE,temp);
+	a->libellefrancais = (char *) malloc(strlen(temp)+1);
 	strcpy(a->libellefrancais, temp);
 
 	if(feof(f) || i==limite_char) return 1;
@@ -228,7 +259,9 @@ int load_arbre_bis(FILE *f, Arbre *a){
 		fread( &c,sizeof(char),1,f);
 	}
 	temp[i]='\0';
-	a->genre=malloc(strlen(temp)+1);
+
+	//a->genre = ajout_mot(&DICO_GENRE,temp);
+	a->genre = (char *) malloc(strlen(temp)+1);
 	strcpy(a->genre,temp);
 
 	if(feof(f) || i==limite_char) return 1;
@@ -254,15 +287,15 @@ int load_arbre_bis(FILE *f, Arbre *a){
 }
 
 
-void load_data(Options *o, /*__attribute__((unused))*/ Graphe *G){
+void load_data(Options *o, Graphe *G){
 
 
-	FILE *f=NULL;
+	//FILE *f=NULL;
 	if(o->action==trouve_poids_min)
-		f = fopen(o->base_de_donnees,"rb");
+		o->f = fopen(o->base_de_donnees,"rb");
 	else
-		f = fopen(o->fichier_binaire_sauvegarde,"rb");
-	if(f==NULL){
+		o->f = fopen(o->fichier_binaire_sauvegarde,"rb");
+	if(o->f==NULL){
 		fprintf(stderr,"\n Impossible d'ouvrir le fichier ! \n");
 		safe_exit(1,o,G);
 	}
@@ -271,12 +304,14 @@ void load_data(Options *o, /*__attribute__((unused))*/ Graphe *G){
 	int ret=0;
 	int count=0;
 	int unmatched=0;
-	while (!feof(f) && ret!=2 && count<o->n_limite)
+	
+	ignore_temporairement_signal(SIGINT);
+	while (!feof(o->f) && ret!=2 && count<o->n_limite && !is_signal_blocked(SIGINT) )
 	{
 		count++;
 
-		Arbre *a=malloc(sizeof(Arbre));
-		ret=load_arbre_bis(f,a);
+		Arbre *a = (Arbre *) malloc(sizeof(Arbre));
+		ret=load_arbre_bis(o->f,a);
 		//printf("Arbre lu \n");
 		if(ret==1){
 			free(a);
@@ -298,20 +333,30 @@ void load_data(Options *o, /*__attribute__((unused))*/ Graphe *G){
 		free(a);
 	}
 	if(unmatched)
-		fprintf(stderr,"\t -> %i arbres ne match pas les options \n", unmatched);
+		printf("\t -> %i arbres ne insatisfont les contraintes en options \n", unmatched);
 	//print_Graphe(G);
 
-	fclose(f);
+	//free_dicos();
+	fclose(o->f);
+	o->f = NULL;
+
+	if(is_signal_blocked(SIGINT))
+		safe_exit(1,o,G);
+	
+	reset_signal_flag(SIGINT);
+
 }
 
 void save_result(Options *o,Graphe *G){
-	FILE *f= fopen(o->fichier_sauvegarde_resultats,"w");
-	if(f==NULL){
+	//FILE *f = fopen(o->fichier_sauvegarde_resultats,"w");
+	o->f = fopen(o->fichier_sauvegarde_resultats,"w");
+	if(o->f==NULL){
 		fprintf(stderr,"\n Impossible d'ouvrir le fichier ! \n");
 		safe_exit(1,o,G);
 	}
 
-	fprint_Graphe(f,G);
-	fclose(f);
-	
+	fprint_Graphe(o->f,G);
+	fclose(o->f);
+	o->f = NULL;
+
 }

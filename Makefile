@@ -1,4 +1,4 @@
-LIBS=-lm
+LIBS=-lm #-lSDL2
 CC=gcc
 LD=gcc
 BIN = exe
@@ -8,10 +8,12 @@ CFLAGS = -W -Wall  -Wno-implicit-fallthrough #-Werror
 
 all: $(BIN)
 $(BIN): $(OBJS)
-	$(CC) -o $@ main.c $(OBJS) -g `pkg-config sdl2 --libs` $(LIBS)
+	$(CC) -o $@ main.c $(OBJS) -g $(LIBS) `pkg-config sdl2 --libs` -O
+#`pkg-config sdl2 --libs` 
 
 object/%.o: src/%.c
-	$(CC) -o $@ -c $< $(CFLAGS) `pkg-config sdl2 --cflags` $(LIBS)
+	$(CC) -o $@ -c $< $(CFLAGS) $(LIBS) `pkg-config sdl2 --cflags` -O
+#`pkg-config sdl2 --cflags` 
 
 doc:
 	doxygen -g

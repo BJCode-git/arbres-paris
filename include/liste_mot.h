@@ -3,6 +3,7 @@
 
 #include <string.h>
 #include <stdlib.h>
+#include <stdio.h>
 
 typedef struct element_liste{
 	char *mot;
@@ -14,7 +15,7 @@ typedef struct liste_mot{
 }liste_mot;
 
 char* ajout_mot(liste_mot *l, char *string);
-void free_liste(liste_mot *l);
+void free_liste(liste_mot *l);void printliste(liste_mot *l);
 
 extern liste_mot DICO_GENRE;
 extern liste_mot DICO_LIBELLE;

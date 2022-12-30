@@ -2,6 +2,17 @@
 
 liste_mot DICO_GENRE = {.next=NULL};
 liste_mot DICO_LIBELLE = {.next=NULL};
+void printliste(liste_mot *l){
+    if(l==NULL)
+        return;
+    element_liste *ptr= l->next;
+    
+    printf(" Affichage liste : \n");
+    while(ptr !=NULL){
+        printf("\t %s \n ", ptr->mot);
+        ptr = ptr ->next;
+    }
+}
 
 char* ajout_mot(liste_mot *l, char *s){
 
@@ -10,7 +21,7 @@ char* ajout_mot(liste_mot *l, char *s){
 	
 	element_liste **ptr=&l->next;
 	
-	element_liste *new= malloc(sizeof(element_liste));
+	element_liste *new= (element_liste *) malloc(sizeof(element_liste));
 	new->next=NULL;
 	new->mot =malloc(strlen(s)+1);
 	strcpy(new->mot,s);

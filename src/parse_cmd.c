@@ -8,11 +8,12 @@ void init_Options(Options *o){
 	o->base_de_donnees = NULL; 
 	o->fichier_binaire_sauvegarde = NULL; // -o
 	o->fichier_sauvegarde_resultats=NULL; // -t
+	o->f=NULL; o->f2=NULL;
 	o->dynamically_allocated=0x0;
 	o->afficher_statistiques = false; // -s
 
 	o->genre =NULL; // -g
-	o->distance_limite=-1;// -l
+	o->distance_limite=__FLT_MAX__;// -l
 	o->hauteur_limite=255;//-h
 	o->p_limite_1.x=0; o->p_limite_1.y=0;
 	o->p_limite_2.x=0; o->p_limite_2.y=0;// -f
@@ -81,22 +82,6 @@ void split_string(char **tab, char *s, char c){
 		}
 	}
 }
-
-/* 	ancienne version de split string
-void split_string(char **tab, char *s, char c){
-	int j=1;
-	tab[0]=&s[0];
-	
-	for( int i=0; s[i]!='\0'; i++){
-		if(s[i]==c){
-			tab[j]=&s[i+1];
-			s[i] = '\0';
-			i++;
-			j++;
-		}
-	}
-}
-*/
 
 void parse_cmd(int argc, char **argv,Options *o){
 
