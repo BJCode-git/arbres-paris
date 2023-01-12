@@ -1,0 +1,217 @@
+\hypertarget{graphe_8h}{}\doxysection{Référence du fichier include/graphe.h}
+\label{graphe_8h}\index{include/graphe.h@{include/graphe.h}}
+
+
+Structure de \mbox{\hyperlink{structGraphe}{Graphe}}.  
+
+
+{\ttfamily \#include \char`\"{}arbre.\+h\char`\"{}}\newline
+Graphe des dépendances par inclusion de graphe.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=348pt]{graphe_8h__incl}
+\end{center}
+\end{figure}
+Ce graphe montre quels fichiers incluent directement ou indirectement ce fichier \+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=285pt]{graphe_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Structures de données}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structArbre__Algos}{Arbre\+\_\+\+Algos}}
+\begin{DoxyCompactList}\small\item\em Objet qui représente un arbre avec seulement les données utiles pour les algorithmes. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structArc}{Arc}}
+\begin{DoxyCompactList}\small\item\em Objet qui représente un arc (soit une corde entre 2 arbres ). Il s\textquotesingle{}agit d\textquotesingle{}un couple qui relie l\textquotesingle{}indice (g) d\textquotesingle{}un arbre dans un tableau d\textquotesingle{}arbre à un autre indice (d) de ce même tableau. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structGraphe}{Graphe}}
+\begin{DoxyCompactList}\small\item\em Objet qui représente un graphe. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Définitions de type}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{graphe_8h_a0c040364a7e1fdec5d7386335e195b92}\label{graphe_8h_a0c040364a7e1fdec5d7386335e195b92}} 
+typedef struct \mbox{\hyperlink{structArbre__Algos}{Arbre\+\_\+\+Algos}} {\bfseries Arbre\+\_\+\+Algos}
+\item 
+\mbox{\Hypertarget{graphe_8h_a766230d8e169295b5a708fa338403e99}\label{graphe_8h_a766230d8e169295b5a708fa338403e99}} 
+typedef struct \mbox{\hyperlink{structArc}{Arc}} {\bfseries Arc}
+\item 
+\mbox{\Hypertarget{graphe_8h_ae1a30580969981bdd2997ec6b5af643f}\label{graphe_8h_ae1a30580969981bdd2997ec6b5af643f}} 
+typedef struct \mbox{\hyperlink{structGraphe}{Graphe}} {\bfseries Graphe}
+\end{DoxyCompactItemize}
+\doxysubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{graphe_8h_af1c24a46485fc09733489d36f2f7dc86}{initiate\+\_\+\+Graphe}} (\mbox{\hyperlink{structGraphe}{Graphe}} $\ast$G, size\+\_\+t memory\+\_\+dedicated\+\_\+to\+\_\+edges, size\+\_\+t memory\+\_\+dedicated\+\_\+to\+\_\+vertices)
+\begin{DoxyCompactList}\small\item\em Initialise un graphe Tente d\textquotesingle{}allouer memory\+\_\+dedicated\+\_\+to\+\_\+edges éléments dans le tableau des sommets Tente d\textquotesingle{}allouer memory\+\_\+dedicated\+\_\+to\+\_\+vertices éléments dans le tableau des arcs. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structArbre__Algos}{Arbre\+\_\+\+Algos}} $\ast$ \mbox{\hyperlink{graphe_8h_ae0f077f75c17cdd88d91d9e850a6224a}{ajout\+\_\+\+Arbre\+\_\+\+Graphe}} (\mbox{\hyperlink{structGraphe}{Graphe}} $\ast$G, \mbox{\hyperlink{structArbre}{Arbre}} $\ast$a)
+\begin{DoxyCompactList}\small\item\em Ajout un arbre (simplifié sous forme d\textquotesingle{}un \mbox{\hyperlink{structArbre__Algos}{Arbre\+\_\+\+Algos}}) dans le graphe. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{graphe_8h_ac7c08323c02599986412bbf5b2ea58e2}\label{graphe_8h_ac7c08323c02599986412bbf5b2ea58e2}} 
+\mbox{\hyperlink{structArc}{Arc}} $\ast$ {\bfseries ajout\+\_\+\+Arc\+\_\+\+Graphe} (\mbox{\hyperlink{structGraphe}{Graphe}} $\ast$G, size\+\_\+t i, size\+\_\+t j)
+\item 
+void \mbox{\hyperlink{graphe_8h_a535fa07dcaa4ca53f58ce53c17f4db39}{realloc\+\_\+\+Arcs}} (\mbox{\hyperlink{structGraphe}{Graphe}} $\ast$G, size\+\_\+t number)
+\begin{DoxyCompactList}\small\item\em Permet de réallouer un nombre d\textquotesingle{}arcs dans le tableau correspondant. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{graphe_8h_a7e2f966c21f66d2c8c7eff002fee87c3}{shrink\+\_\+to\+\_\+fit\+\_\+sommets}} (\mbox{\hyperlink{structGraphe}{Graphe}} $\ast$G)
+\begin{DoxyCompactList}\small\item\em Permet réduire le nombre de sommets alloués au nombre de sommets rééllement contenus. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{graphe_8h_aeb4184bf2a58b7580877690400531349}{shrink\+\_\+to\+\_\+fit\+\_\+arcs}} (\mbox{\hyperlink{structGraphe}{Graphe}} $\ast$G)
+\begin{DoxyCompactList}\small\item\em Permet réduire le nombre d\textquotesingle{}arcs alloués au nombre d\textquotesingle{}arcs rééllement contenus. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{graphe_8h_aac77efa22adba3e678ecbd9535ea70f5}\label{graphe_8h_aac77efa22adba3e678ecbd9535ea70f5}} 
+void {\bfseries shrink\+\_\+to\+\_\+fit} (\mbox{\hyperlink{structGraphe}{Graphe}} $\ast$G)
+\item 
+void \mbox{\hyperlink{graphe_8h_a272b10bc4e8d71e0ba27de6c262cd05b}{fprint\+\_\+\+Graphe}} (FILE $\ast$f, \mbox{\hyperlink{structGraphe}{Graphe}} $\ast$G)
+\begin{DoxyCompactList}\small\item\em Ecrit les informations d\textquotesingle{}un graphe. Envoi les informations du graphe $\ast$G vers le flux $\ast$f. La fonction n\textquotesingle{}ouvre ni ne ferme le flux $\ast$f. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{graphe_8h_a54e4dd1839b6a872b269eb3d02d97a78}{free\+\_\+\+Graphe}} (\mbox{\hyperlink{structGraphe}{Graphe}} $\ast$G)
+\begin{DoxyCompactList}\small\item\em Permet de libérer les ressources utilisées par le graphe. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Description détaillée}
+Structure de \mbox{\hyperlink{structGraphe}{Graphe}}. 
+
+\begin{DoxyAuthor}{Auteur}
+Brelot Julien
+\end{DoxyAuthor}
+Fichier qui définit l\textquotesingle{}objet \mbox{\hyperlink{structGraphe}{Graphe}} aisni que les fonctions associées 
+
+\doxysubsection{Documentation des fonctions}
+\mbox{\Hypertarget{graphe_8h_ae0f077f75c17cdd88d91d9e850a6224a}\label{graphe_8h_ae0f077f75c17cdd88d91d9e850a6224a}} 
+\index{graphe.h@{graphe.h}!ajout\_Arbre\_Graphe@{ajout\_Arbre\_Graphe}}
+\index{ajout\_Arbre\_Graphe@{ajout\_Arbre\_Graphe}!graphe.h@{graphe.h}}
+\doxysubsubsection{\texorpdfstring{ajout\_Arbre\_Graphe()}{ajout\_Arbre\_Graphe()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structArbre__Algos}{Arbre\+\_\+\+Algos}} $\ast$ ajout\+\_\+\+Arbre\+\_\+\+Graphe (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGraphe}{Graphe}} $\ast$}]{G,  }\item[{\mbox{\hyperlink{structArbre}{Arbre}} $\ast$}]{a }\end{DoxyParamCaption})}
+
+
+
+Ajout un arbre (simplifié sous forme d\textquotesingle{}un \mbox{\hyperlink{structArbre__Algos}{Arbre\+\_\+\+Algos}}) dans le graphe. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em $\ast$G} & Pointeur vers le graphe. \\
+\hline
+{\em $\ast$a} & Pointeur vers un arbre. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+Pointeur vers l\textquotesingle{}\mbox{\hyperlink{structArbre__Algos}{Arbre\+\_\+\+Algos}} ajouté, null si l\textquotesingle{}arbre n\textquotesingle{}a pas pu être ajouté. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{graphe_8h_a272b10bc4e8d71e0ba27de6c262cd05b}\label{graphe_8h_a272b10bc4e8d71e0ba27de6c262cd05b}} 
+\index{graphe.h@{graphe.h}!fprint\_Graphe@{fprint\_Graphe}}
+\index{fprint\_Graphe@{fprint\_Graphe}!graphe.h@{graphe.h}}
+\doxysubsubsection{\texorpdfstring{fprint\_Graphe()}{fprint\_Graphe()}}
+{\footnotesize\ttfamily void fprint\+\_\+\+Graphe (\begin{DoxyParamCaption}\item[{FILE $\ast$}]{f,  }\item[{\mbox{\hyperlink{structGraphe}{Graphe}} $\ast$}]{G }\end{DoxyParamCaption})}
+
+
+
+Ecrit les informations d\textquotesingle{}un graphe. Envoi les informations du graphe $\ast$G vers le flux $\ast$f. La fonction n\textquotesingle{}ouvre ni ne ferme le flux $\ast$f. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em $\ast$f} & Pointeur vers un flux de fichier. \\
+\hline
+{\em $\ast$G} & Pointeur vers un graphe. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+void. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{graphe_8h_a54e4dd1839b6a872b269eb3d02d97a78}\label{graphe_8h_a54e4dd1839b6a872b269eb3d02d97a78}} 
+\index{graphe.h@{graphe.h}!free\_Graphe@{free\_Graphe}}
+\index{free\_Graphe@{free\_Graphe}!graphe.h@{graphe.h}}
+\doxysubsubsection{\texorpdfstring{free\_Graphe()}{free\_Graphe()}}
+{\footnotesize\ttfamily void free\+\_\+\+Graphe (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGraphe}{Graphe}} $\ast$}]{G }\end{DoxyParamCaption})}
+
+
+
+Permet de libérer les ressources utilisées par le graphe. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em $\ast$G} & Pointeur vers le graphe. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+void 
+\end{DoxyReturn}
+\mbox{\Hypertarget{graphe_8h_af1c24a46485fc09733489d36f2f7dc86}\label{graphe_8h_af1c24a46485fc09733489d36f2f7dc86}} 
+\index{graphe.h@{graphe.h}!initiate\_Graphe@{initiate\_Graphe}}
+\index{initiate\_Graphe@{initiate\_Graphe}!graphe.h@{graphe.h}}
+\doxysubsubsection{\texorpdfstring{initiate\_Graphe()}{initiate\_Graphe()}}
+{\footnotesize\ttfamily void initiate\+\_\+\+Graphe (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGraphe}{Graphe}} $\ast$}]{G,  }\item[{size\+\_\+t}]{memory\+\_\+dedicated\+\_\+to\+\_\+edges,  }\item[{size\+\_\+t}]{memory\+\_\+dedicated\+\_\+to\+\_\+vertices }\end{DoxyParamCaption})}
+
+
+
+Initialise un graphe Tente d\textquotesingle{}allouer memory\+\_\+dedicated\+\_\+to\+\_\+edges éléments dans le tableau des sommets Tente d\textquotesingle{}allouer memory\+\_\+dedicated\+\_\+to\+\_\+vertices éléments dans le tableau des arcs. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em $\ast$G} & Pointeur vers le graphe. \\
+\hline
+{\em memory\+\_\+dedicated\+\_\+to\+\_\+edges} & Variable qui indique le nombre d\textquotesingle{}éléments à alloués dans le tableau des sommets. \\
+\hline
+{\em memory\+\_\+dedicated\+\_\+to\+\_\+vertices} & Variable qui indique le nombre d\textquotesingle{}éléments à alloués dans le tableau des arcs. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+void. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{graphe_8h_a535fa07dcaa4ca53f58ce53c17f4db39}\label{graphe_8h_a535fa07dcaa4ca53f58ce53c17f4db39}} 
+\index{graphe.h@{graphe.h}!realloc\_Arcs@{realloc\_Arcs}}
+\index{realloc\_Arcs@{realloc\_Arcs}!graphe.h@{graphe.h}}
+\doxysubsubsection{\texorpdfstring{realloc\_Arcs()}{realloc\_Arcs()}}
+{\footnotesize\ttfamily void realloc\+\_\+\+Arcs (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGraphe}{Graphe}} $\ast$}]{G,  }\item[{size\+\_\+t}]{number }\end{DoxyParamCaption})}
+
+
+
+Permet de réallouer un nombre d\textquotesingle{}arcs dans le tableau correspondant. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em $\ast$G} & Pointeur vers le graphe. \\
+\hline
+{\em $\ast$number} & nombre d\textquotesingle{}éléments alloués que doit contenir le tableau d\textquotesingle{}arc. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+void 
+\end{DoxyReturn}
+\mbox{\Hypertarget{graphe_8h_aeb4184bf2a58b7580877690400531349}\label{graphe_8h_aeb4184bf2a58b7580877690400531349}} 
+\index{graphe.h@{graphe.h}!shrink\_to\_fit\_arcs@{shrink\_to\_fit\_arcs}}
+\index{shrink\_to\_fit\_arcs@{shrink\_to\_fit\_arcs}!graphe.h@{graphe.h}}
+\doxysubsubsection{\texorpdfstring{shrink\_to\_fit\_arcs()}{shrink\_to\_fit\_arcs()}}
+{\footnotesize\ttfamily void shrink\+\_\+to\+\_\+fit\+\_\+arcs (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGraphe}{Graphe}} $\ast$}]{G }\end{DoxyParamCaption})}
+
+
+
+Permet réduire le nombre d\textquotesingle{}arcs alloués au nombre d\textquotesingle{}arcs rééllement contenus. 
+
+Permet réduire le nombre d\textquotesingle{}arcs et de sommets alloués au nombre d\textquotesingle{}arcs et sommets rééllement contenus.
+
+
+\begin{DoxyParams}{Paramètres}
+{\em $\ast$G} & Pointeur vers le graphe. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+void 
+\end{DoxyReturn}
+\mbox{\Hypertarget{graphe_8h_a7e2f966c21f66d2c8c7eff002fee87c3}\label{graphe_8h_a7e2f966c21f66d2c8c7eff002fee87c3}} 
+\index{graphe.h@{graphe.h}!shrink\_to\_fit\_sommets@{shrink\_to\_fit\_sommets}}
+\index{shrink\_to\_fit\_sommets@{shrink\_to\_fit\_sommets}!graphe.h@{graphe.h}}
+\doxysubsubsection{\texorpdfstring{shrink\_to\_fit\_sommets()}{shrink\_to\_fit\_sommets()}}
+{\footnotesize\ttfamily void shrink\+\_\+to\+\_\+fit\+\_\+sommets (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGraphe}{Graphe}} $\ast$}]{G }\end{DoxyParamCaption})}
+
+
+
+Permet réduire le nombre de sommets alloués au nombre de sommets rééllement contenus. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em $\ast$G} & Pointeur vers le graphe. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+void 
+\end{DoxyReturn}

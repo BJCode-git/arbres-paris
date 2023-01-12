@@ -1,0 +1,11 @@
+<map id="include/SDL.h" name="include/SDL.h">
+<area shape="rect" id="node1" title="Gestion de l&#39;affichage et du rendu graphique des résultats." alt="" coords="67,5,178,32"/>
+<area shape="rect" id="node2" title=" " alt="" coords="19,80,115,107"/>
+<area shape="rect" id="node3" href="$graphe_8h.html" title="Structure de Graphe." alt="" coords="139,80,218,107"/>
+<area shape="rect" id="node4" href="$arbre_8h.html" title="Structure pour modéliser les arbres." alt="" coords="145,155,213,181"/>
+<area shape="rect" id="node5" href="$parse__cmd_8h.html" title="Prise en charge des options en ligne de commande." alt="" coords="126,229,231,256"/>
+<area shape="rect" id="node6" title=" " alt="" coords="5,304,72,331"/>
+<area shape="rect" id="node7" title=" " alt="" coords="97,304,167,331"/>
+<area shape="rect" id="node8" title=" " alt="" coords="191,304,262,331"/>
+<area shape="rect" id="node9" title=" " alt="" coords="286,304,362,331"/>
+</map>

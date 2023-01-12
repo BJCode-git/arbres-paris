@@ -1,0 +1,139 @@
+\hypertarget{structOptions}{}\doxysection{Référence de la structure Options}
+\label{structOptions}\index{Options@{Options}}
+
+
+Objet qui permet de stocker les options et autres paramètres du programme.  
+
+
+
+
+{\ttfamily \#include $<$parse\+\_\+cmd.\+h$>$}
+
+
+
+Graphe de collaboration de Options\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=162pt]{structOptions__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Champs de données}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{parse__cmd_8h_a250372292659bed7ae290d8621f88ccf}{Actions}} \mbox{\hyperlink{structOptions_a5ffdf641fb5035701099d931f0f8aceb}{action}}
+\item 
+int \mbox{\hyperlink{structOptions_ad6f7041da3896f67e00c415a62de5239}{n\+\_\+limite}}
+\item 
+char $\ast$ \mbox{\hyperlink{structOptions_a229950bca29a91619e5626300b3b4d20}{base\+\_\+de\+\_\+donnees}}
+\item 
+char $\ast$ \mbox{\hyperlink{structOptions_a363c7ee699aeab752c3018acd800dd0b}{fichier\+\_\+binaire\+\_\+sauvegarde}}
+\item 
+char $\ast$ \mbox{\hyperlink{structOptions_ad0aecc738059ffb3cc819648ebdc3962}{fichier\+\_\+sauvegarde\+\_\+resultats}}
+\item 
+char \mbox{\hyperlink{structOptions_a7c622ab54e472f15c30a17e048846a9d}{dynamically\+\_\+allocated}}
+\item 
+\mbox{\Hypertarget{structOptions_a612036268fdf90acccc7b409234e6a5d}\label{structOptions_a612036268fdf90acccc7b409234e6a5d}} 
+FILE $\ast$ {\bfseries f}
+\item 
+FILE $\ast$ \mbox{\hyperlink{structOptions_a6c9c00b7ca38fb7d853519432e1de5c8}{f2}}
+\item 
+\mbox{\hyperlink{parse__cmd_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} \mbox{\hyperlink{structOptions_a48632f30c843fded6377a443a5b96a01}{afficher\+\_\+statistiques}}
+\item 
+char $\ast$ \mbox{\hyperlink{structOptions_a28a7f59ceb88bfe712f09562d41a0a2f}{genre}}
+\item 
+float \mbox{\hyperlink{structOptions_a71e5d42344add93394cc700ec5e3b9dc}{distance\+\_\+limite}}
+\item 
+unsigned char \mbox{\hyperlink{structOptions_ad54bc8fddd34f19d8adbc651f135edc5}{hauteur\+\_\+limite}}
+\item 
+\mbox{\Hypertarget{structOptions_afa71943770943760fa497df9ba6dc552}\label{structOptions_afa71943770943760fa497df9ba6dc552}} 
+\mbox{\hyperlink{structPoint}{Point}} {\bfseries p\+\_\+limite\+\_\+1}
+\item 
+\mbox{\hyperlink{structPoint}{Point}} \mbox{\hyperlink{structOptions_a6a109a6f31b11920ffd4a0e5fd966015}{p\+\_\+limite\+\_\+2}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Description détaillée}
+Objet qui permet de stocker les options et autres paramètres du programme. 
+
+Str\+\_\+t est un petit objet de gestion de chaines de caractères. La chaine se termine obligatoirement par un zéro de fin et l\textquotesingle{}objet connait la taille de chaine contient ! 
+
+\doxysubsection{Documentation des champs}
+\mbox{\Hypertarget{structOptions_a5ffdf641fb5035701099d931f0f8aceb}\label{structOptions_a5ffdf641fb5035701099d931f0f8aceb}} 
+\index{Options@{Options}!action@{action}}
+\index{action@{action}!Options@{Options}}
+\doxysubsubsection{\texorpdfstring{action}{action}}
+{\footnotesize\ttfamily \mbox{\hyperlink{parse__cmd_8h_a250372292659bed7ae290d8621f88ccf}{Actions}} Options\+::action}
+
+Action à effectuer \mbox{\Hypertarget{structOptions_a48632f30c843fded6377a443a5b96a01}\label{structOptions_a48632f30c843fded6377a443a5b96a01}} 
+\index{Options@{Options}!afficher\_statistiques@{afficher\_statistiques}}
+\index{afficher\_statistiques@{afficher\_statistiques}!Options@{Options}}
+\doxysubsubsection{\texorpdfstring{afficher\_statistiques}{afficher\_statistiques}}
+{\footnotesize\ttfamily \mbox{\hyperlink{parse__cmd_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} Options\+::afficher\+\_\+statistiques}
+
+Booléen pour savoir si l\textquotesingle{}on doit calculer et afficher des statistiques sur le graphe -\/s \mbox{\Hypertarget{structOptions_a229950bca29a91619e5626300b3b4d20}\label{structOptions_a229950bca29a91619e5626300b3b4d20}} 
+\index{Options@{Options}!base\_de\_donnees@{base\_de\_donnees}}
+\index{base\_de\_donnees@{base\_de\_donnees}!Options@{Options}}
+\doxysubsubsection{\texorpdfstring{base\_de\_donnees}{base\_de\_donnees}}
+{\footnotesize\ttfamily char$\ast$ Options\+::base\+\_\+de\+\_\+donnees}
+
+Nom du fichier de données qui contient les arbres -\/i \mbox{\Hypertarget{structOptions_a71e5d42344add93394cc700ec5e3b9dc}\label{structOptions_a71e5d42344add93394cc700ec5e3b9dc}} 
+\index{Options@{Options}!distance\_limite@{distance\_limite}}
+\index{distance\_limite@{distance\_limite}!Options@{Options}}
+\doxysubsubsection{\texorpdfstring{distance\_limite}{distance\_limite}}
+{\footnotesize\ttfamily float Options\+::distance\+\_\+limite}
+
+Définit la distance maximum d\textquotesingle{}un arc reliant deux arbres -\/l \mbox{\Hypertarget{structOptions_a7c622ab54e472f15c30a17e048846a9d}\label{structOptions_a7c622ab54e472f15c30a17e048846a9d}} 
+\index{Options@{Options}!dynamically\_allocated@{dynamically\_allocated}}
+\index{dynamically\_allocated@{dynamically\_allocated}!Options@{Options}}
+\doxysubsubsection{\texorpdfstring{dynamically\_allocated}{dynamically\_allocated}}
+{\footnotesize\ttfamily char Options\+::dynamically\+\_\+allocated}
+
+Variable qui prmet de savoir si les les noms précédents ont été alloués et générés par le programme. \mbox{\Hypertarget{structOptions_a6c9c00b7ca38fb7d853519432e1de5c8}\label{structOptions_a6c9c00b7ca38fb7d853519432e1de5c8}} 
+\index{Options@{Options}!f2@{f2}}
+\index{f2@{f2}!Options@{Options}}
+\doxysubsubsection{\texorpdfstring{f2}{f2}}
+{\footnotesize\ttfamily FILE $\ast$ Options\+::f2}
+
+Variable qui permettent de pointer sur des descripteurs de fichier ouverts \mbox{\Hypertarget{structOptions_a363c7ee699aeab752c3018acd800dd0b}\label{structOptions_a363c7ee699aeab752c3018acd800dd0b}} 
+\index{Options@{Options}!fichier\_binaire\_sauvegarde@{fichier\_binaire\_sauvegarde}}
+\index{fichier\_binaire\_sauvegarde@{fichier\_binaire\_sauvegarde}!Options@{Options}}
+\doxysubsubsection{\texorpdfstring{fichier\_binaire\_sauvegarde}{fichier\_binaire\_sauvegarde}}
+{\footnotesize\ttfamily char$\ast$ Options\+::fichier\+\_\+binaire\+\_\+sauvegarde}
+
+Nom du fichier binaire à créer ou charger-\/o \mbox{\Hypertarget{structOptions_ad0aecc738059ffb3cc819648ebdc3962}\label{structOptions_ad0aecc738059ffb3cc819648ebdc3962}} 
+\index{Options@{Options}!fichier\_sauvegarde\_resultats@{fichier\_sauvegarde\_resultats}}
+\index{fichier\_sauvegarde\_resultats@{fichier\_sauvegarde\_resultats}!Options@{Options}}
+\doxysubsubsection{\texorpdfstring{fichier\_sauvegarde\_resultats}{fichier\_sauvegarde\_resultats}}
+{\footnotesize\ttfamily char$\ast$ Options\+::fichier\+\_\+sauvegarde\+\_\+resultats}
+
+Nom du fichier binaire à créer ou charger-\/t \mbox{\Hypertarget{structOptions_a28a7f59ceb88bfe712f09562d41a0a2f}\label{structOptions_a28a7f59ceb88bfe712f09562d41a0a2f}} 
+\index{Options@{Options}!genre@{genre}}
+\index{genre@{genre}!Options@{Options}}
+\doxysubsubsection{\texorpdfstring{genre}{genre}}
+{\footnotesize\ttfamily char$\ast$ Options\+::genre}
+
+Définit le genre que doivent avoir les arbres -\/g \mbox{\Hypertarget{structOptions_ad54bc8fddd34f19d8adbc651f135edc5}\label{structOptions_ad54bc8fddd34f19d8adbc651f135edc5}} 
+\index{Options@{Options}!hauteur\_limite@{hauteur\_limite}}
+\index{hauteur\_limite@{hauteur\_limite}!Options@{Options}}
+\doxysubsubsection{\texorpdfstring{hauteur\_limite}{hauteur\_limite}}
+{\footnotesize\ttfamily unsigned char Options\+::hauteur\+\_\+limite}
+
+Définit la hauteur maximum d\textquotesingle{}un arbre (en m) -\/h \mbox{\Hypertarget{structOptions_ad6f7041da3896f67e00c415a62de5239}\label{structOptions_ad6f7041da3896f67e00c415a62de5239}} 
+\index{Options@{Options}!n\_limite@{n\_limite}}
+\index{n\_limite@{n\_limite}!Options@{Options}}
+\doxysubsubsection{\texorpdfstring{n\_limite}{n\_limite}}
+{\footnotesize\ttfamily int Options\+::n\+\_\+limite}
+
+Nombre limite d\textquotesingle{}arbre à considérer -\/n \mbox{\Hypertarget{structOptions_a6a109a6f31b11920ffd4a0e5fd966015}\label{structOptions_a6a109a6f31b11920ffd4a0e5fd966015}} 
+\index{Options@{Options}!p\_limite\_2@{p\_limite\_2}}
+\index{p\_limite\_2@{p\_limite\_2}!Options@{Options}}
+\doxysubsubsection{\texorpdfstring{p\_limite\_2}{p\_limite\_2}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPoint}{Point}} Options\+::p\+\_\+limite\+\_\+2}
+
+Définit en encadrement de la positon d\textquotesingle{}un arbre -\/f 
+
+La documentation de cette structure a été générée à partir du fichier suivant \+:\begin{DoxyCompactItemize}
+\item 
+include/\mbox{\hyperlink{parse__cmd_8h}{parse\+\_\+cmd.\+h}}\end{DoxyCompactItemize}

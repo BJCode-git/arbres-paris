@@ -67,7 +67,7 @@ typedef struct Options{
 	char *fichier_binaire_sauvegarde; /*!< Nom du fichier binaire à créer ou charger-o */
 	char *fichier_sauvegarde_resultats; /*!< Nom du fichier binaire à créer ou charger-t */
 	char dynamically_allocated; /*!< Variable qui prmet de savoir si les les noms précédents ont été alloués et générés par le programme. */ // 
-	FILE *f,*f2; /*!< Variable qui permettent de pointer sur des descripteurs de fichier ouverts */
+	FILE *f,*f2; /*!< Variable qui permet de pointer sur un descripteur de fichier ouvert */
 	bool afficher_statistiques; /*!< Booléen pour savoir si l'on doit calculer et afficher des statistiques sur le graphe  -s*/
 
 	char *genre; /*!< Définit le genre que doivent avoir les arbres  -g*/

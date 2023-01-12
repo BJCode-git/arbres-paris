@@ -1,0 +1,56 @@
+\hypertarget{queue_8h}{}\doxysection{Référence du fichier include/queue.h}
+\label{queue_8h}\index{include/queue.h@{include/queue.h}}
+
+
+Structure de queue pour certains algorithmes.  
+
+
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+Graphe des dépendances par inclusion de queue.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=174pt]{queue_8h__incl}
+\end{center}
+\end{figure}
+Ce graphe montre quels fichiers incluent directement ou indirectement ce fichier \+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=196pt]{queue_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Structures de données}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structQueue}{Queue}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{queue_8h_a62c55a85e7c4854059043b7f61ce3aa6}\label{queue_8h_a62c55a85e7c4854059043b7f61ce3aa6}} 
+void {\bfseries initiate\+\_\+queue} (\mbox{\hyperlink{structQueue}{Queue}} $\ast$q, size\+\_\+t elt\+\_\+size, size\+\_\+t initial\+\_\+memory)
+\item 
+\mbox{\Hypertarget{queue_8h_a18c018263cd2388d45cec5fc1e21a8a4}\label{queue_8h_a18c018263cd2388d45cec5fc1e21a8a4}} 
+void {\bfseries push} (\mbox{\hyperlink{structQueue}{Queue}} $\ast$q, void $\ast$elt)
+\item 
+\mbox{\Hypertarget{queue_8h_ad5fccde91321953d0bf972db6573ce59}\label{queue_8h_ad5fccde91321953d0bf972db6573ce59}} 
+void {\bfseries pop} (\mbox{\hyperlink{structQueue}{Queue}} $\ast$q, void $\ast$ptr\+\_\+value)
+\item 
+\mbox{\Hypertarget{queue_8h_a4e1d7ce234daed76d54bc60ad8f8ce5a}\label{queue_8h_a4e1d7ce234daed76d54bc60ad8f8ce5a}} 
+int {\bfseries is\+\_\+empty} (\mbox{\hyperlink{structQueue}{Queue}} $\ast$q)
+\item 
+\mbox{\Hypertarget{queue_8h_a921eaeeec9019ddbd3f34d9d952e349f}\label{queue_8h_a921eaeeec9019ddbd3f34d9d952e349f}} 
+void {\bfseries free\+\_\+\+Queue} (\mbox{\hyperlink{structQueue}{Queue}} $\ast$q)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Description détaillée}
+Structure de queue pour certains algorithmes. 
+
+\begin{DoxyAuthor}{Auteur}
+Brelot Julien
+\end{DoxyAuthor}
+Fichier qui définit une structure de queue pour améliorer la complexité et la simplicité de certains algorithmes. 

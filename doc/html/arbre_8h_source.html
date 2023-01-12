@@ -1,0 +1,161 @@
+<!-- HTML header for doxygen 1.9.1-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.9.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Arbre couvrant minimum:  Fichier source de include/arbre.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<!-- ... other metadata & script includes ... -->
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeDarkModeToggle.lightModeIcon = '🌞'
+    DoxygenAwesomeDarkModeToggle.title = "Zwischen hellem/dunklem Modus wechseln"
+// icon from https://fonts.google.com/icons
+</script>
+<!-- ... other metadata & script includes ... -->
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeFragmentCopyButton.init()
+</script>
+<!-- ... other metadata & script includes ... -->
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeParagraphLink.init()
+</script>
+<!-- ... other metadata & script includes ... -->
+<script type="text/javascript" src="doxygen-awesome-interactive-toc.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeInteractiveToc.init()
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectalign" style="padding-left: 0.5em;">
+   <div id="projectname">Arbre couvrant minimum
+   </div>
+   <div id="projectbrief">Calcule l\&#39;arbre couvrant minimum à partir d\&#39;un fichier</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.9.1 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+var searchBox = new SearchBox("searchBox", "search",false,'Recherche','.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+$(function() {
+  initMenu('',true,false,'search.php','Recherche');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+$(document).ready(function(){initNavTree('arbre_8h_source.html',''); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<div class="header">
+  <div class="headertitle">
+<div class="title">arbre.h</div>  </div>
+</div><!--header-->
+<div class="contents">
+<a href="arbre_8h.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a name="l00001"></a><span class="lineno">    1</span>&#160; </div>
+<div class="line"><a name="l00009"></a><span class="lineno">    9</span>&#160;<span class="preprocessor">#ifndef ARBRE_H</span></div>
+<div class="line"><a name="l00010"></a><span class="lineno">   10</span>&#160;<span class="preprocessor">#define ARBRE_H</span></div>
+<div class="line"><a name="l00011"></a><span class="lineno">   11</span>&#160; </div>
+<div class="line"><a name="l00012"></a><span class="lineno">   12</span>&#160;<span class="preprocessor">#include &quot;<a class="code" href="parse__cmd_8h.html">parse_cmd.h</a>&quot;</span></div>
+<div class="line"><a name="l00013"></a><span class="lineno">   13</span>&#160;<span class="comment">//#include &quot;liste_mot.h&quot;</span></div>
+<div class="line"><a name="l00014"></a><span class="lineno">   14</span>&#160; </div>
+<div class="line"><a name="l00019"></a><span class="lineno"><a class="line" href="structArbre.html">   19</a></span>&#160;<span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code" href="structArbre.html">Arbre</a>{</div>
+<div class="line"><a name="l00020"></a><span class="lineno">   20</span>&#160;    <span class="keywordtype">int</span> idbase; <span class="comment">/*&lt;! id de l&#39;arbre */</span></div>
+<div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160;    </div>
+<div class="line"><a name="l00022"></a><span class="lineno"><a class="line" href="structArbre.html#a4d0771559b3e0b7e8038d603d320142e">   22</a></span>&#160;    <span class="keywordtype">char</span> *<a class="code" href="structArbre.html#a4d0771559b3e0b7e8038d603d320142e">libellefrancais</a>;  </div>
+<div class="line"><a name="l00023"></a><span class="lineno"><a class="line" href="structArbre.html#a0542e0377f01936969e5fb04dbc6c07e">   23</a></span>&#160;    <span class="keywordtype">char</span> *<a class="code" href="structArbre.html#a0542e0377f01936969e5fb04dbc6c07e">genre</a>;  </div>
+<div class="line"><a name="l00024"></a><span class="lineno"><a class="line" href="structArbre.html#ab40356f4121ded563ecac28c2602ee51">   24</a></span>&#160;    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="structArbre.html#ab40356f4121ded563ecac28c2602ee51">circonferenceencm</a>;  </div>
+<div class="line"><a name="l00025"></a><span class="lineno"><a class="line" href="structArbre.html#ac1806635b95dd5369baf92c2a868b96d">   25</a></span>&#160;    <span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> <a class="code" href="structArbre.html#ac1806635b95dd5369baf92c2a868b96d">hauteurenm</a>; </div>
+<div class="line"><a name="l00026"></a><span class="lineno"><a class="line" href="structArbre.html#a68aeedad32e296ce8fe8497338fee01c">   26</a></span>&#160;    <a class="code" href="structPoint.html">Point</a> <a class="code" href="structArbre.html#a68aeedad32e296ce8fe8497338fee01c">position</a>; </div>
+<div class="line"><a name="l00028"></a><span class="lineno">   28</span>&#160;}<a class="code" href="structArbre.html">Arbre</a>;</div>
+<div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160; </div>
+<div class="line"><a name="l00040"></a><span class="lineno"><a class="line" href="arbre_8h.html#a626e33bfaa377a4dbca4c275c77a652c">   40</a></span>&#160;<span class="keywordtype">void</span> <a class="code" href="arbre_8h.html#a626e33bfaa377a4dbca4c275c77a652c">fprint_arbre</a>(FILE *f, <a class="code" href="structArbre.html">Arbre</a> *a);</div>
+<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160; </div>
+<div class="line"><a name="l00050"></a><span class="lineno"><a class="line" href="arbre_8h.html#a5a670159ea1c6428c866768275b01c0a">   50</a></span>&#160;<span class="keywordtype">bool</span> <a class="code" href="arbre_8h.html#a5a670159ea1c6428c866768275b01c0a">match_options</a>(<a class="code" href="structArbre.html">Arbre</a> *a,<a class="code" href="structOptions.html">Options</a> *o);</div>
+<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160; </div>
+<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160; </div>
+<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160; </div>
+<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;<span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aarbre_8h_html_a5a670159ea1c6428c866768275b01c0a"><div class="ttname"><a href="arbre_8h.html#a5a670159ea1c6428c866768275b01c0a">match_options</a></div><div class="ttdeci">bool match_options(Arbre *a, Options *o)</div><div class="ttdoc">Indique si l'arbre correspond aux critères de sélection en option.</div></div>
+<div class="ttc" id="aarbre_8h_html_a626e33bfaa377a4dbca4c275c77a652c"><div class="ttname"><a href="arbre_8h.html#a626e33bfaa377a4dbca4c275c77a652c">fprint_arbre</a></div><div class="ttdeci">void fprint_arbre(FILE *f, Arbre *a)</div><div class="ttdoc">Ecrit les informations d'un arbre. Envoi les informations de l'arbre *a vers le flux *f....</div></div>
+<div class="ttc" id="aparse__cmd_8h_html"><div class="ttname"><a href="parse__cmd_8h.html">parse_cmd.h</a></div><div class="ttdoc">Prise en charge des options en ligne de commande.</div></div>
+<div class="ttc" id="astructArbre_html"><div class="ttname"><a href="structArbre.html">Arbre</a></div><div class="ttdoc">Objet qui représente un arbre et toutes ses données.</div><div class="ttdef"><b>Definition:</b> arbre.h:19</div></div>
+<div class="ttc" id="astructArbre_html_a0542e0377f01936969e5fb04dbc6c07e"><div class="ttname"><a href="structArbre.html#a0542e0377f01936969e5fb04dbc6c07e">Arbre::genre</a></div><div class="ttdeci">char * genre</div><div class="ttdef"><b>Definition:</b> arbre.h:23</div></div>
+<div class="ttc" id="astructArbre_html_a4d0771559b3e0b7e8038d603d320142e"><div class="ttname"><a href="structArbre.html#a4d0771559b3e0b7e8038d603d320142e">Arbre::libellefrancais</a></div><div class="ttdeci">char * libellefrancais</div><div class="ttdef"><b>Definition:</b> arbre.h:22</div></div>
+<div class="ttc" id="astructArbre_html_a68aeedad32e296ce8fe8497338fee01c"><div class="ttname"><a href="structArbre.html#a68aeedad32e296ce8fe8497338fee01c">Arbre::position</a></div><div class="ttdeci">Point position</div><div class="ttdef"><b>Definition:</b> arbre.h:26</div></div>
+<div class="ttc" id="astructArbre_html_ab40356f4121ded563ecac28c2602ee51"><div class="ttname"><a href="structArbre.html#ab40356f4121ded563ecac28c2602ee51">Arbre::circonferenceencm</a></div><div class="ttdeci">unsigned int circonferenceencm</div><div class="ttdef"><b>Definition:</b> arbre.h:24</div></div>
+<div class="ttc" id="astructArbre_html_ac1806635b95dd5369baf92c2a868b96d"><div class="ttname"><a href="structArbre.html#ac1806635b95dd5369baf92c2a868b96d">Arbre::hauteurenm</a></div><div class="ttdeci">unsigned char hauteurenm</div><div class="ttdef"><b>Definition:</b> arbre.h:25</div></div>
+<div class="ttc" id="astructOptions_html"><div class="ttname"><a href="structOptions.html">Options</a></div><div class="ttdoc">Objet qui permet de stocker les options et autres paramètres du programme.</div><div class="ttdef"><b>Definition:</b> parse_cmd.h:61</div></div>
+<div class="ttc" id="astructPoint_html"><div class="ttname"><a href="structPoint.html">Point</a></div><div class="ttdef"><b>Definition:</b> parse_cmd.h:48</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li><li class="navelem"><a class="el" href="arbre_8h.html">arbre.h</a></li>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1 </li>
+  </ul>
+</div>
+</body>
+</html>

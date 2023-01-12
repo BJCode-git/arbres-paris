@@ -1,0 +1,7 @@
+<map id="include/arbre.h" name="include/arbre.h">
+<area shape="rect" id="node1" title="Structure pour modéliser les arbres." alt="" coords="187,5,306,32"/>
+<area shape="rect" id="node2" href="$graphe_8h.html" title="Structure de Graphe." alt="" coords="131,80,261,107"/>
+<area shape="rect" id="node4" href="$parse__files_8h.html" title="Prise en charge des actions à executer, et gestion des données." alt="" coords="104,229,259,256"/>
+<area shape="rect" id="node3" href="$algos_8h.html" title="Algorithmes pour les graphes." alt="" coords="5,155,125,181"/>
+<area shape="rect" id="node5" href="$SDL_8h.html" title="Gestion de l&#39;affichage et du rendu graphique des résultats." alt="" coords="150,155,261,181"/>
+</map>

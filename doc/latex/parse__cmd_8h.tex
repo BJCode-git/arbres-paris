@@ -1,0 +1,245 @@
+\hypertarget{parse__cmd_8h}{}\doxysection{Référence du fichier include/parse\+\_\+cmd.h}
+\label{parse__cmd_8h}\index{include/parse\_cmd.h@{include/parse\_cmd.h}}
+
+
+Prise en charge des options en ligne de commande.  
+
+
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include $<$getopt.\+h$>$}\newline
+Graphe des dépendances par inclusion de parse\+\_\+cmd.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=348pt]{parse__cmd_8h__incl}
+\end{center}
+\end{figure}
+Ce graphe montre quels fichiers incluent directement ou indirectement ce fichier \+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=320pt]{parse__cmd_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Structures de données}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structPoint}{Point}}
+\item 
+struct \mbox{\hyperlink{structOptions}{Options}}
+\begin{DoxyCompactList}\small\item\em Objet qui permet de stocker les options et autres paramètres du programme. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{parse__cmd_8h_ac6afabdc09a49a433ee19d8a9486056d}\label{parse__cmd_8h_ac6afabdc09a49a433ee19d8a9486056d}} 
+\#define {\bfseries min}(a,  b)~a $<$ b ? a \+: b
+\item 
+\mbox{\Hypertarget{parse__cmd_8h_affe776513b24d84b39af8ab0930fef7f}\label{parse__cmd_8h_affe776513b24d84b39af8ab0930fef7f}} 
+\#define {\bfseries max}(a,  b)~a $>$ b ? a \+: b
+\end{DoxyCompactItemize}
+\doxysubsection*{Définitions de type}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{parse__cmd_8h_ac42e06a86a5419b9bb1eeee85c78c4e9}\label{parse__cmd_8h_ac42e06a86a5419b9bb1eeee85c78c4e9}} 
+typedef enum \mbox{\hyperlink{parse__cmd_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} {\bfseries bool}
+\item 
+\mbox{\Hypertarget{parse__cmd_8h_ace239485083a39e0025496bf515c8e68}\label{parse__cmd_8h_ace239485083a39e0025496bf515c8e68}} 
+typedef enum \mbox{\hyperlink{parse__cmd_8h_a250372292659bed7ae290d8621f88ccf}{Actions}} {\bfseries Actions}
+\item 
+\mbox{\Hypertarget{parse__cmd_8h_a332e649c40b7d806629d2cfa046f3ee0}\label{parse__cmd_8h_a332e649c40b7d806629d2cfa046f3ee0}} 
+typedef struct \mbox{\hyperlink{structPoint}{Point}} {\bfseries Point}
+\item 
+\mbox{\Hypertarget{parse__cmd_8h_a97fbabab590ac85657edb01474da7d50}\label{parse__cmd_8h_a97fbabab590ac85657edb01474da7d50}} 
+typedef struct \mbox{\hyperlink{structOptions}{Options}} {\bfseries Options}
+\end{DoxyCompactItemize}
+\doxysubsection*{Énumérations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{parse__cmd_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} \{ {\bfseries false} = 0
+, {\bfseries true} =1
+ \}
+\begin{DoxyCompactList}\small\item\em Définit un type booléen. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{parse__cmd_8h_a250372292659bed7ae290d8621f88ccf}{Actions}} \{ \mbox{\hyperlink{parse__cmd_8h_a250372292659bed7ae290d8621f88ccfaa11719c719bd9855ad87fbd163362380}{action\+\_\+indefinie}}
+, \mbox{\hyperlink{parse__cmd_8h_a250372292659bed7ae290d8621f88ccfa7cfa1a9d93071f1731ce690d98d9cf77}{generer\+\_\+fichier\+\_\+binaire}}
+, \mbox{\hyperlink{parse__cmd_8h_a250372292659bed7ae290d8621f88ccfadad1573beb053674c1c3b5e0de444f3e}{trouve\+\_\+poids\+\_\+min}}
+, \mbox{\hyperlink{parse__cmd_8h_a250372292659bed7ae290d8621f88ccfaf62342e1066ec12041b6eb25b58186c1}{genere\+\_\+et\+\_\+trouve}}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{parse__cmd_8h_a1e2df58f746d9d8f4757c5d5dd8ef9e4}{init\+\_\+\+Options}} (\mbox{\hyperlink{structOptions}{Options}} $\ast$o)
+\begin{DoxyCompactList}\small\item\em Initialise les options avec des valeurs par défaut. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{parse__cmd_8h_a6fbea510a5de2acd69d4b39d2ad4bd09}{print\+\_\+options}} (\mbox{\hyperlink{structOptions}{Options}} $\ast$o)
+\begin{DoxyCompactList}\small\item\em Afficher les options vers la sortie standard (stdout) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{parse__cmd_8h_a212e9668ae8b81a1352320a8f81248c9}{split\+\_\+string}} (char $\ast$$\ast$tab, char $\ast$s, char c)
+\begin{DoxyCompactList}\small\item\em Découpe une chaine de caractère selon un délimitateur Découpe s et stocke chaque mot découpé dans le tableau tab. Le délimatateur est donné par le caractère c. Attention, i faut que tab dispose de suffisament d\textquotesingle{}espace pour pouvoir ajouter chaque mot. De plus s est modifié. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{parse__cmd_8h_a402ea961bfc2ffeee61e3a7c330b1559}{print\+\_\+help}} (void)
+\begin{DoxyCompactList}\small\item\em Afficher les options de ligne de commande du programme. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{parse__cmd_8h_a5677e7749a4b0dc5d7f32b8f35abfaf6}{parse\+\_\+cmd}} (int argc, char $\ast$$\ast$argv, \mbox{\hyperlink{structOptions}{Options}} $\ast$o)
+\begin{DoxyCompactList}\small\item\em Parse les arguments en ligne de commande et sauvegarde les options. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{parse__cmd_8h_a1d0ffe34ac3c1136b7555fea0d284062}{free\+\_\+\+Options}} (\mbox{\hyperlink{structOptions}{Options}} $\ast$o)
+\begin{DoxyCompactList}\small\item\em Libère les potentielles ressources utilisées pour les options o. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Description détaillée}
+Prise en charge des options en ligne de commande. 
+
+\begin{DoxyAuthor}{Auteur}
+Brelot Julien
+\end{DoxyAuthor}
+Fichier qui permet de parser les arguments, définir les options, et quelques structures associées. 
+
+\doxysubsection{Documentation du type de l\textquotesingle{}énumération}
+\mbox{\Hypertarget{parse__cmd_8h_a250372292659bed7ae290d8621f88ccf}\label{parse__cmd_8h_a250372292659bed7ae290d8621f88ccf}} 
+\index{parse\_cmd.h@{parse\_cmd.h}!Actions@{Actions}}
+\index{Actions@{Actions}!parse\_cmd.h@{parse\_cmd.h}}
+\doxysubsubsection{\texorpdfstring{Actions}{Actions}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{parse__cmd_8h_a250372292659bed7ae290d8621f88ccf}{Actions}}}
+
+\begin{DoxyEnumFields}{Valeurs énumérées}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{action\_indefinie@{action\_indefinie}!parse\_cmd.h@{parse\_cmd.h}}\index{parse\_cmd.h@{parse\_cmd.h}!action\_indefinie@{action\_indefinie}}}\mbox{\Hypertarget{parse__cmd_8h_a250372292659bed7ae290d8621f88ccfaa11719c719bd9855ad87fbd163362380}\label{parse__cmd_8h_a250372292659bed7ae290d8621f88ccfaa11719c719bd9855ad87fbd163362380}} 
+action\+\_\+indefinie&Aucune action définié \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{generer\_fichier\_binaire@{generer\_fichier\_binaire}!parse\_cmd.h@{parse\_cmd.h}}\index{parse\_cmd.h@{parse\_cmd.h}!generer\_fichier\_binaire@{generer\_fichier\_binaire}}}\mbox{\Hypertarget{parse__cmd_8h_a250372292659bed7ae290d8621f88ccfa7cfa1a9d93071f1731ce690d98d9cf77}\label{parse__cmd_8h_a250372292659bed7ae290d8621f88ccfa7cfa1a9d93071f1731ce690d98d9cf77}} 
+generer\+\_\+fichier\+\_\+binaire&Générer un fichier binaire -\/g \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{trouve\_poids\_min@{trouve\_poids\_min}!parse\_cmd.h@{parse\_cmd.h}}\index{parse\_cmd.h@{parse\_cmd.h}!trouve\_poids\_min@{trouve\_poids\_min}}}\mbox{\Hypertarget{parse__cmd_8h_a250372292659bed7ae290d8621f88ccfadad1573beb053674c1c3b5e0de444f3e}\label{parse__cmd_8h_a250372292659bed7ae290d8621f88ccfadad1573beb053674c1c3b5e0de444f3e}} 
+trouve\+\_\+poids\+\_\+min&Trouver l\textquotesingle{}arbre de poids minimal à partir des données stockées dans un fichier binaire -\/t \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{genere\_et\_trouve@{genere\_et\_trouve}!parse\_cmd.h@{parse\_cmd.h}}\index{parse\_cmd.h@{parse\_cmd.h}!genere\_et\_trouve@{genere\_et\_trouve}}}\mbox{\Hypertarget{parse__cmd_8h_a250372292659bed7ae290d8621f88ccfaf62342e1066ec12041b6eb25b58186c1}\label{parse__cmd_8h_a250372292659bed7ae290d8621f88ccfaf62342e1066ec12041b6eb25b58186c1}} 
+genere\+\_\+et\+\_\+trouve&Génére le fichier binaire et trouve l\textquotesingle{}abre de poids minimal. -\/b \\
+\hline
+
+\end{DoxyEnumFields}
+\mbox{\Hypertarget{parse__cmd_8h_af6a258d8f3ee5206d682d799316314b1}\label{parse__cmd_8h_af6a258d8f3ee5206d682d799316314b1}} 
+\index{parse\_cmd.h@{parse\_cmd.h}!bool@{bool}}
+\index{bool@{bool}!parse\_cmd.h@{parse\_cmd.h}}
+\doxysubsubsection{\texorpdfstring{bool}{bool}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{parse__cmd_8h_af6a258d8f3ee5206d682d799316314b1}{bool}}}
+
+
+
+Définit un type booléen. 
+
+Définit un type Action Ce type permet de définir les actions que le programme devra effectuer. 
+
+\doxysubsection{Documentation des fonctions}
+\mbox{\Hypertarget{parse__cmd_8h_a1d0ffe34ac3c1136b7555fea0d284062}\label{parse__cmd_8h_a1d0ffe34ac3c1136b7555fea0d284062}} 
+\index{parse\_cmd.h@{parse\_cmd.h}!free\_Options@{free\_Options}}
+\index{free\_Options@{free\_Options}!parse\_cmd.h@{parse\_cmd.h}}
+\doxysubsubsection{\texorpdfstring{free\_Options()}{free\_Options()}}
+{\footnotesize\ttfamily void free\+\_\+\+Options (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structOptions}{Options}} $\ast$}]{o }\end{DoxyParamCaption})}
+
+
+
+Libère les potentielles ressources utilisées pour les options o. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em $\ast$o} & Pointeur vers les options. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+void. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{parse__cmd_8h_a1e2df58f746d9d8f4757c5d5dd8ef9e4}\label{parse__cmd_8h_a1e2df58f746d9d8f4757c5d5dd8ef9e4}} 
+\index{parse\_cmd.h@{parse\_cmd.h}!init\_Options@{init\_Options}}
+\index{init\_Options@{init\_Options}!parse\_cmd.h@{parse\_cmd.h}}
+\doxysubsubsection{\texorpdfstring{init\_Options()}{init\_Options()}}
+{\footnotesize\ttfamily void init\+\_\+\+Options (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structOptions}{Options}} $\ast$}]{o }\end{DoxyParamCaption})}
+
+
+
+Initialise les options avec des valeurs par défaut. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em $\ast$o} & Pointeur vers les options. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+void. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{parse__cmd_8h_a5677e7749a4b0dc5d7f32b8f35abfaf6}\label{parse__cmd_8h_a5677e7749a4b0dc5d7f32b8f35abfaf6}} 
+\index{parse\_cmd.h@{parse\_cmd.h}!parse\_cmd@{parse\_cmd}}
+\index{parse\_cmd@{parse\_cmd}!parse\_cmd.h@{parse\_cmd.h}}
+\doxysubsubsection{\texorpdfstring{parse\_cmd()}{parse\_cmd()}}
+{\footnotesize\ttfamily parse\+\_\+cmd (\begin{DoxyParamCaption}\item[{int}]{argc,  }\item[{char $\ast$$\ast$}]{argv,  }\item[{\mbox{\hyperlink{structOptions}{Options}} $\ast$}]{o }\end{DoxyParamCaption})}
+
+
+
+Parse les arguments en ligne de commande et sauvegarde les options. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em argc} & nombre d\textquotesingle{}arguments \\
+\hline
+{\em $\ast$$\ast$argv} & arguments \\
+\hline
+{\em $\ast$o} & \mbox{\hyperlink{structOptions}{Options}} \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+void. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{parse__cmd_8h_a402ea961bfc2ffeee61e3a7c330b1559}\label{parse__cmd_8h_a402ea961bfc2ffeee61e3a7c330b1559}} 
+\index{parse\_cmd.h@{parse\_cmd.h}!print\_help@{print\_help}}
+\index{print\_help@{print\_help}!parse\_cmd.h@{parse\_cmd.h}}
+\doxysubsubsection{\texorpdfstring{print\_help()}{print\_help()}}
+{\footnotesize\ttfamily void print\+\_\+help (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+
+
+Afficher les options de ligne de commande du programme. 
+
+\begin{DoxyReturn}{Renvoie}
+void. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{parse__cmd_8h_a6fbea510a5de2acd69d4b39d2ad4bd09}\label{parse__cmd_8h_a6fbea510a5de2acd69d4b39d2ad4bd09}} 
+\index{parse\_cmd.h@{parse\_cmd.h}!print\_options@{print\_options}}
+\index{print\_options@{print\_options}!parse\_cmd.h@{parse\_cmd.h}}
+\doxysubsubsection{\texorpdfstring{print\_options()}{print\_options()}}
+{\footnotesize\ttfamily void print\+\_\+options (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structOptions}{Options}} $\ast$}]{o }\end{DoxyParamCaption})}
+
+
+
+Afficher les options vers la sortie standard (stdout) 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em $\ast$o} & Pointeur vers les options. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+void. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{parse__cmd_8h_a212e9668ae8b81a1352320a8f81248c9}\label{parse__cmd_8h_a212e9668ae8b81a1352320a8f81248c9}} 
+\index{parse\_cmd.h@{parse\_cmd.h}!split\_string@{split\_string}}
+\index{split\_string@{split\_string}!parse\_cmd.h@{parse\_cmd.h}}
+\doxysubsubsection{\texorpdfstring{split\_string()}{split\_string()}}
+{\footnotesize\ttfamily split\+\_\+string (\begin{DoxyParamCaption}\item[{char $\ast$$\ast$}]{tab,  }\item[{char $\ast$}]{s,  }\item[{char}]{c }\end{DoxyParamCaption})}
+
+
+
+Découpe une chaine de caractère selon un délimitateur Découpe s et stocke chaque mot découpé dans le tableau tab. Le délimatateur est donné par le caractère c. Attention, i faut que tab dispose de suffisament d\textquotesingle{}espace pour pouvoir ajouter chaque mot. De plus s est modifié. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em $\ast$$\ast$tab} & Tableau de char $\ast$. \\
+\hline
+{\em $\ast$s} & chaine de caractère à découper. \\
+\hline
+{\em c} & Caractère délimitateur. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+void. 
+\end{DoxyReturn}

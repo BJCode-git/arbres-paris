@@ -1,0 +1,59 @@
+\hypertarget{signal__handler_8h}{}\doxysection{Référence du fichier include/signal\+\_\+handler.h}
+\label{signal__handler_8h}\index{include/signal\_handler.h@{include/signal\_handler.h}}
+
+
+Gestion des signaux.  
+
+
+{\ttfamily \#include $<$signal.\+h$>$}\newline
+{\ttfamily \#include $<$unistd.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+Graphe des dépendances par inclusion de signal\+\_\+handler.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=281pt]{signal__handler_8h__incl}
+\end{center}
+\end{figure}
+Ce graphe montre quels fichiers incluent directement ou indirectement ce fichier \+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=228pt]{signal__handler_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{signal__handler_8h_a049ec5d0d03aee8e9a399b110d3ae9f6}\label{signal__handler_8h_a049ec5d0d03aee8e9a399b110d3ae9f6}} 
+void {\bfseries ignore\+\_\+temporairement\+\_\+signal} (int signum)
+\item 
+\mbox{\Hypertarget{signal__handler_8h_a560588b1949143a72b498dc944b6ac9a}\label{signal__handler_8h_a560588b1949143a72b498dc944b6ac9a}} 
+int {\bfseries is\+\_\+signal\+\_\+blocked} (int signum)
+\item 
+\mbox{\Hypertarget{signal__handler_8h_a6216fd32f2c9af8d1ae7d86ede7dcec4}\label{signal__handler_8h_a6216fd32f2c9af8d1ae7d86ede7dcec4}} 
+void {\bfseries set\+\_\+default\+\_\+handler} (struct sigaction $\ast$sighandler)
+\item 
+\mbox{\Hypertarget{signal__handler_8h_a66513ec1efdd78d96ca68863cac598af}\label{signal__handler_8h_a66513ec1efdd78d96ca68863cac598af}} 
+void {\bfseries reset\+\_\+signal\+\_\+flag} (int signum)
+\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{signal__handler_8h_ac86318e285054a3fd7cad2c76f27e415}\label{signal__handler_8h_ac86318e285054a3fd7cad2c76f27e415}} 
+volatile int {\bfseries SIGNAL\+\_\+\+BLOCKED}
+\item 
+\mbox{\Hypertarget{signal__handler_8h_a7ad665dc68aa59b1884c8ed35bcd1737}\label{signal__handler_8h_a7ad665dc68aa59b1884c8ed35bcd1737}} 
+struct sigaction {\bfseries OLD\+\_\+\+HANDLER}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Description détaillée}
+Gestion des signaux. 
+
+\begin{DoxyAuthor}{Auteur}
+Brelot Julien
+\end{DoxyAuthor}
+Permet de gérer l\textquotesingle{}interruption SIGINT. 

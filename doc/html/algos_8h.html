@@ -1,0 +1,467 @@
+<!-- HTML header for doxygen 1.9.1-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.9.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Arbre couvrant minimum: Référence du fichier include/algos.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<!-- ... other metadata & script includes ... -->
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeDarkModeToggle.lightModeIcon = '🌞'
+    DoxygenAwesomeDarkModeToggle.title = "Zwischen hellem/dunklem Modus wechseln"
+// icon from https://fonts.google.com/icons
+</script>
+<!-- ... other metadata & script includes ... -->
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeFragmentCopyButton.init()
+</script>
+<!-- ... other metadata & script includes ... -->
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeParagraphLink.init()
+</script>
+<!-- ... other metadata & script includes ... -->
+<script type="text/javascript" src="doxygen-awesome-interactive-toc.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeInteractiveToc.init()
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectalign" style="padding-left: 0.5em;">
+   <div id="projectname">Arbre couvrant minimum
+   </div>
+   <div id="projectbrief">Calcule l\&#39;arbre couvrant minimum à partir d\&#39;un fichier</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.9.1 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+var searchBox = new SearchBox("searchBox", "search",false,'Recherche','.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+$(function() {
+  initMenu('',true,false,'search.php','Recherche');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+$(document).ready(function(){initNavTree('algos_8h.html',''); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Fonctions</a> &#124;
+<a href="#var-members">Variables</a>  </div>
+  <div class="headertitle">
+<div class="title">Référence du fichier algos.h</div>  </div>
+</div><!--header-->
+<div class="contents">
+
+<p>Algorithmes pour les graphes.  
+<a href="#details">Plus de détails...</a></p>
+<div class="textblock"><code>#include &lt;float.h&gt;</code><br />
+<code>#include &lt;math.h&gt;</code><br />
+<code>#include &quot;<a class="el" href="queue_8h_source.html">queue.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="graphe_8h_source.html">graphe.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="signal__handler_8h_source.html">signal_handler.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Graphe des dépendances par inclusion de algos.h:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="algos_8h__incl.svg" width="595" height="336"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe>
+</div>
+</div>
+</div><div class="textblock"><div class="dynheader">
+Ce graphe montre quels fichiers incluent directement ou indirectement ce fichier :</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="algos_8h__dep__incl.svg" width="166" height="112"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe>
+</div>
+</div>
+</div>
+<p><a href="algos_8h_source.html">Aller au code source de ce fichier.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Fonctions</h2></td></tr>
+<tr class="memitem:a6c221870effffd31726ae2b26e437a11"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="algos_8h.html#a6c221870effffd31726ae2b26e437a11">distance_euclidienne_au_carre</a> (<a class="el" href="structPoint.html">Point</a> *a, <a class="el" href="structPoint.html">Point</a> *b)</td></tr>
+<tr class="memdesc:a6c221870effffd31726ae2b26e437a11"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calcul de la distance euclidienne entre 2 points en coordonnées cartésiennes .  <a href="algos_8h.html#a6c221870effffd31726ae2b26e437a11">Plus de détails...</a><br /></td></tr>
+<tr class="separator:a6c221870effffd31726ae2b26e437a11"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af2a6922bfac26da39c050a470455f430"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="algos_8h.html#af2a6922bfac26da39c050a470455f430">distance</a> (<a class="el" href="structPoint.html">Point</a> *a, <a class="el" href="structPoint.html">Point</a> *b)</td></tr>
+<tr class="memdesc:af2a6922bfac26da39c050a470455f430"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calcul de la distance euclidienne entre 2 points en coordonnées WGS 84.  <a href="algos_8h.html#af2a6922bfac26da39c050a470455f430">Plus de détails...</a><br /></td></tr>
+<tr class="separator:af2a6922bfac26da39c050a470455f430"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a37cd47e2d1bb78fec7df248b7a133057"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="algos_8h.html#a37cd47e2d1bb78fec7df248b7a133057">arbre_couvrant_heavy_memory</a> (<a class="el" href="structGraphe.html">Graphe</a> *G, double longueur_max)</td></tr>
+<tr class="memdesc:a37cd47e2d1bb78fec7df248b7a133057"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fonction qui calcule l'arbre couvrant de poids minimum en utilisant Prim.  <a href="algos_8h.html#a37cd47e2d1bb78fec7df248b7a133057">Plus de détails...</a><br /></td></tr>
+<tr class="separator:a37cd47e2d1bb78fec7df248b7a133057"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af82bd6a5ac9cd25d4490168296932ee1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="algos_8h.html#af82bd6a5ac9cd25d4490168296932ee1">arbre_couvrant_light_memory_</a> (<a class="el" href="structGraphe.html">Graphe</a> *G, double longueur_max)</td></tr>
+<tr class="memdesc:af82bd6a5ac9cd25d4490168296932ee1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fonction qui calcule l'arbre couvrant de poids minimum en utilisant Prim. Fonction analogue à arbre_couvrant_heavy_memory. Celle-ci est en O(n³) en temps et O(1) en espace.  <a href="algos_8h.html#af82bd6a5ac9cd25d4490168296932ee1">Plus de détails...</a><br /></td></tr>
+<tr class="separator:af82bd6a5ac9cd25d4490168296932ee1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0e84333c492b692123f124152494343e"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="algos_8h.html#a0e84333c492b692123f124152494343e">est_connexe</a> (<a class="el" href="structGraphe.html">Graphe</a> *G)</td></tr>
+<tr class="memdesc:a0e84333c492b692123f124152494343e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fonction qui détermine si un graphe est connexe ou non.  <a href="algos_8h.html#a0e84333c492b692123f124152494343e">Plus de détails...</a><br /></td></tr>
+<tr class="separator:a0e84333c492b692123f124152494343e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5060cd54b56a54aeae0c0fa3dea86ec7"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="algos_8h.html#a5060cd54b56a54aeae0c0fa3dea86ec7">extrait_plus_grande_composante_connexe</a> (<a class="el" href="structGraphe.html">Graphe</a> *G, <a class="el" href="structOptions.html">Options</a> *o)</td></tr>
+<tr class="memdesc:a5060cd54b56a54aeae0c0fa3dea86ec7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fonction qui trouve les composantes connexes et restreint le graphe à la plus grande (en nombre de sommets). Cette fonction sauvegarde les statistiques des composantes dans le fichier de sauvegarde des résultats indiqué dans les <a class="el" href="structOptions.html" title="Objet qui permet de stocker les options et autres paramètres du programme.">Options</a>.  <a href="algos_8h.html#a5060cd54b56a54aeae0c0fa3dea86ec7">Plus de détails...</a><br /></td></tr>
+<tr class="separator:a5060cd54b56a54aeae0c0fa3dea86ec7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a28013cc15b56439b71256f4170059b76"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="algos_8h.html#a28013cc15b56439b71256f4170059b76">diametre</a> (<a class="el" href="structGraphe.html">Graphe</a> *G)</td></tr>
+<tr class="memdesc:a28013cc15b56439b71256f4170059b76"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fonction qui calcul le diamètre du graphe.  <a href="algos_8h.html#a28013cc15b56439b71256f4170059b76">Plus de détails...</a><br /></td></tr>
+<tr class="separator:a28013cc15b56439b71256f4170059b76"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a542e738ad2e81450490659732c712ff2"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="algos_8h.html#a542e738ad2e81450490659732c712ff2">degre_moyen</a> (<a class="el" href="structGraphe.html">Graphe</a> *G)</td></tr>
+<tr class="memdesc:a542e738ad2e81450490659732c712ff2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fonction qui calcul le degré moyen du graphe.  <a href="algos_8h.html#a542e738ad2e81450490659732c712ff2">Plus de détails...</a><br /></td></tr>
+<tr class="separator:a542e738ad2e81450490659732c712ff2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a8958f07f911c39b2a24b4d743c8c7457"><td class="memItemLeft" align="right" valign="top"><a id="a8958f07f911c39b2a24b4d743c8c7457"></a>
+size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="algos_8h.html#a8958f07f911c39b2a24b4d743c8c7457">nb_arbres_traites</a></td></tr>
+<tr class="memdesc:a8958f07f911c39b2a24b4d743c8c7457"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indique le nombre d'arbres traités Cette variable sert en cas d'interruption. Elle est globale pour que les algorithmes puissent y accéder et la modifier, tout comme les fonctions de gestion d'interruption. <br /></td></tr>
+<tr class="separator:a8958f07f911c39b2a24b4d743c8c7457"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aef8e93659d9e395f8bf857ac14ad0351"><td class="memItemLeft" align="right" valign="top"><a id="aef8e93659d9e395f8bf857ac14ad0351"></a>
+size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="algos_8h.html#aef8e93659d9e395f8bf857ac14ad0351">indice_arbre_traite</a></td></tr>
+<tr class="memdesc:aef8e93659d9e395f8bf857ac14ad0351"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indique l'indice du dernier arbre traité Cette variable sert en cas d'interruption. Elle est globale pour que les algorithmes puissent y accéder et la modifier, tout comme les fonctions de gestion d'interruption. <br /></td></tr>
+<tr class="separator:aef8e93659d9e395f8bf857ac14ad0351"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Description détaillée</h2>
+<div class="textblock"><p>Algorithmes pour les graphes. </p>
+<dl class="section author"><dt>Auteur</dt><dd>Brelot Julien</dd></dl>
+<p>Fichier contenant les algorithmes sur le graphes (parcours, connexité, Prim, etc..) </p>
+</div><h2 class="groupheader">Documentation des fonctions</h2>
+<a id="a37cd47e2d1bb78fec7df248b7a133057"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37cd47e2d1bb78fec7df248b7a133057">&#9670;&nbsp;</a></span>arbre_couvrant_heavy_memory()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int arbre_couvrant_heavy_memory </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structGraphe.html">Graphe</a> *&#160;</td>
+          <td class="paramname"><em>G</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>longueur_max</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Fonction qui calcule l'arbre couvrant de poids minimum en utilisant Prim. </p>
+<p>On suppose le graphe en entré complet (tous les arbres peuvent à priori être relié à tous les autres). On construit donc progressivement les arcs. Pour cela, on utilise un tableau des distances, si on ne peut allouer plus de mémoire, On appelle arbre_couvrant_light_memory_qui travaille en place mais en O(n³). Cette fonction est en O(n²) en temps et O(n) en espace, avec n le nombre de sommet. La valeur de retour indique si on a réussi le calcul, s'il y a eu un interruption où si le graphe n'est à priori pas connexe. En effet, à cause de la limite de longueur d'un arc, le graphe ainsi modifié peut ne pas être un arbre. Ainsi il se peut que le graphe ne soit pas connexe.</p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">*G</td><td>Pointeur vers le <a class="el" href="structGraphe.html" title="Objet qui représente un graphe.">Graphe</a>. </td></tr>
+    <tr><td class="paramname">*longueur_max</td><td>Longueur max d'un arc entre 2 sommets. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>-1 s'il y a eu une interruption (SIGINT) ou un problème, 1 si l'arbre est connexe, 0 s'il ne l'est pas à priori. </dd></dl>
+
+</div>
+</div>
+<a id="af82bd6a5ac9cd25d4490168296932ee1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af82bd6a5ac9cd25d4490168296932ee1">&#9670;&nbsp;</a></span>arbre_couvrant_light_memory_()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int arbre_couvrant_light_memory_ </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structGraphe.html">Graphe</a> *&#160;</td>
+          <td class="paramname"><em>G</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>longueur_max</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Fonction qui calcule l'arbre couvrant de poids minimum en utilisant Prim. Fonction analogue à arbre_couvrant_heavy_memory. Celle-ci est en O(n³) en temps et O(1) en espace. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">*G</td><td>Pointeur vers le <a class="el" href="structGraphe.html" title="Objet qui représente un graphe.">Graphe</a>. </td></tr>
+    <tr><td class="paramname">*longueur_max</td><td>Longueur max d'un arc entre 2 sommets. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>void </dd></dl>
+
+</div>
+</div>
+<a id="a542e738ad2e81450490659732c712ff2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a542e738ad2e81450490659732c712ff2">&#9670;&nbsp;</a></span>degre_moyen()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float degre_moyen </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structGraphe.html">Graphe</a> *&#160;</td>
+          <td class="paramname"><em>G</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Fonction qui calcul le degré moyen du graphe. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">*G</td><td>Pointeur vers le <a class="el" href="structGraphe.html" title="Objet qui représente un graphe.">Graphe</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>-1 s'il y a un problème,le degré moyen sinon. </dd></dl>
+
+</div>
+</div>
+<a id="a28013cc15b56439b71256f4170059b76"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a28013cc15b56439b71256f4170059b76">&#9670;&nbsp;</a></span>diametre()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double diametre </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structGraphe.html">Graphe</a> *&#160;</td>
+          <td class="paramname"><em>G</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Fonction qui calcul le diamètre du graphe. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">*G</td><td>Pointeur vers le <a class="el" href="structGraphe.html" title="Objet qui représente un graphe.">Graphe</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>-1 s'il y a un problème, le diamètre sinon. </dd></dl>
+
+</div>
+</div>
+<a id="af2a6922bfac26da39c050a470455f430"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af2a6922bfac26da39c050a470455f430">&#9670;&nbsp;</a></span>distance()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float distance </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structPoint.html">Point</a> *&#160;</td>
+          <td class="paramname"><em>a</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structPoint.html">Point</a> *&#160;</td>
+          <td class="paramname"><em>b</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Calcul de la distance euclidienne entre 2 points en coordonnées WGS 84. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">*a</td><td>Pointeur vers le premier point. </td></tr>
+    <tr><td class="paramname">*b</td><td>Pointeur vers le deuxième point. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>Distance entre les deux points. </dd></dl>
+
+</div>
+</div>
+<a id="a6c221870effffd31726ae2b26e437a11"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c221870effffd31726ae2b26e437a11">&#9670;&nbsp;</a></span>distance_euclidienne_au_carre()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float distance_euclidienne_au_carre </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structPoint.html">Point</a> *&#160;</td>
+          <td class="paramname"><em>a</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structPoint.html">Point</a> *&#160;</td>
+          <td class="paramname"><em>b</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Calcul de la distance euclidienne entre 2 points en coordonnées cartésiennes . </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">*a</td><td>Pointeur vers le premier point. </td></tr>
+    <tr><td class="paramname">*b</td><td>Pointeur vers le deuxième point. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>Distance entre les deux points. </dd></dl>
+
+</div>
+</div>
+<a id="a0e84333c492b692123f124152494343e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0e84333c492b692123f124152494343e">&#9670;&nbsp;</a></span>est_connexe()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int est_connexe </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structGraphe.html">Graphe</a> *&#160;</td>
+          <td class="paramname"><em>G</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Fonction qui détermine si un graphe est connexe ou non. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">*G</td><td>Pointeur vers le <a class="el" href="structGraphe.html" title="Objet qui représente un graphe.">Graphe</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>-1 s'il y a un problème, 1 si l'arbre est connexe, 0 s'il ne l'est pas. </dd></dl>
+
+</div>
+</div>
+<a id="a5060cd54b56a54aeae0c0fa3dea86ec7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5060cd54b56a54aeae0c0fa3dea86ec7">&#9670;&nbsp;</a></span>extrait_plus_grande_composante_connexe()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int extrait_plus_grande_composante_connexe </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structGraphe.html">Graphe</a> *&#160;</td>
+          <td class="paramname"><em>G</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structOptions.html">Options</a> *&#160;</td>
+          <td class="paramname"><em>o</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Fonction qui trouve les composantes connexes et restreint le graphe à la plus grande (en nombre de sommets). Cette fonction sauvegarde les statistiques des composantes dans le fichier de sauvegarde des résultats indiqué dans les <a class="el" href="structOptions.html" title="Objet qui permet de stocker les options et autres paramètres du programme.">Options</a>. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">*G</td><td>Pointeur vers le <a class="el" href="structGraphe.html" title="Objet qui représente un graphe.">Graphe</a>. </td></tr>
+    <tr><td class="paramname">*o</td><td>Pointeurs vers les options. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>-1 s'il y a un problème,0 sinon. </dd></dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li><li class="navelem"><a class="el" href="algos_8h.html">algos.h</a></li>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1 </li>
+  </ul>
+</div>
+</body>
+</html>

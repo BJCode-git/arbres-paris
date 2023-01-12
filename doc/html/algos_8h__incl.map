@@ -1,0 +1,16 @@
+<map id="include/algos.h" name="include/algos.h">
+<area shape="rect" id="node1" title="Algorithmes pour les graphes." alt="" coords="138,5,258,32"/>
+<area shape="rect" id="node2" title=" " alt="" coords="5,80,68,107"/>
+<area shape="rect" id="node3" title=" " alt="" coords="92,80,160,107"/>
+<area shape="rect" id="node4" href="$queue_8h.html" title="Structure de queue pour certains algorithmes." alt="" coords="105,229,179,256"/>
+<area shape="rect" id="node6" href="$graphe_8h.html" title="Structure de Graphe." alt="" coords="236,80,315,107"/>
+<area shape="rect" id="node12" href="$signal__handler_8h.html" title="Gestion des signaux." alt="" coords="363,80,491,107"/>
+<area shape="rect" id="node5" title=" " alt="" coords="69,304,140,331"/>
+<area shape="rect" id="node7" href="$arbre_8h.html" title="Structure pour modéliser les arbres." alt="" coords="241,155,309,181"/>
+<area shape="rect" id="node8" href="$parse__cmd_8h.html" title="Prise en charge des options en ligne de commande." alt="" coords="223,229,328,256"/>
+<area shape="rect" id="node9" title=" " alt="" coords="165,304,231,331"/>
+<area shape="rect" id="node10" title=" " alt="" coords="356,304,427,331"/>
+<area shape="rect" id="node11" title=" " alt="" coords="256,304,332,331"/>
+<area shape="rect" id="node13" title=" " alt="" coords="416,155,489,181"/>
+<area shape="rect" id="node14" title=" " alt="" coords="514,155,589,181"/>
+</map>

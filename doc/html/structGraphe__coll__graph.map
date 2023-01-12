@@ -1,0 +1,6 @@
+<map id="Graphe" name="Graphe">
+<area shape="rect" id="node1" title="Objet qui représente un graphe." alt="" coords="69,184,138,211"/>
+<area shape="rect" id="node2" href="$structArbre__Algos.html" title="Objet qui représente un arbre avec seulement les données utiles pour les algorithmes." alt="" coords="5,95,105,121"/>
+<area shape="rect" id="node3" href="$structPoint.html" title=" " alt="" coords="28,5,83,32"/>
+<area shape="rect" id="node4" href="$structArc.html" title="Objet qui représente un arc (soit une corde entre 2 arbres ). Il s&#39;agit d&#39;un couple qui relie l&#39;indic..." alt="" coords="130,95,173,121"/>
+</map>

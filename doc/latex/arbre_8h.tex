@@ -1,0 +1,93 @@
+\hypertarget{arbre_8h}{}\doxysection{Référence du fichier include/arbre.h}
+\label{arbre_8h}\index{include/arbre.h@{include/arbre.h}}
+
+
+Structure pour modéliser les arbres.  
+
+
+{\ttfamily \#include \char`\"{}parse\+\_\+cmd.\+h\char`\"{}}\newline
+Graphe des dépendances par inclusion de arbre.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=348pt]{arbre_8h__incl}
+\end{center}
+\end{figure}
+Ce graphe montre quels fichiers incluent directement ou indirectement ce fichier \+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=306pt]{arbre_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Structures de données}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structArbre}{Arbre}}
+\begin{DoxyCompactList}\small\item\em Objet qui représente un arbre et toutes ses données. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Définitions de type}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{arbre_8h_a73231abf73ab39a75888ff60301a6c18}\label{arbre_8h_a73231abf73ab39a75888ff60301a6c18}} 
+typedef struct \mbox{\hyperlink{structArbre}{Arbre}} {\bfseries Arbre}
+\end{DoxyCompactItemize}
+\doxysubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{arbre_8h_a626e33bfaa377a4dbca4c275c77a652c}{fprint\+\_\+arbre}} (FILE $\ast$f, \mbox{\hyperlink{structArbre}{Arbre}} $\ast$a)
+\begin{DoxyCompactList}\small\item\em Ecrit les informations d\textquotesingle{}un arbre. Envoi les informations de l\textquotesingle{}arbre $\ast$a vers le flux $\ast$f. La fonction n\textquotesingle{}ouvre ni ne ferme le flux $\ast$f. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{parse__cmd_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} \mbox{\hyperlink{arbre_8h_a5a670159ea1c6428c866768275b01c0a}{match\+\_\+options}} (\mbox{\hyperlink{structArbre}{Arbre}} $\ast$a, \mbox{\hyperlink{structOptions}{Options}} $\ast$o)
+\begin{DoxyCompactList}\small\item\em Indique si l\textquotesingle{}arbre correspond aux critères de sélection en option. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Description détaillée}
+Structure pour modéliser les arbres. 
+
+\begin{DoxyAuthor}{Auteur}
+Brelot Julien
+\end{DoxyAuthor}
+Fichier qui définit l\textquotesingle{}objet arbre aisni que les fonctions associées 
+
+\doxysubsection{Documentation des fonctions}
+\mbox{\Hypertarget{arbre_8h_a626e33bfaa377a4dbca4c275c77a652c}\label{arbre_8h_a626e33bfaa377a4dbca4c275c77a652c}} 
+\index{arbre.h@{arbre.h}!fprint\_arbre@{fprint\_arbre}}
+\index{fprint\_arbre@{fprint\_arbre}!arbre.h@{arbre.h}}
+\doxysubsubsection{\texorpdfstring{fprint\_arbre()}{fprint\_arbre()}}
+{\footnotesize\ttfamily void fprint\+\_\+arbre (\begin{DoxyParamCaption}\item[{FILE $\ast$}]{f,  }\item[{\mbox{\hyperlink{structArbre}{Arbre}} $\ast$}]{a }\end{DoxyParamCaption})}
+
+
+
+Ecrit les informations d\textquotesingle{}un arbre. Envoi les informations de l\textquotesingle{}arbre $\ast$a vers le flux $\ast$f. La fonction n\textquotesingle{}ouvre ni ne ferme le flux $\ast$f. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em $\ast$f} & Pointeur vers un flux de fichier. \\
+\hline
+{\em $\ast$a} & Pointeur vers un arbre. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+void. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{arbre_8h_a5a670159ea1c6428c866768275b01c0a}\label{arbre_8h_a5a670159ea1c6428c866768275b01c0a}} 
+\index{arbre.h@{arbre.h}!match\_options@{match\_options}}
+\index{match\_options@{match\_options}!arbre.h@{arbre.h}}
+\doxysubsubsection{\texorpdfstring{match\_options()}{match\_options()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{parse__cmd_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} match\+\_\+options (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structArbre}{Arbre}} $\ast$}]{a,  }\item[{\mbox{\hyperlink{structOptions}{Options}} $\ast$}]{o }\end{DoxyParamCaption})}
+
+
+
+Indique si l\textquotesingle{}arbre correspond aux critères de sélection en option. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em $\ast$a} & Pointeur vers l\textquotesingle{}arbre. \\
+\hline
+{\em $\ast$o} & Pointeur vers les options. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+un booléen. Vrai si l\textquotesingle{}arbre correspond aux critères, faux sinon. 
+\end{DoxyReturn}

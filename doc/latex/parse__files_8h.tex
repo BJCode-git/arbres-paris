@@ -1,0 +1,125 @@
+\hypertarget{parse__files_8h}{}\doxysection{Référence du fichier include/parse\+\_\+files.h}
+\label{parse__files_8h}\index{include/parse\_files.h@{include/parse\_files.h}}
+
+
+Prise en charge des actions à executer, et gestion des données.  
+
+
+{\ttfamily \#include $<$SDL2/\+SDL.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include \char`\"{}arbre.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}algos.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}signal\+\_\+handler.\+h\char`\"{}}\newline
+Graphe des dépendances par inclusion de parse\+\_\+files.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{parse__files_8h__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{parse__files_8h_a3767fe0f2cd5a5993339fe0700f63669}{safe\+\_\+exit}} (int status, \mbox{\hyperlink{structOptions}{Options}} $\ast$o, \mbox{\hyperlink{structGraphe}{Graphe}} $\ast$G)
+\begin{DoxyCompactList}\small\item\em Permet de quitter le programme en libérant toutes les ressources Cette fonction est appelée en cas d\textquotesingle{}interruption, on ferme si bsoin les flux et on libére la mémoire. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{parse__files_8h_ab98d162705f5b46e38e8797cee61c65c}{handle\+\_\+data}} (\mbox{\hyperlink{structOptions}{Options}} $\ast$o, \mbox{\hyperlink{structGraphe}{Graphe}} $\ast$G)
+\begin{DoxyCompactList}\small\item\em Fonction qui réalise les actions appropriées en fonction des options. Cette fonction nécessite des pointeurs afin de pouvoir appeler les fontcions d\textquotesingle{}interruptions avec ces pointeurs en cas de problème. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{parse__files_8h_a4937c246a14bb406c833c642b2685ff6}{parse\+\_\+csv}} (\mbox{\hyperlink{structOptions}{Options}} $\ast$o)
+\begin{DoxyCompactList}\small\item\em Fonction qui parse le fichier de données csv On procéde ligne par ligne. Si lors de la lecture d\textquotesingle{}une ligne le format ne correspond, on a un problème, on avertit alors l\textquotesingle{}utilisateur et on quitte le programme. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{parse__files_8h_aeef8ca1b81da46c7936d7be2f01ede8f}\label{parse__files_8h_aeef8ca1b81da46c7936d7be2f01ede8f}} 
+void {\bfseries load\+\_\+data} (\mbox{\hyperlink{structOptions}{Options}} $\ast$o, \mbox{\hyperlink{structGraphe}{Graphe}} $\ast$G)
+\item 
+\mbox{\Hypertarget{parse__files_8h_ae0291360b521b92bdf44c74ac6fd4c59}\label{parse__files_8h_ae0291360b521b92bdf44c74ac6fd4c59}} 
+void {\bfseries save\+\_\+result} (\mbox{\hyperlink{structOptions}{Options}} $\ast$o, \mbox{\hyperlink{structGraphe}{Graphe}} $\ast$G)
+\item 
+\mbox{\Hypertarget{parse__files_8h_a47a7c0514a5b79f7bc6dbf12dba00d8f}\label{parse__files_8h_a47a7c0514a5b79f7bc6dbf12dba00d8f}} 
+void {\bfseries save\+\_\+stats} (\mbox{\hyperlink{structOptions}{Options}} $\ast$o, \mbox{\hyperlink{structGraphe}{Graphe}} $\ast$G)
+\item 
+\mbox{\Hypertarget{parse__files_8h_aaa7746f2c15872c33cc6989814368d5d}\label{parse__files_8h_aaa7746f2c15872c33cc6989814368d5d}} 
+void {\bfseries clean\+\_\+exit\+\_\+on\+\_\+sig} (int signum, \mbox{\hyperlink{structOptions}{Options}} $\ast$o, \mbox{\hyperlink{structGraphe}{Graphe}} $\ast$G)
+\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{parse__files_8h_a0043cae93bdb9ccf2379044f7b8ec1d6}\label{parse__files_8h_a0043cae93bdb9ccf2379044f7b8ec1d6}} 
+size\+\_\+t {\bfseries nb\+\_\+arbres\+\_\+traites}
+\item 
+\mbox{\Hypertarget{parse__files_8h_ab9ddbeb81f22782caa608feef84a4ef2}\label{parse__files_8h_ab9ddbeb81f22782caa608feef84a4ef2}} 
+size\+\_\+t {\bfseries indice\+\_\+arbre\+\_\+traite}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Description détaillée}
+Prise en charge des actions à executer, et gestion des données. 
+
+\begin{DoxyAuthor}{Auteur}
+Brelot Julien
+\end{DoxyAuthor}
+Fichier qui permet de parser les fichiers, sauver les données en binaire, 
+
+\doxysubsection{Documentation des fonctions}
+\mbox{\Hypertarget{parse__files_8h_ab98d162705f5b46e38e8797cee61c65c}\label{parse__files_8h_ab98d162705f5b46e38e8797cee61c65c}} 
+\index{parse\_files.h@{parse\_files.h}!handle\_data@{handle\_data}}
+\index{handle\_data@{handle\_data}!parse\_files.h@{parse\_files.h}}
+\doxysubsubsection{\texorpdfstring{handle\_data()}{handle\_data()}}
+{\footnotesize\ttfamily handle\+\_\+data (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structOptions}{Options}} $\ast$}]{o,  }\item[{\mbox{\hyperlink{structGraphe}{Graphe}} $\ast$}]{G }\end{DoxyParamCaption})}
+
+
+
+Fonction qui réalise les actions appropriées en fonction des options. Cette fonction nécessite des pointeurs afin de pouvoir appeler les fontcions d\textquotesingle{}interruptions avec ces pointeurs en cas de problème. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em $\ast$o} & Pointeur d\textquotesingle{}\mbox{\hyperlink{structOptions}{Options}} \\
+\hline
+{\em $\ast$G} & Pointeur de \mbox{\hyperlink{structGraphe}{Graphe}} sur lequel vont travailler les algorithmes \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+void. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{parse__files_8h_a4937c246a14bb406c833c642b2685ff6}\label{parse__files_8h_a4937c246a14bb406c833c642b2685ff6}} 
+\index{parse\_files.h@{parse\_files.h}!parse\_csv@{parse\_csv}}
+\index{parse\_csv@{parse\_csv}!parse\_files.h@{parse\_files.h}}
+\doxysubsubsection{\texorpdfstring{parse\_csv()}{parse\_csv()}}
+{\footnotesize\ttfamily parse\+\_\+csv (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structOptions}{Options}} $\ast$}]{o }\end{DoxyParamCaption})}
+
+
+
+Fonction qui parse le fichier de données csv On procéde ligne par ligne. Si lors de la lecture d\textquotesingle{}une ligne le format ne correspond, on a un problème, on avertit alors l\textquotesingle{}utilisateur et on quitte le programme. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em argc} & nombre d\textquotesingle{}arguments \\
+\hline
+{\em $\ast$$\ast$argv} & arguments \\
+\hline
+{\em $\ast$o} & \mbox{\hyperlink{structOptions}{Options}} \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+void. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{parse__files_8h_a3767fe0f2cd5a5993339fe0700f63669}\label{parse__files_8h_a3767fe0f2cd5a5993339fe0700f63669}} 
+\index{parse\_files.h@{parse\_files.h}!safe\_exit@{safe\_exit}}
+\index{safe\_exit@{safe\_exit}!parse\_files.h@{parse\_files.h}}
+\doxysubsubsection{\texorpdfstring{safe\_exit()}{safe\_exit()}}
+{\footnotesize\ttfamily safe\+\_\+exit (\begin{DoxyParamCaption}\item[{int}]{status,  }\item[{\mbox{\hyperlink{structOptions}{Options}} $\ast$}]{o,  }\item[{\mbox{\hyperlink{structGraphe}{Graphe}} $\ast$}]{G }\end{DoxyParamCaption})}
+
+
+
+Permet de quitter le programme en libérant toutes les ressources Cette fonction est appelée en cas d\textquotesingle{}interruption, on ferme si bsoin les flux et on libére la mémoire. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em status} & statut de sortie du porgramme \\
+\hline
+{\em $\ast$o} & Pointeur d\textquotesingle{}\mbox{\hyperlink{structOptions}{Options}} pour libérer les ressources associées \\
+\hline
+{\em $\ast$G} & Pointeur de \mbox{\hyperlink{structGraphe}{Graphe}} pour libérer les ressources associées \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+void. 
+\end{DoxyReturn}

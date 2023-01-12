@@ -1,0 +1,223 @@
+\hypertarget{algos_8h}{}\doxysection{Référence du fichier include/algos.h}
+\label{algos_8h}\index{include/algos.h@{include/algos.h}}
+
+
+Algorithmes pour les graphes.  
+
+
+{\ttfamily \#include $<$float.\+h$>$}\newline
+{\ttfamily \#include $<$math.\+h$>$}\newline
+{\ttfamily \#include \char`\"{}queue.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}graphe.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}signal\+\_\+handler.\+h\char`\"{}}\newline
+Graphe des dépendances par inclusion de algos.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{algos_8h__incl}
+\end{center}
+\end{figure}
+Ce graphe montre quels fichiers incluent directement ou indirectement ce fichier \+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=196pt]{algos_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+float \mbox{\hyperlink{algos_8h_a6c221870effffd31726ae2b26e437a11}{distance\+\_\+euclidienne\+\_\+au\+\_\+carre}} (\mbox{\hyperlink{structPoint}{Point}} $\ast$a, \mbox{\hyperlink{structPoint}{Point}} $\ast$b)
+\begin{DoxyCompactList}\small\item\em Calcul de la distance euclidienne entre 2 points en coordonnées cartésiennes . \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{algos_8h_af2a6922bfac26da39c050a470455f430}{distance}} (\mbox{\hyperlink{structPoint}{Point}} $\ast$a, \mbox{\hyperlink{structPoint}{Point}} $\ast$b)
+\begin{DoxyCompactList}\small\item\em Calcul de la distance euclidienne entre 2 points en coordonnées WGS 84. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{algos_8h_a37cd47e2d1bb78fec7df248b7a133057}{arbre\+\_\+couvrant\+\_\+heavy\+\_\+memory}} (\mbox{\hyperlink{structGraphe}{Graphe}} $\ast$G, double longueur\+\_\+max)
+\begin{DoxyCompactList}\small\item\em Fonction qui calcule l\textquotesingle{}arbre couvrant de poids minimum en utilisant Prim. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{algos_8h_af82bd6a5ac9cd25d4490168296932ee1}{arbre\+\_\+couvrant\+\_\+light\+\_\+memory\+\_\+}} (\mbox{\hyperlink{structGraphe}{Graphe}} $\ast$G, double longueur\+\_\+max)
+\begin{DoxyCompactList}\small\item\em Fonction qui calcule l\textquotesingle{}arbre couvrant de poids minimum en utilisant Prim. Fonction analogue à arbre\+\_\+couvrant\+\_\+heavy\+\_\+memory. Celle-\/ci est en O(n³) en temps et O(1) en espace. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{algos_8h_a0e84333c492b692123f124152494343e}{est\+\_\+connexe}} (\mbox{\hyperlink{structGraphe}{Graphe}} $\ast$G)
+\begin{DoxyCompactList}\small\item\em Fonction qui détermine si un graphe est connexe ou non. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{algos_8h_a5060cd54b56a54aeae0c0fa3dea86ec7}{extrait\+\_\+plus\+\_\+grande\+\_\+composante\+\_\+connexe}} (\mbox{\hyperlink{structGraphe}{Graphe}} $\ast$G, \mbox{\hyperlink{structOptions}{Options}} $\ast$o)
+\begin{DoxyCompactList}\small\item\em Fonction qui trouve les composantes connexes et restreint le graphe à la plus grande (en nombre de sommets). Cette fonction sauvegarde les statistiques des composantes dans le fichier de sauvegarde des résultats indiqué dans les \mbox{\hyperlink{structOptions}{Options}}. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{algos_8h_a28013cc15b56439b71256f4170059b76}{diametre}} (\mbox{\hyperlink{structGraphe}{Graphe}} $\ast$G)
+\begin{DoxyCompactList}\small\item\em Fonction qui calcul le diamètre du graphe. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{algos_8h_a542e738ad2e81450490659732c712ff2}{degre\+\_\+moyen}} (\mbox{\hyperlink{structGraphe}{Graphe}} $\ast$G)
+\begin{DoxyCompactList}\small\item\em Fonction qui calcul le degré moyen du graphe. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{algos_8h_a8958f07f911c39b2a24b4d743c8c7457}\label{algos_8h_a8958f07f911c39b2a24b4d743c8c7457}} 
+size\+\_\+t \mbox{\hyperlink{algos_8h_a8958f07f911c39b2a24b4d743c8c7457}{nb\+\_\+arbres\+\_\+traites}}
+\begin{DoxyCompactList}\small\item\em Indique le nombre d\textquotesingle{}arbres traités Cette variable sert en cas d\textquotesingle{}interruption. Elle est globale pour que les algorithmes puissent y accéder et la modifier, tout comme les fonctions de gestion d\textquotesingle{}interruption. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{algos_8h_aef8e93659d9e395f8bf857ac14ad0351}\label{algos_8h_aef8e93659d9e395f8bf857ac14ad0351}} 
+size\+\_\+t \mbox{\hyperlink{algos_8h_aef8e93659d9e395f8bf857ac14ad0351}{indice\+\_\+arbre\+\_\+traite}}
+\begin{DoxyCompactList}\small\item\em Indique l\textquotesingle{}indice du dernier arbre traité Cette variable sert en cas d\textquotesingle{}interruption. Elle est globale pour que les algorithmes puissent y accéder et la modifier, tout comme les fonctions de gestion d\textquotesingle{}interruption. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Description détaillée}
+Algorithmes pour les graphes. 
+
+\begin{DoxyAuthor}{Auteur}
+Brelot Julien
+\end{DoxyAuthor}
+Fichier contenant les algorithmes sur le graphes (parcours, connexité, Prim, etc..) 
+
+\doxysubsection{Documentation des fonctions}
+\mbox{\Hypertarget{algos_8h_a37cd47e2d1bb78fec7df248b7a133057}\label{algos_8h_a37cd47e2d1bb78fec7df248b7a133057}} 
+\index{algos.h@{algos.h}!arbre\_couvrant\_heavy\_memory@{arbre\_couvrant\_heavy\_memory}}
+\index{arbre\_couvrant\_heavy\_memory@{arbre\_couvrant\_heavy\_memory}!algos.h@{algos.h}}
+\doxysubsubsection{\texorpdfstring{arbre\_couvrant\_heavy\_memory()}{arbre\_couvrant\_heavy\_memory()}}
+{\footnotesize\ttfamily int arbre\+\_\+couvrant\+\_\+heavy\+\_\+memory (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGraphe}{Graphe}} $\ast$}]{G,  }\item[{double}]{longueur\+\_\+max }\end{DoxyParamCaption})}
+
+
+
+Fonction qui calcule l\textquotesingle{}arbre couvrant de poids minimum en utilisant Prim. 
+
+On suppose le graphe en entré complet (tous les arbres peuvent à priori être relié à tous les autres). On construit donc progressivement les arcs. Pour cela, on utilise un tableau des distances, si on ne peut allouer plus de mémoire, On appelle arbre\+\_\+couvrant\+\_\+light\+\_\+memory\+\_\+qui travaille en place mais en O(n³). Cette fonction est en O(n²) en temps et O(n) en espace, avec n le nombre de sommet. La valeur de retour indique si on a réussi le calcul, s\textquotesingle{}il y a eu un interruption où si le graphe n\textquotesingle{}est à priori pas connexe. En effet, à cause de la limite de longueur d\textquotesingle{}un arc, le graphe ainsi modifié peut ne pas être un arbre. Ainsi il se peut que le graphe ne soit pas connexe.
+
+
+\begin{DoxyParams}{Paramètres}
+{\em $\ast$G} & Pointeur vers le \mbox{\hyperlink{structGraphe}{Graphe}}. \\
+\hline
+{\em $\ast$longueur\+\_\+max} & Longueur max d\textquotesingle{}un arc entre 2 sommets. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+-\/1 s\textquotesingle{}il y a eu une interruption (SIGINT) ou un problème, 1 si l\textquotesingle{}arbre est connexe, 0 s\textquotesingle{}il ne l\textquotesingle{}est pas à priori. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{algos_8h_af82bd6a5ac9cd25d4490168296932ee1}\label{algos_8h_af82bd6a5ac9cd25d4490168296932ee1}} 
+\index{algos.h@{algos.h}!arbre\_couvrant\_light\_memory\_@{arbre\_couvrant\_light\_memory\_}}
+\index{arbre\_couvrant\_light\_memory\_@{arbre\_couvrant\_light\_memory\_}!algos.h@{algos.h}}
+\doxysubsubsection{\texorpdfstring{arbre\_couvrant\_light\_memory\_()}{arbre\_couvrant\_light\_memory\_()}}
+{\footnotesize\ttfamily int arbre\+\_\+couvrant\+\_\+light\+\_\+memory\+\_\+ (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGraphe}{Graphe}} $\ast$}]{G,  }\item[{double}]{longueur\+\_\+max }\end{DoxyParamCaption})}
+
+
+
+Fonction qui calcule l\textquotesingle{}arbre couvrant de poids minimum en utilisant Prim. Fonction analogue à arbre\+\_\+couvrant\+\_\+heavy\+\_\+memory. Celle-\/ci est en O(n³) en temps et O(1) en espace. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em $\ast$G} & Pointeur vers le \mbox{\hyperlink{structGraphe}{Graphe}}. \\
+\hline
+{\em $\ast$longueur\+\_\+max} & Longueur max d\textquotesingle{}un arc entre 2 sommets. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+void 
+\end{DoxyReturn}
+\mbox{\Hypertarget{algos_8h_a542e738ad2e81450490659732c712ff2}\label{algos_8h_a542e738ad2e81450490659732c712ff2}} 
+\index{algos.h@{algos.h}!degre\_moyen@{degre\_moyen}}
+\index{degre\_moyen@{degre\_moyen}!algos.h@{algos.h}}
+\doxysubsubsection{\texorpdfstring{degre\_moyen()}{degre\_moyen()}}
+{\footnotesize\ttfamily float degre\+\_\+moyen (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGraphe}{Graphe}} $\ast$}]{G }\end{DoxyParamCaption})}
+
+
+
+Fonction qui calcul le degré moyen du graphe. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em $\ast$G} & Pointeur vers le \mbox{\hyperlink{structGraphe}{Graphe}}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+-\/1 s\textquotesingle{}il y a un problème,le degré moyen sinon. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{algos_8h_a28013cc15b56439b71256f4170059b76}\label{algos_8h_a28013cc15b56439b71256f4170059b76}} 
+\index{algos.h@{algos.h}!diametre@{diametre}}
+\index{diametre@{diametre}!algos.h@{algos.h}}
+\doxysubsubsection{\texorpdfstring{diametre()}{diametre()}}
+{\footnotesize\ttfamily double diametre (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGraphe}{Graphe}} $\ast$}]{G }\end{DoxyParamCaption})}
+
+
+
+Fonction qui calcul le diamètre du graphe. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em $\ast$G} & Pointeur vers le \mbox{\hyperlink{structGraphe}{Graphe}}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+-\/1 s\textquotesingle{}il y a un problème, le diamètre sinon. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{algos_8h_af2a6922bfac26da39c050a470455f430}\label{algos_8h_af2a6922bfac26da39c050a470455f430}} 
+\index{algos.h@{algos.h}!distance@{distance}}
+\index{distance@{distance}!algos.h@{algos.h}}
+\doxysubsubsection{\texorpdfstring{distance()}{distance()}}
+{\footnotesize\ttfamily float distance (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPoint}{Point}} $\ast$}]{a,  }\item[{\mbox{\hyperlink{structPoint}{Point}} $\ast$}]{b }\end{DoxyParamCaption})}
+
+
+
+Calcul de la distance euclidienne entre 2 points en coordonnées WGS 84. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em $\ast$a} & Pointeur vers le premier point. \\
+\hline
+{\em $\ast$b} & Pointeur vers le deuxième point. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+Distance entre les deux points. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{algos_8h_a6c221870effffd31726ae2b26e437a11}\label{algos_8h_a6c221870effffd31726ae2b26e437a11}} 
+\index{algos.h@{algos.h}!distance\_euclidienne\_au\_carre@{distance\_euclidienne\_au\_carre}}
+\index{distance\_euclidienne\_au\_carre@{distance\_euclidienne\_au\_carre}!algos.h@{algos.h}}
+\doxysubsubsection{\texorpdfstring{distance\_euclidienne\_au\_carre()}{distance\_euclidienne\_au\_carre()}}
+{\footnotesize\ttfamily float distance\+\_\+euclidienne\+\_\+au\+\_\+carre (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPoint}{Point}} $\ast$}]{a,  }\item[{\mbox{\hyperlink{structPoint}{Point}} $\ast$}]{b }\end{DoxyParamCaption})}
+
+
+
+Calcul de la distance euclidienne entre 2 points en coordonnées cartésiennes . 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em $\ast$a} & Pointeur vers le premier point. \\
+\hline
+{\em $\ast$b} & Pointeur vers le deuxième point. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+Distance entre les deux points. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{algos_8h_a0e84333c492b692123f124152494343e}\label{algos_8h_a0e84333c492b692123f124152494343e}} 
+\index{algos.h@{algos.h}!est\_connexe@{est\_connexe}}
+\index{est\_connexe@{est\_connexe}!algos.h@{algos.h}}
+\doxysubsubsection{\texorpdfstring{est\_connexe()}{est\_connexe()}}
+{\footnotesize\ttfamily int est\+\_\+connexe (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGraphe}{Graphe}} $\ast$}]{G }\end{DoxyParamCaption})}
+
+
+
+Fonction qui détermine si un graphe est connexe ou non. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em $\ast$G} & Pointeur vers le \mbox{\hyperlink{structGraphe}{Graphe}}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+-\/1 s\textquotesingle{}il y a un problème, 1 si l\textquotesingle{}arbre est connexe, 0 s\textquotesingle{}il ne l\textquotesingle{}est pas. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{algos_8h_a5060cd54b56a54aeae0c0fa3dea86ec7}\label{algos_8h_a5060cd54b56a54aeae0c0fa3dea86ec7}} 
+\index{algos.h@{algos.h}!extrait\_plus\_grande\_composante\_connexe@{extrait\_plus\_grande\_composante\_connexe}}
+\index{extrait\_plus\_grande\_composante\_connexe@{extrait\_plus\_grande\_composante\_connexe}!algos.h@{algos.h}}
+\doxysubsubsection{\texorpdfstring{extrait\_plus\_grande\_composante\_connexe()}{extrait\_plus\_grande\_composante\_connexe()}}
+{\footnotesize\ttfamily int extrait\+\_\+plus\+\_\+grande\+\_\+composante\+\_\+connexe (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGraphe}{Graphe}} $\ast$}]{G,  }\item[{\mbox{\hyperlink{structOptions}{Options}} $\ast$}]{o }\end{DoxyParamCaption})}
+
+
+
+Fonction qui trouve les composantes connexes et restreint le graphe à la plus grande (en nombre de sommets). Cette fonction sauvegarde les statistiques des composantes dans le fichier de sauvegarde des résultats indiqué dans les \mbox{\hyperlink{structOptions}{Options}}. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em $\ast$G} & Pointeur vers le \mbox{\hyperlink{structGraphe}{Graphe}}. \\
+\hline
+{\em $\ast$o} & Pointeurs vers les options. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+-\/1 s\textquotesingle{}il y a un problème,0 sinon. 
+\end{DoxyReturn}

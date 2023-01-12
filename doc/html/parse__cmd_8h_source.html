@@ -1,0 +1,215 @@
+<!-- HTML header for doxygen 1.9.1-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.9.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Arbre couvrant minimum:  Fichier source de include/parse_cmd.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<!-- ... other metadata & script includes ... -->
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeDarkModeToggle.lightModeIcon = '🌞'
+    DoxygenAwesomeDarkModeToggle.title = "Zwischen hellem/dunklem Modus wechseln"
+// icon from https://fonts.google.com/icons
+</script>
+<!-- ... other metadata & script includes ... -->
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeFragmentCopyButton.init()
+</script>
+<!-- ... other metadata & script includes ... -->
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeParagraphLink.init()
+</script>
+<!-- ... other metadata & script includes ... -->
+<script type="text/javascript" src="doxygen-awesome-interactive-toc.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeInteractiveToc.init()
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectalign" style="padding-left: 0.5em;">
+   <div id="projectname">Arbre couvrant minimum
+   </div>
+   <div id="projectbrief">Calcule l\&#39;arbre couvrant minimum à partir d\&#39;un fichier</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.9.1 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+var searchBox = new SearchBox("searchBox", "search",false,'Recherche','.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+$(function() {
+  initMenu('',true,false,'search.php','Recherche');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+$(document).ready(function(){initNavTree('parse__cmd_8h_source.html',''); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<div class="header">
+  <div class="headertitle">
+<div class="title">parse_cmd.h</div>  </div>
+</div><!--header-->
+<div class="contents">
+<a href="parse__cmd_8h.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a name="l00001"></a><span class="lineno">    1</span>&#160; </div>
+<div class="line"><a name="l00009"></a><span class="lineno">    9</span>&#160;<span class="preprocessor">#ifndef PARSE_CMD_H</span></div>
+<div class="line"><a name="l00010"></a><span class="lineno">   10</span>&#160;<span class="preprocessor">#define PARSE_CMD_H</span></div>
+<div class="line"><a name="l00011"></a><span class="lineno">   11</span>&#160; </div>
+<div class="line"><a name="l00012"></a><span class="lineno">   12</span>&#160;<span class="preprocessor">#include &lt;stdio.h&gt;</span></div>
+<div class="line"><a name="l00013"></a><span class="lineno">   13</span>&#160;<span class="preprocessor">#include &lt;stdlib.h&gt;</span> </div>
+<div class="line"><a name="l00014"></a><span class="lineno">   14</span>&#160;<span class="preprocessor">#include &lt;string.h&gt;</span></div>
+<div class="line"><a name="l00015"></a><span class="lineno">   15</span>&#160;<span class="preprocessor">#include &lt;getopt.h&gt;</span></div>
+<div class="line"><a name="l00016"></a><span class="lineno">   16</span>&#160;<span class="comment">//#include &lt;time.h&gt; </span></div>
+<div class="line"><a name="l00017"></a><span class="lineno">   17</span>&#160; </div>
+<div class="line"><a name="l00018"></a><span class="lineno">   18</span>&#160;<span class="preprocessor">#define min(a,b) a &lt; b ? a : b</span></div>
+<div class="line"><a name="l00019"></a><span class="lineno">   19</span>&#160;<span class="preprocessor">#define max(a,b) a &gt; b ? a : b</span></div>
+<div class="line"><a name="l00020"></a><span class="lineno">   20</span>&#160; </div>
+<div class="line"><a name="l00025"></a><span class="lineno"><a class="line" href="parse__cmd_8h.html#af6a258d8f3ee5206d682d799316314b1">   25</a></span>&#160;<span class="keyword">typedef</span> <span class="keyword">enum</span> <span class="keywordtype">bool</span>{</div>
+<div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;    <span class="keyword">false</span> = 0,</div>
+<div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160;    <span class="keyword">true</span> =1</div>
+<div class="line"><a name="l00028"></a><span class="lineno">   28</span>&#160;}<a class="code" href="parse__cmd_8h.html#af6a258d8f3ee5206d682d799316314b1">bool</a>;</div>
+<div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160; </div>
+<div class="line"><a name="l00035"></a><span class="lineno"><a class="line" href="parse__cmd_8h.html#a250372292659bed7ae290d8621f88ccf">   35</a></span>&#160;<span class="keyword">typedef</span> <span class="keyword">enum</span> <a class="code" href="parse__cmd_8h.html#a250372292659bed7ae290d8621f88ccf">Actions</a>{</div>
+<div class="line"><a name="l00036"></a><span class="lineno"><a class="line" href="parse__cmd_8h.html#a250372292659bed7ae290d8621f88ccfaa11719c719bd9855ad87fbd163362380">   36</a></span>&#160;    <a class="code" href="parse__cmd_8h.html#a250372292659bed7ae290d8621f88ccfaa11719c719bd9855ad87fbd163362380">action_indefinie</a>, </div>
+<div class="line"><a name="l00037"></a><span class="lineno"><a class="line" href="parse__cmd_8h.html#a250372292659bed7ae290d8621f88ccfa7cfa1a9d93071f1731ce690d98d9cf77">   37</a></span>&#160;    <a class="code" href="parse__cmd_8h.html#a250372292659bed7ae290d8621f88ccfa7cfa1a9d93071f1731ce690d98d9cf77">generer_fichier_binaire</a>,  </div>
+<div class="line"><a name="l00038"></a><span class="lineno"><a class="line" href="parse__cmd_8h.html#a250372292659bed7ae290d8621f88ccfadad1573beb053674c1c3b5e0de444f3e">   38</a></span>&#160;    <a class="code" href="parse__cmd_8h.html#a250372292659bed7ae290d8621f88ccfadad1573beb053674c1c3b5e0de444f3e">trouve_poids_min</a>, </div>
+<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;    <a class="code" href="parse__cmd_8h.html#a250372292659bed7ae290d8621f88ccfaf62342e1066ec12041b6eb25b58186c1">genere_et_trouve</a> </div>
+<div class="line"><a name="l00040"></a><span class="lineno"><a class="line" href="parse__cmd_8h.html#a250372292659bed7ae290d8621f88ccfaf62342e1066ec12041b6eb25b58186c1">   40</a></span>&#160;} <a class="code" href="parse__cmd_8h.html#a250372292659bed7ae290d8621f88ccf">Actions</a>;</div>
+<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160; </div>
+<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160; </div>
+<div class="line"><a name="l00048"></a><span class="lineno"><a class="line" href="structPoint.html">   48</a></span>&#160;<span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code" href="structPoint.html">Point</a>{</div>
+<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;    <span class="keywordtype">float</span> x;</div>
+<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;    <span class="keywordtype">float</span> y;</div>
+<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;}<a class="code" href="structPoint.html">Point</a>;</div>
+<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160; </div>
+<div class="line"><a name="l00061"></a><span class="lineno"><a class="line" href="structOptions.html">   61</a></span>&#160;<span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code" href="structOptions.html">Options</a>{</div>
+<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160; </div>
+<div class="line"><a name="l00063"></a><span class="lineno"><a class="line" href="structOptions.html#a5ffdf641fb5035701099d931f0f8aceb">   63</a></span>&#160;    <a class="code" href="parse__cmd_8h.html#a250372292659bed7ae290d8621f88ccf">Actions</a> <a class="code" href="structOptions.html#a5ffdf641fb5035701099d931f0f8aceb">action</a>; </div>
+<div class="line"><a name="l00064"></a><span class="lineno"><a class="line" href="structOptions.html#ad6f7041da3896f67e00c415a62de5239">   64</a></span>&#160;    <span class="keywordtype">int</span> <a class="code" href="structOptions.html#ad6f7041da3896f67e00c415a62de5239">n_limite</a>; </div>
+<div class="line"><a name="l00066"></a><span class="lineno"><a class="line" href="structOptions.html#a229950bca29a91619e5626300b3b4d20">   66</a></span>&#160;    <span class="keywordtype">char</span> *<a class="code" href="structOptions.html#a229950bca29a91619e5626300b3b4d20">base_de_donnees</a>; </div>
+<div class="line"><a name="l00067"></a><span class="lineno"><a class="line" href="structOptions.html#a363c7ee699aeab752c3018acd800dd0b">   67</a></span>&#160;    <span class="keywordtype">char</span> *<a class="code" href="structOptions.html#a363c7ee699aeab752c3018acd800dd0b">fichier_binaire_sauvegarde</a>; </div>
+<div class="line"><a name="l00068"></a><span class="lineno"><a class="line" href="structOptions.html#ad0aecc738059ffb3cc819648ebdc3962">   68</a></span>&#160;    <span class="keywordtype">char</span> *<a class="code" href="structOptions.html#ad0aecc738059ffb3cc819648ebdc3962">fichier_sauvegarde_resultats</a>; </div>
+<div class="line"><a name="l00069"></a><span class="lineno"><a class="line" href="structOptions.html#a7c622ab54e472f15c30a17e048846a9d">   69</a></span>&#160;    <span class="keywordtype">char</span> <a class="code" href="structOptions.html#a7c622ab54e472f15c30a17e048846a9d">dynamically_allocated</a>;  <span class="comment">// </span></div>
+<div class="line"><a name="l00070"></a><span class="lineno"><a class="line" href="structOptions.html#a6c9c00b7ca38fb7d853519432e1de5c8">   70</a></span>&#160;    FILE *f,*<a class="code" href="structOptions.html#a6c9c00b7ca38fb7d853519432e1de5c8">f2</a>; </div>
+<div class="line"><a name="l00071"></a><span class="lineno"><a class="line" href="structOptions.html#a48632f30c843fded6377a443a5b96a01">   71</a></span>&#160;    <span class="keywordtype">bool</span> <a class="code" href="structOptions.html#a48632f30c843fded6377a443a5b96a01">afficher_statistiques</a>; </div>
+<div class="line"><a name="l00073"></a><span class="lineno"><a class="line" href="structOptions.html#a28a7f59ceb88bfe712f09562d41a0a2f">   73</a></span>&#160;    <span class="keywordtype">char</span> *<a class="code" href="structOptions.html#a28a7f59ceb88bfe712f09562d41a0a2f">genre</a>; </div>
+<div class="line"><a name="l00074"></a><span class="lineno"><a class="line" href="structOptions.html#a71e5d42344add93394cc700ec5e3b9dc">   74</a></span>&#160;    <span class="keywordtype">float</span> <a class="code" href="structOptions.html#a71e5d42344add93394cc700ec5e3b9dc">distance_limite</a>;</div>
+<div class="line"><a name="l00075"></a><span class="lineno"><a class="line" href="structOptions.html#ad54bc8fddd34f19d8adbc651f135edc5">   75</a></span>&#160;    <span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> <a class="code" href="structOptions.html#ad54bc8fddd34f19d8adbc651f135edc5">hauteur_limite</a>;</div>
+<div class="line"><a name="l00076"></a><span class="lineno"><a class="line" href="structOptions.html#a6a109a6f31b11920ffd4a0e5fd966015">   76</a></span>&#160;    <a class="code" href="structPoint.html">Point</a> p_limite_1,<a class="code" href="structOptions.html#a6a109a6f31b11920ffd4a0e5fd966015">p_limite_2</a>;</div>
+<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160;}<a class="code" href="structOptions.html">Options</a>;</div>
+<div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160; </div>
+<div class="line"><a name="l00086"></a><span class="lineno"><a class="line" href="parse__cmd_8h.html#a1e2df58f746d9d8f4757c5d5dd8ef9e4">   86</a></span>&#160;<span class="keywordtype">void</span> <a class="code" href="parse__cmd_8h.html#a1e2df58f746d9d8f4757c5d5dd8ef9e4">init_Options</a>(<a class="code" href="structOptions.html">Options</a> *o);</div>
+<div class="line"><a name="l00087"></a><span class="lineno">   87</span>&#160; </div>
+<div class="line"><a name="l00095"></a><span class="lineno"><a class="line" href="parse__cmd_8h.html#a6fbea510a5de2acd69d4b39d2ad4bd09">   95</a></span>&#160;<span class="keywordtype">void</span> <a class="code" href="parse__cmd_8h.html#a6fbea510a5de2acd69d4b39d2ad4bd09">print_options</a>(<a class="code" href="structOptions.html">Options</a> *o);</div>
+<div class="line"><a name="l00096"></a><span class="lineno">   96</span>&#160; </div>
+<div class="line"><a name="l00107"></a><span class="lineno"><a class="line" href="parse__cmd_8h.html#a212e9668ae8b81a1352320a8f81248c9">  107</a></span>&#160;<span class="keywordtype">void</span> <a class="code" href="parse__cmd_8h.html#a212e9668ae8b81a1352320a8f81248c9">split_string</a>(<span class="keywordtype">char</span> **tab, <span class="keywordtype">char</span> *s, <span class="keywordtype">char</span> c);</div>
+<div class="line"><a name="l00108"></a><span class="lineno">  108</span>&#160; </div>
+<div class="line"><a name="l00114"></a><span class="lineno"><a class="line" href="parse__cmd_8h.html#a402ea961bfc2ffeee61e3a7c330b1559">  114</a></span>&#160;<span class="keywordtype">void</span> <a class="code" href="parse__cmd_8h.html#a402ea961bfc2ffeee61e3a7c330b1559">print_help</a>(<span class="keywordtype">void</span>); <span class="comment">//--h ou -help</span></div>
+<div class="line"><a name="l00115"></a><span class="lineno">  115</span>&#160; </div>
+<div class="line"><a name="l00124"></a><span class="lineno"><a class="line" href="parse__cmd_8h.html#a5677e7749a4b0dc5d7f32b8f35abfaf6">  124</a></span>&#160;<span class="keywordtype">void</span> <a class="code" href="parse__cmd_8h.html#a5677e7749a4b0dc5d7f32b8f35abfaf6">parse_cmd</a>(<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv,<a class="code" href="structOptions.html">Options</a> *o);</div>
+<div class="line"><a name="l00125"></a><span class="lineno">  125</span>&#160; </div>
+<div class="line"><a name="l00132"></a><span class="lineno"><a class="line" href="parse__cmd_8h.html#a1d0ffe34ac3c1136b7555fea0d284062">  132</a></span>&#160;<span class="keywordtype">void</span> <a class="code" href="parse__cmd_8h.html#a1d0ffe34ac3c1136b7555fea0d284062">free_Options</a>(<a class="code" href="structOptions.html">Options</a> *o);</div>
+<div class="line"><a name="l00133"></a><span class="lineno">  133</span>&#160; </div>
+<div class="line"><a name="l00134"></a><span class="lineno">  134</span>&#160;<span class="comment">//void parse_cmd_bis(int argc, char **argv,Options *o);</span></div>
+<div class="line"><a name="l00135"></a><span class="lineno">  135</span>&#160; </div>
+<div class="line"><a name="l00136"></a><span class="lineno">  136</span>&#160; </div>
+<div class="line"><a name="l00137"></a><span class="lineno">  137</span>&#160;<span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aparse__cmd_8h_html_a1d0ffe34ac3c1136b7555fea0d284062"><div class="ttname"><a href="parse__cmd_8h.html#a1d0ffe34ac3c1136b7555fea0d284062">free_Options</a></div><div class="ttdeci">void free_Options(Options *o)</div><div class="ttdoc">Libère les potentielles ressources utilisées pour les options o.</div></div>
+<div class="ttc" id="aparse__cmd_8h_html_a1e2df58f746d9d8f4757c5d5dd8ef9e4"><div class="ttname"><a href="parse__cmd_8h.html#a1e2df58f746d9d8f4757c5d5dd8ef9e4">init_Options</a></div><div class="ttdeci">void init_Options(Options *o)</div><div class="ttdoc">Initialise les options avec des valeurs par défaut.</div></div>
+<div class="ttc" id="aparse__cmd_8h_html_a212e9668ae8b81a1352320a8f81248c9"><div class="ttname"><a href="parse__cmd_8h.html#a212e9668ae8b81a1352320a8f81248c9">split_string</a></div><div class="ttdeci">void split_string(char **tab, char *s, char c)</div><div class="ttdoc">Découpe une chaine de caractère selon un délimitateur Découpe s et stocke chaque mot découpé dans le ...</div></div>
+<div class="ttc" id="aparse__cmd_8h_html_a250372292659bed7ae290d8621f88ccf"><div class="ttname"><a href="parse__cmd_8h.html#a250372292659bed7ae290d8621f88ccf">Actions</a></div><div class="ttdeci">Actions</div><div class="ttdef"><b>Definition:</b> parse_cmd.h:35</div></div>
+<div class="ttc" id="aparse__cmd_8h_html_a250372292659bed7ae290d8621f88ccfa7cfa1a9d93071f1731ce690d98d9cf77"><div class="ttname"><a href="parse__cmd_8h.html#a250372292659bed7ae290d8621f88ccfa7cfa1a9d93071f1731ce690d98d9cf77">generer_fichier_binaire</a></div><div class="ttdeci">@ generer_fichier_binaire</div><div class="ttdef"><b>Definition:</b> parse_cmd.h:37</div></div>
+<div class="ttc" id="aparse__cmd_8h_html_a250372292659bed7ae290d8621f88ccfaa11719c719bd9855ad87fbd163362380"><div class="ttname"><a href="parse__cmd_8h.html#a250372292659bed7ae290d8621f88ccfaa11719c719bd9855ad87fbd163362380">action_indefinie</a></div><div class="ttdeci">@ action_indefinie</div><div class="ttdef"><b>Definition:</b> parse_cmd.h:36</div></div>
+<div class="ttc" id="aparse__cmd_8h_html_a250372292659bed7ae290d8621f88ccfadad1573beb053674c1c3b5e0de444f3e"><div class="ttname"><a href="parse__cmd_8h.html#a250372292659bed7ae290d8621f88ccfadad1573beb053674c1c3b5e0de444f3e">trouve_poids_min</a></div><div class="ttdeci">@ trouve_poids_min</div><div class="ttdef"><b>Definition:</b> parse_cmd.h:38</div></div>
+<div class="ttc" id="aparse__cmd_8h_html_a250372292659bed7ae290d8621f88ccfaf62342e1066ec12041b6eb25b58186c1"><div class="ttname"><a href="parse__cmd_8h.html#a250372292659bed7ae290d8621f88ccfaf62342e1066ec12041b6eb25b58186c1">genere_et_trouve</a></div><div class="ttdeci">@ genere_et_trouve</div><div class="ttdef"><b>Definition:</b> parse_cmd.h:39</div></div>
+<div class="ttc" id="aparse__cmd_8h_html_a402ea961bfc2ffeee61e3a7c330b1559"><div class="ttname"><a href="parse__cmd_8h.html#a402ea961bfc2ffeee61e3a7c330b1559">print_help</a></div><div class="ttdeci">void print_help(void)</div><div class="ttdoc">Afficher les options de ligne de commande du programme.</div></div>
+<div class="ttc" id="aparse__cmd_8h_html_a5677e7749a4b0dc5d7f32b8f35abfaf6"><div class="ttname"><a href="parse__cmd_8h.html#a5677e7749a4b0dc5d7f32b8f35abfaf6">parse_cmd</a></div><div class="ttdeci">void parse_cmd(int argc, char **argv, Options *o)</div><div class="ttdoc">Parse les arguments en ligne de commande et sauvegarde les options.</div></div>
+<div class="ttc" id="aparse__cmd_8h_html_a6fbea510a5de2acd69d4b39d2ad4bd09"><div class="ttname"><a href="parse__cmd_8h.html#a6fbea510a5de2acd69d4b39d2ad4bd09">print_options</a></div><div class="ttdeci">void print_options(Options *o)</div><div class="ttdoc">Afficher les options vers la sortie standard (stdout)</div></div>
+<div class="ttc" id="aparse__cmd_8h_html_af6a258d8f3ee5206d682d799316314b1"><div class="ttname"><a href="parse__cmd_8h.html#af6a258d8f3ee5206d682d799316314b1">bool</a></div><div class="ttdeci">bool</div><div class="ttdoc">Définit un type booléen.</div><div class="ttdef"><b>Definition:</b> parse_cmd.h:25</div></div>
+<div class="ttc" id="astructOptions_html"><div class="ttname"><a href="structOptions.html">Options</a></div><div class="ttdoc">Objet qui permet de stocker les options et autres paramètres du programme.</div><div class="ttdef"><b>Definition:</b> parse_cmd.h:61</div></div>
+<div class="ttc" id="astructOptions_html_a229950bca29a91619e5626300b3b4d20"><div class="ttname"><a href="structOptions.html#a229950bca29a91619e5626300b3b4d20">Options::base_de_donnees</a></div><div class="ttdeci">char * base_de_donnees</div><div class="ttdef"><b>Definition:</b> parse_cmd.h:66</div></div>
+<div class="ttc" id="astructOptions_html_a28a7f59ceb88bfe712f09562d41a0a2f"><div class="ttname"><a href="structOptions.html#a28a7f59ceb88bfe712f09562d41a0a2f">Options::genre</a></div><div class="ttdeci">char * genre</div><div class="ttdef"><b>Definition:</b> parse_cmd.h:73</div></div>
+<div class="ttc" id="astructOptions_html_a363c7ee699aeab752c3018acd800dd0b"><div class="ttname"><a href="structOptions.html#a363c7ee699aeab752c3018acd800dd0b">Options::fichier_binaire_sauvegarde</a></div><div class="ttdeci">char * fichier_binaire_sauvegarde</div><div class="ttdef"><b>Definition:</b> parse_cmd.h:67</div></div>
+<div class="ttc" id="astructOptions_html_a48632f30c843fded6377a443a5b96a01"><div class="ttname"><a href="structOptions.html#a48632f30c843fded6377a443a5b96a01">Options::afficher_statistiques</a></div><div class="ttdeci">bool afficher_statistiques</div><div class="ttdef"><b>Definition:</b> parse_cmd.h:71</div></div>
+<div class="ttc" id="astructOptions_html_a5ffdf641fb5035701099d931f0f8aceb"><div class="ttname"><a href="structOptions.html#a5ffdf641fb5035701099d931f0f8aceb">Options::action</a></div><div class="ttdeci">Actions action</div><div class="ttdef"><b>Definition:</b> parse_cmd.h:63</div></div>
+<div class="ttc" id="astructOptions_html_a6a109a6f31b11920ffd4a0e5fd966015"><div class="ttname"><a href="structOptions.html#a6a109a6f31b11920ffd4a0e5fd966015">Options::p_limite_2</a></div><div class="ttdeci">Point p_limite_2</div><div class="ttdef"><b>Definition:</b> parse_cmd.h:76</div></div>
+<div class="ttc" id="astructOptions_html_a6c9c00b7ca38fb7d853519432e1de5c8"><div class="ttname"><a href="structOptions.html#a6c9c00b7ca38fb7d853519432e1de5c8">Options::f2</a></div><div class="ttdeci">FILE * f2</div><div class="ttdef"><b>Definition:</b> parse_cmd.h:70</div></div>
+<div class="ttc" id="astructOptions_html_a71e5d42344add93394cc700ec5e3b9dc"><div class="ttname"><a href="structOptions.html#a71e5d42344add93394cc700ec5e3b9dc">Options::distance_limite</a></div><div class="ttdeci">float distance_limite</div><div class="ttdef"><b>Definition:</b> parse_cmd.h:74</div></div>
+<div class="ttc" id="astructOptions_html_a7c622ab54e472f15c30a17e048846a9d"><div class="ttname"><a href="structOptions.html#a7c622ab54e472f15c30a17e048846a9d">Options::dynamically_allocated</a></div><div class="ttdeci">char dynamically_allocated</div><div class="ttdef"><b>Definition:</b> parse_cmd.h:69</div></div>
+<div class="ttc" id="astructOptions_html_ad0aecc738059ffb3cc819648ebdc3962"><div class="ttname"><a href="structOptions.html#ad0aecc738059ffb3cc819648ebdc3962">Options::fichier_sauvegarde_resultats</a></div><div class="ttdeci">char * fichier_sauvegarde_resultats</div><div class="ttdef"><b>Definition:</b> parse_cmd.h:68</div></div>
+<div class="ttc" id="astructOptions_html_ad54bc8fddd34f19d8adbc651f135edc5"><div class="ttname"><a href="structOptions.html#ad54bc8fddd34f19d8adbc651f135edc5">Options::hauteur_limite</a></div><div class="ttdeci">unsigned char hauteur_limite</div><div class="ttdef"><b>Definition:</b> parse_cmd.h:75</div></div>
+<div class="ttc" id="astructOptions_html_ad6f7041da3896f67e00c415a62de5239"><div class="ttname"><a href="structOptions.html#ad6f7041da3896f67e00c415a62de5239">Options::n_limite</a></div><div class="ttdeci">int n_limite</div><div class="ttdef"><b>Definition:</b> parse_cmd.h:64</div></div>
+<div class="ttc" id="astructPoint_html"><div class="ttname"><a href="structPoint.html">Point</a></div><div class="ttdef"><b>Definition:</b> parse_cmd.h:48</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li><li class="navelem"><a class="el" href="parse__cmd_8h.html">parse_cmd.h</a></li>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1 </li>
+  </ul>
+</div>
+</body>
+</html>

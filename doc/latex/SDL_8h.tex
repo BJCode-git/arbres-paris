@@ -1,0 +1,52 @@
+\hypertarget{SDL_8h}{}\doxysection{Référence du fichier include/\+SDL.h}
+\label{SDL_8h}\index{include/SDL.h@{include/SDL.h}}
+
+
+Gestion de l\textquotesingle{}affichage et du rendu graphique des résultats.  
+
+
+{\ttfamily \#include $<$SDL2/\+SDL.\+h$>$}\newline
+{\ttfamily \#include \char`\"{}graphe.\+h\char`\"{}}\newline
+Graphe des dépendances par inclusion de SDL.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=348pt]{SDL_8h__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Structures de données}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structMainWindow}{Main\+Window}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Définitions de type}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{SDL_8h_ab70f6e556dfd43dd2a01038f9eacba6f}\label{SDL_8h_ab70f6e556dfd43dd2a01038f9eacba6f}} 
+typedef struct \mbox{\hyperlink{structMainWindow}{Main\+Window}} {\bfseries Main\+Window}
+\end{DoxyCompactItemize}
+\doxysubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{SDL_8h_aebcc0a90f1c1811bf27987ef0f2bbda4}\label{SDL_8h_aebcc0a90f1c1811bf27987ef0f2bbda4}} 
+void {\bfseries Main\+Window\+Constructor} (\mbox{\hyperlink{structMainWindow}{Main\+Window}} $\ast$widget)
+\item 
+\mbox{\Hypertarget{SDL_8h_ae943c602002346c9f9b252f08417ec3f}\label{SDL_8h_ae943c602002346c9f9b252f08417ec3f}} 
+void {\bfseries affichage\+\_\+graphique} (\mbox{\hyperlink{structMainWindow}{Main\+Window}} $\ast$widget, \mbox{\hyperlink{structGraphe}{Graphe}} $\ast$G)
+\item 
+\mbox{\Hypertarget{SDL_8h_ac713e689ffc51c06b3941b04283d7530}\label{SDL_8h_ac713e689ffc51c06b3941b04283d7530}} 
+void {\bfseries quitter\+\_\+affichage} (\mbox{\hyperlink{structMainWindow}{Main\+Window}} $\ast$widget)
+\item 
+\mbox{\Hypertarget{SDL_8h_a44ecfa058db1f675dc7ad461d5076ae4}\label{SDL_8h_a44ecfa058db1f675dc7ad461d5076ae4}} 
+void {\bfseries draw\+Circle} (\mbox{\hyperlink{structMainWindow}{Main\+Window}} $\ast$widget, float x, float y, float rayon)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Description détaillée}
+Gestion de l\textquotesingle{}affichage et du rendu graphique des résultats. 
+
+\begin{DoxyAuthor}{Auteur}
+Brelot Julien
+\end{DoxyAuthor}
+Permet de gérer l\textquotesingle{}affichage des arbres et de la corde reliante une fois les agrithmes executés et le graphe final obtenu. 
