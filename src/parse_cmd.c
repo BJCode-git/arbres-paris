@@ -52,17 +52,6 @@ void print_help(void){
 	considérer seulement les arbres GENRE : -> -g GENRE \n\
 	limiter hauteur à HAUTEUR : -> -h HAUTEUR \n\
 	donner des statisques sur le graphe : -> -s \n""");
-	/*
-	'option -l LIMITE permettra d'interdire de relier des arbres si leur distance est supérieur à LIMITE
-(dans ce cas le graphe de sortie n'est pas forcément couvrant, vous devez alors récupérer la plus
-grande composante connexe qu'il est possible de relier par de telles cordes).
-l'option -s donnera des statistiques sur le graphe (diamètre, degré moyen, ...). Cette option est
-surtout utile avec l'option -l
-l'option -f X1,Y1,X2,Y2 pourrait permettre de ne prendre en compte que les arbres situé dans une
-zone géographique délimité part les points X1,Y1 et X2,Y2.
-l'option -g GENRE permettra de ne prendre en compte que les arbres du genre donnée.
-l'option -h HAUTEUR p
-	*/
 
 	exit(EXIT_SUCCESS);
 }
@@ -161,7 +150,7 @@ void parse_cmd(int argc, char **argv,Options *o){
 
 			case 'l': // distance max
 				//char * endPtr;
-				float valuel = strtod( optarg, &endPtr ); 
+				float valuel = strtof( optarg, &endPtr ); 
 
 				if ( endPtr == optarg ){
 					printf("Un nombre réél était attendu par -l \n");
@@ -200,7 +189,7 @@ void parse_cmd(int argc, char **argv,Options *o){
 				for(int j =0;j<4; j++){
 					
 					//char * endPtr;
-					float x = strtod( str_points[j], &endPtr ); 
+					float x = strtof( str_points[j], &endPtr ); 
 
 					if ( endPtr == str_points[j] ) {
 						printf("Un nombre réél était attendu par -f \n");
@@ -243,7 +232,7 @@ void parse_cmd(int argc, char **argv,Options *o){
 
 	if(o->base_de_donnees!=NULL && o->fichier_binaire_sauvegarde==NULL && o->action!=trouve_poids_min){
 
-		o->fichier_binaire_sauvegarde=malloc(strlen(o->base_de_donnees)+11);//+".data"
+		o->fichier_binaire_sauvegarde = (char *) malloc(strlen(o->base_de_donnees)+11);//+".data"
 		int k=5;
 		o->fichier_binaire_sauvegarde[0]='d';o->fichier_binaire_sauvegarde[1]='a';o->fichier_binaire_sauvegarde[2]='t';o->fichier_binaire_sauvegarde[3]='a';o->fichier_binaire_sauvegarde[4]='/';
 
@@ -259,13 +248,13 @@ void parse_cmd(int argc, char **argv,Options *o){
 	if(o->base_de_donnees!=NULL && o->fichier_sauvegarde_resultats==NULL && o->action!=generer_fichier_binaire){
 		int k=0;
 		if(o->action==trouve_poids_min){
-			o->fichier_sauvegarde_resultats=malloc(strlen(o->base_de_donnees)+5);//+".data"
+			o->fichier_sauvegarde_resultats = (char *) malloc(strlen(o->base_de_donnees)+5);//+".data"
 			for(;o->base_de_donnees[k]!='\0' && o->base_de_donnees[k]!='.';k++){
 				o->fichier_sauvegarde_resultats[k] =  o->base_de_donnees[k];
 			}
 		}
 		else{
-			o->fichier_sauvegarde_resultats=malloc(strlen(o->fichier_binaire_sauvegarde)+5);//+".data"
+			o->fichier_sauvegarde_resultats = (char *) malloc(strlen(o->fichier_binaire_sauvegarde)+5);//+".data"
 			for(;o->fichier_binaire_sauvegarde[k]!='\0' && o->fichier_binaire_sauvegarde[k]!='.';k++){
 				o->fichier_sauvegarde_resultats[k] = o->fichier_binaire_sauvegarde[k];
 			}

@@ -4,19 +4,22 @@ LD=gcc
 BIN = exe
 SRCS=$(wildcard src/*.c)
 OBJS = $(SRCS:src/%.c=object/%.o)
-CFLAGS = -W -Wall  -Wno-implicit-fallthrough #-Werror
+CFLAGS = -W -Wall  -Wno-implicit-fallthrough -Wunused-result -O #-Werror
+
+docs: 
+	doxygen Doxyfile
+
+clean_docs:
+	rm -r -f doc/*
 
 all: $(BIN)
 $(BIN): $(OBJS)
-	$(CC) -o $@ main.c $(OBJS) -g $(LIBS) `pkg-config sdl2 --libs` -O
+	$(CC) -o $@ main.c $(OBJS) -g $(LIBS) `pkg-config sdl2 --libs`
 #`pkg-config sdl2 --libs` 
 
 object/%.o: src/%.c
-	$(CC) -o $@ -c $< $(CFLAGS) $(LIBS) `pkg-config sdl2 --cflags` -O
+	$(CC) -o $@ -c $< $(CFLAGS) $(LIBS) `pkg-config sdl2 --cflags`
 #`pkg-config sdl2 --cflags` 
-
-doc:
-	doxygen -g
 
 clean:
 	rm -f exe *.o object/*.o *.out data/*

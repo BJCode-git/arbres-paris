@@ -1,11 +1,15 @@
 #include "../include/parse_files.h"
-#define ERROR {printf( "assertion error line %d, file(%s)\n", \
-__LINE__, __FILE__ );}
+#define FREAD(restrict_ptr,size,n,restrict_stream) \
+	if(fread(restrict_ptr ,size , n , restrict_stream)==0) \
+		perror("Erreur lors de la lecture du fichier avec fread"); 
 
-//size_t 	ie_arbre_lu=0;
+
+#define FGETS(restrict_char,n,__restrict_stream) \
+	if( fgets(restrict_char, n,__restrict_stream) ) \
+		perror("Erreur lors de la lecture du fichier avec fgets"); 
+
 
 void safe_exit(int status,Options *o,Graphe *G){
-
 	if(o->f!=NULL)
 		fclose(o->f);
 	if(o->f2!=NULL)
@@ -39,9 +43,9 @@ void handle_data(Options *o,Graphe *G){
 		case genere_et_trouve:
 
 		case generer_fichier_binaire :
-			printf("\n Parse csv ...\n");
+			printf("\nParse csv ...");
 			parse_csv(o);
-			printf("\t -> ok\n");
+			printf(" -> ok \n");
 			if(o->action==generer_fichier_binaire)
 				break;
 			////free_dicos();
@@ -52,39 +56,50 @@ void handle_data(Options *o,Graphe *G){
 			else
 				initiate_Graphe(G,0,0);
 				
-			printf("\n Initialisation Graphe -> ok\n");
+			printf("Initialisation Graphe -> ok\n");
 
 			load_data(o,G);
 			shrink_to_fit_sommets(G);
+			if(o->n_limite == __INT_MAX__)
+				realloc_Arcs(G,G->n_sommets);
+
 
 			printf("Chargement des données -> ok\n");
 
 			printf("Recherche arbre couvrant ...\n");
 			//arbre_couvrant(G);
-			if(arbre_couvrant_heavy_memory(G,o->distance_limite))
-				clean_exit_on_sig(SIGINT,o,G);
-			
-			//arbre_couvrant_light_memory_(G);
+			int connexe = -1;
+			connexe = arbre_couvrant_heavy_memory(G,o->distance_limite);
 			printf("arbre couvrant-> ok\n");
 
 			
-			if (est_connexe(G))
-				printf("G est connexe \n");
+			if(connexe==-1){
+				fprintf(stderr,"Problème lors du calcul de l'arbre couvrant \n");
+				clean_exit_on_sig(SIGINT,o,G);
+			}
 			else{
-				printf("G n'est pas connexe \n");
-				extrait_plus_grande_composante_connexe(G);
+				
+				if(o->afficher_statistiques){
+					shrink_to_fit_arcs(G);
+					save_stats(o,G);
+				}
+
+				if (connexe) printf("G est connnexe \n");
+				else{
+					if(est_connexe(G)) printf("G est connexe \n");
+					else{
+						printf("G n'est pas connexe \n");
+						extrait_plus_grande_composante_connexe(G,o);
+					}
+				}
 			}
 			
-			if(o->afficher_statistiques){
-				shrink_to_fit_arcs(G);
-			}
-
 			save_result(o,G);
-			//free_Graphe(G);
 
 		break;
 
 		default:
+			clean_exit_on_sig(SIGINT,o,G);
 		break;
 
 	}	
@@ -133,7 +148,7 @@ void parse_csv(Options *o){
 	char ligne[350];
 	char *words[17];
 
-	fgets(ligne,349,o->f);// on lit la première ligne, on en fait rien, c'est juste l'organisation des données
+	FGETS(ligne,349,o->f);// on lit la première ligne, on en fait rien, c'est juste l'organisation des données
 
 	int counter_l=0;
 	int pas_ok_etape=0;
@@ -143,7 +158,7 @@ void parse_csv(Options *o){
 	while (!feof(o->f) && counter_l <= o->n_limite && !is_signal_blocked(SIGINT))
 	{
 		counter_l++;
-		fgets(ligne,349,o->f);
+		FGETS(ligne,349,o->f);
 		split_string(words, ligne,';');
 		
 
@@ -234,15 +249,15 @@ int load_arbre_bis(FILE *f, Arbre *a){
 	char temp[limite_char];
 	char c='\0';
 
-	fread( &(a->idbase),sizeof(a->idbase),1,f);
+	FREAD( &(a->idbase),sizeof(a->idbase),1,f)
 	
 	if(feof(f)) return 1;
 
 	//lecture du libelle
-	fread( &c,1,sizeof(char),f);
+	FREAD( &c,1,sizeof(char),f)
 	for(i=0;c!='\0' && i<limite_char && !feof(f);i++){
 		temp[i]=c;
-		fread( &c,sizeof(char),1,f);
+		FREAD( &c,sizeof(char),1,f)
 	}
 	temp[i]='\0';
 
@@ -253,10 +268,10 @@ int load_arbre_bis(FILE *f, Arbre *a){
 	if(feof(f) || i==limite_char) return 1;
 
 	//lecture du genre
-	fread( &c,1,sizeof(char),f);
+	FREAD( &c,1,sizeof(char),f)
 	for(i=0;c!='\0' && i<limite_char;i++){
 		temp[i]=c;
-		fread( &c,sizeof(char),1,f);
+		FREAD( &c,sizeof(char),1,f)
 	}
 	temp[i]='\0';
 
@@ -268,17 +283,17 @@ int load_arbre_bis(FILE *f, Arbre *a){
 
 	// Lecture circonferenceencm
 	
-	fread( &(a->circonferenceencm),sizeof(a->circonferenceencm),1,f);
+	FREAD( &(a->circonferenceencm),sizeof(a->circonferenceencm),1,f)
 
 	if(feof(f)) return 1;
 	
 	// Lecture hauteur
-	fread( &(a->hauteurenm),sizeof(a->hauteurenm),1,f);
+	FREAD( &(a->hauteurenm),sizeof(a->hauteurenm),1,f)
 
 	if(feof(f)) return 1;
 	
 	// Lecture position
-	fread( &(a->position),sizeof(a->position),1,f);
+	FREAD( &(a->position),sizeof(a->position),1,f)
 
 	if(feof(f))	return 2;
 
@@ -348,8 +363,10 @@ void load_data(Options *o, Graphe *G){
 }
 
 void save_result(Options *o,Graphe *G){
-	//FILE *f = fopen(o->fichier_sauvegarde_resultats,"w");
-	o->f = fopen(o->fichier_sauvegarde_resultats,"w");
+	if(o->afficher_statistiques)
+		o->f = fopen(o->fichier_sauvegarde_resultats,"a");
+	else
+		o->f = fopen(o->fichier_sauvegarde_resultats,"a");
 	if(o->f==NULL){
 		fprintf(stderr,"\n Impossible d'ouvrir le fichier ! \n");
 		safe_exit(1,o,G);
@@ -359,4 +376,26 @@ void save_result(Options *o,Graphe *G){
 	fclose(o->f);
 	o->f = NULL;
 
+}
+
+void save_stats(Options *o,Graphe *G){
+
+	o->f = fopen(o->fichier_sauvegarde_resultats,"a");
+	if(o->f==NULL){
+		fprintf(stderr,"\n Impossible d'ouvrir le fichier %s ! \n",o->fichier_sauvegarde_resultats);
+		return;
+	}
+
+	float deg=0.0,d=0.0;
+	deg = degre_moyen(G);
+	d = diametre(G);
+	fprintf(o->f,"\n***** Statistiques *****\n"\
+	"\t Degré moyen : %f \n"\
+	"\t Diamètre : %f \n" \
+	"\t Ordre du graphe : %lu \n" \
+	"*************************\n"
+	,deg,d,G->n_sommets);
+
+	fclose(o->f);
+	o->f = NULL;
 }

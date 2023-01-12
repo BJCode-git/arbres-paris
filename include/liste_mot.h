@@ -1,3 +1,11 @@
+/**
+ * \file liste_mot.h
+ * \brief Structure de liste de mot ordonnée
+ * \author Brelot Julien
+ * 
+ * Fichier désuet
+ */
+
 #ifndef LISTE_MOT_H
 #define LISTE_MOT_H
 
