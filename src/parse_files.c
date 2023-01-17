@@ -1,11 +1,11 @@
 #include "../include/parse_files.h"
 #define FREAD(restrict_ptr,size,n,restrict_stream) \
-	if(fread(restrict_ptr ,size , n , restrict_stream)==0) \
+	if(fread(restrict_ptr ,size , n , restrict_stream)==0 && errno!=0) \
 		perror("Erreur lors de la lecture du fichier avec fread"); 
 
 
 #define FGETS(restrict_char,n,__restrict_stream) \
-	if( fgets(restrict_char, n,__restrict_stream) ) \
+	if( fgets(restrict_char, n,__restrict_stream) && errno!=0 ) \
 		perror("Erreur lors de la lecture du fichier avec fgets"); 
 
 
@@ -27,8 +27,10 @@ void safe_exit(int status,Options *o,Graphe *G){
 
 void clean_exit_on_sig(int signum, Options *o,Graphe *G){
 	
-	//printf("ie arbre lu : %lu, sig : %i \n", ie_arbre_lu,n);
-	//ERROR
+	/** 
+	 * Permet de rétablir l'affichage par défaut dans la console si jamais 
+	 * une interruption survient lors des algorithmes ou un barre de progression est affichée.
+	*/
 	printf("\033[0;0m");
 	fprintf(stderr,"\033[0;0m");
 	fprintf(stderr,"\n Interruption programme : %s \n",strsignal(signum));

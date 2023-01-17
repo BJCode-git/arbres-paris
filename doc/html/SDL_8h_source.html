@@ -54,7 +54,7 @@
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">Arbre couvrant minimum
    </div>
-   <div id="projectbrief">Calcule l\&#39;arbre couvrant minimum à partir d\&#39;un fichier</div>
+   <div id="projectbrief">Calcule l&#39;arbre couvrant minimum à partir d&#39;un fichier</div>
   </td>
  </tr>
  </tbody>
@@ -119,26 +119,32 @@ $(document).ready(function(){initNavTree('SDL_8h_source.html',''); initResizable
 <div class="line"><a name="l00011"></a><span class="lineno">   11</span>&#160;<span class="preprocessor">#include &lt;SDL2/SDL.h&gt;</span></div>
 <div class="line"><a name="l00012"></a><span class="lineno">   12</span>&#160;<span class="preprocessor">#include &quot;<a class="code" href="graphe_8h.html">graphe.h</a>&quot;</span></div>
 <div class="line"><a name="l00013"></a><span class="lineno">   13</span>&#160; </div>
-<div class="line"><a name="l00014"></a><span class="lineno"><a class="line" href="structMainWindow.html">   14</a></span>&#160;<span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code" href="structMainWindow.html">MainWindow</a>{</div>
-<div class="line"><a name="l00015"></a><span class="lineno">   15</span>&#160;    SDL_Window *window;</div>
-<div class="line"><a name="l00016"></a><span class="lineno">   16</span>&#160;    SDL_Renderer *render;</div>
-<div class="line"><a name="l00017"></a><span class="lineno">   17</span>&#160;    <span class="keywordtype">int</span> width;</div>
-<div class="line"><a name="l00018"></a><span class="lineno">   18</span>&#160;    <span class="keywordtype">int</span> height;</div>
-<div class="line"><a name="l00019"></a><span class="lineno">   19</span>&#160;    <span class="keywordtype">int</span> padding;</div>
-<div class="line"><a name="l00020"></a><span class="lineno">   20</span>&#160;    <span class="keywordtype">int</span> available_width;</div>
-<div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160;    <span class="keywordtype">int</span> available_height;</div>
-<div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160;}<a class="code" href="structMainWindow.html">MainWindow</a>;</div>
-<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160; </div>
-<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;<span class="keywordtype">void</span> MainWindowConstructor(<a class="code" href="structMainWindow.html">MainWindow</a> *widget);</div>
-<div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160;<span class="keywordtype">void</span> affichage_graphique(<a class="code" href="structMainWindow.html">MainWindow</a> *widget,<a class="code" href="structGraphe.html">Graphe</a> *G);</div>
-<div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;<span class="keywordtype">void</span> quitter_affichage(<a class="code" href="structMainWindow.html">MainWindow</a> *widget);</div>
-<div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160; </div>
-<div class="line"><a name="l00028"></a><span class="lineno">   28</span>&#160;<span class="keywordtype">void</span> drawCircle(<a class="code" href="structMainWindow.html">MainWindow</a> *widget, <span class="keywordtype">float</span> x, <span class="keywordtype">float</span> y, <span class="keywordtype">float</span> rayon);</div>
-<div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160; </div>
-<div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;<span class="preprocessor">#endif</span></div>
+<div class="line"><a name="l00019"></a><span class="lineno"><a class="line" href="structMainWindow.html">   19</a></span>&#160;<span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code" href="structMainWindow.html">MainWindow</a>{</div>
+<div class="line"><a name="l00020"></a><span class="lineno">   20</span>&#160;    SDL_Window *window;</div>
+<div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160;    SDL_Renderer *render;</div>
+<div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160;    <span class="keywordtype">int</span> width;</div>
+<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;    <span class="keywordtype">int</span> height;</div>
+<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;    <span class="keywordtype">int</span> padding;</div>
+<div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160;    <span class="keywordtype">int</span> available_width;</div>
+<div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;    <span class="keywordtype">int</span> available_height;</div>
+<div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160;}<a class="code" href="structMainWindow.html">MainWindow</a>;</div>
+<div class="line"><a name="l00028"></a><span class="lineno">   28</span>&#160; </div>
+<div class="line"><a name="l00035"></a><span class="lineno"><a class="line" href="SDL_8h.html#a1f73b2065ef8566eca6c3cfaba3b769a">   35</a></span>&#160;<span class="keywordtype">void</span> <a class="code" href="SDL_8h.html#a1f73b2065ef8566eca6c3cfaba3b769a">MainWindowConstructor</a>(<a class="code" href="structMainWindow.html">MainWindow</a> *widget);</div>
+<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160; </div>
+<div class="line"><a name="l00044"></a><span class="lineno"><a class="line" href="SDL_8h.html#a803de31c775c84ae71d774397282f127">   44</a></span>&#160;<span class="keywordtype">void</span> <a class="code" href="SDL_8h.html#a803de31c775c84ae71d774397282f127">affichage_graphique</a>(<a class="code" href="structMainWindow.html">MainWindow</a> *widget,<a class="code" href="structGraphe.html">Graphe</a> *G);</div>
+<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160; </div>
+<div class="line"><a name="l00052"></a><span class="lineno"><a class="line" href="SDL_8h.html#a9286e97c5df5a108956fbab96c80bf14">   52</a></span>&#160;<span class="keywordtype">void</span> <a class="code" href="SDL_8h.html#a9286e97c5df5a108956fbab96c80bf14">quitter_affichage</a>(<a class="code" href="structMainWindow.html">MainWindow</a> *widget);</div>
+<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160; </div>
+<div class="line"><a name="l00063"></a><span class="lineno"><a class="line" href="SDL_8h.html#a39244a5b6a20d24eaa48ae57571df596">   63</a></span>&#160;<span class="keywordtype">void</span> <a class="code" href="SDL_8h.html#a39244a5b6a20d24eaa48ae57571df596">drawCircle</a>(<a class="code" href="structMainWindow.html">MainWindow</a> *widget, <span class="keywordtype">float</span> x, <span class="keywordtype">float</span> y, <span class="keywordtype">float</span> rayon);</div>
+<div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160; </div>
+<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;<span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aSDL_8h_html_a1f73b2065ef8566eca6c3cfaba3b769a"><div class="ttname"><a href="SDL_8h.html#a1f73b2065ef8566eca6c3cfaba3b769a">MainWindowConstructor</a></div><div class="ttdeci">void MainWindowConstructor(MainWindow *widget)</div><div class="ttdoc">Permet de constuire un objet Mainwindow.</div></div>
+<div class="ttc" id="aSDL_8h_html_a39244a5b6a20d24eaa48ae57571df596"><div class="ttname"><a href="SDL_8h.html#a39244a5b6a20d24eaa48ae57571df596">drawCircle</a></div><div class="ttdeci">void drawCircle(MainWindow *widget, float x, float y, float rayon)</div><div class="ttdoc">Permet d'afficher un disque dans une MainWindow.</div></div>
+<div class="ttc" id="aSDL_8h_html_a803de31c775c84ae71d774397282f127"><div class="ttname"><a href="SDL_8h.html#a803de31c775c84ae71d774397282f127">affichage_graphique</a></div><div class="ttdeci">void affichage_graphique(MainWindow *widget, Graphe *G)</div><div class="ttdoc">Permet de visualiser le Graphe G à l'aide du widget.</div></div>
+<div class="ttc" id="aSDL_8h_html_a9286e97c5df5a108956fbab96c80bf14"><div class="ttname"><a href="SDL_8h.html#a9286e97c5df5a108956fbab96c80bf14">quitter_affichage</a></div><div class="ttdeci">void quitter_affichage(MainWindow *widget)</div><div class="ttdoc">Quitte l'affichage et libère les ressources.</div></div>
 <div class="ttc" id="agraphe_8h_html"><div class="ttname"><a href="graphe_8h.html">graphe.h</a></div><div class="ttdoc">Structure de Graphe.</div></div>
 <div class="ttc" id="astructGraphe_html"><div class="ttname"><a href="structGraphe.html">Graphe</a></div><div class="ttdoc">Objet qui représente un graphe.</div><div class="ttdef"><b>Definition:</b> graphe.h:36</div></div>
-<div class="ttc" id="astructMainWindow_html"><div class="ttname"><a href="structMainWindow.html">MainWindow</a></div><div class="ttdef"><b>Definition:</b> SDL.h:14</div></div>
+<div class="ttc" id="astructMainWindow_html"><div class="ttname"><a href="structMainWindow.html">MainWindow</a></div><div class="ttdoc">Objet associée à la principale fenêtre Graphique Permet de gérer les paramètres de l' affichage graph...</div><div class="ttdef"><b>Definition:</b> SDL.h:19</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

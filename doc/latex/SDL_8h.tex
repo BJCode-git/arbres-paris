@@ -7,8 +7,7 @@ Gestion de l\textquotesingle{}affichage et du rendu graphique des résultats.
 
 {\ttfamily \#include $<$SDL2/\+SDL.\+h$>$}\newline
 {\ttfamily \#include \char`\"{}graphe.\+h\char`\"{}}\newline
-Graphe des dépendances par inclusion de SDL.\+h\+:
-\nopagebreak
+Graphe des dépendances par inclusion de SDL.\+h\+:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -19,7 +18,7 @@ Graphe des dépendances par inclusion de SDL.\+h\+:
 \begin{DoxyCompactItemize}
 \item 
 struct \mbox{\hyperlink{structMainWindow}{Main\+Window}}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Objet associée à la principale fenêtre Graphique Permet de gérer les paramètres de l\textquotesingle{} affichage graphique ainsi que le rendu. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsection*{Définitions de type}
 \begin{DoxyCompactItemize}
 \item 
@@ -29,18 +28,14 @@ typedef struct \mbox{\hyperlink{structMainWindow}{Main\+Window}} {\bfseries Main
 \doxysubsection*{Fonctions}
 \begin{DoxyCompactItemize}
 \item 
-\mbox{\Hypertarget{SDL_8h_aebcc0a90f1c1811bf27987ef0f2bbda4}\label{SDL_8h_aebcc0a90f1c1811bf27987ef0f2bbda4}} 
-void {\bfseries Main\+Window\+Constructor} (\mbox{\hyperlink{structMainWindow}{Main\+Window}} $\ast$widget)
-\item 
-\mbox{\Hypertarget{SDL_8h_ae943c602002346c9f9b252f08417ec3f}\label{SDL_8h_ae943c602002346c9f9b252f08417ec3f}} 
-void {\bfseries affichage\+\_\+graphique} (\mbox{\hyperlink{structMainWindow}{Main\+Window}} $\ast$widget, \mbox{\hyperlink{structGraphe}{Graphe}} $\ast$G)
-\item 
-\mbox{\Hypertarget{SDL_8h_ac713e689ffc51c06b3941b04283d7530}\label{SDL_8h_ac713e689ffc51c06b3941b04283d7530}} 
-void {\bfseries quitter\+\_\+affichage} (\mbox{\hyperlink{structMainWindow}{Main\+Window}} $\ast$widget)
-\item 
-\mbox{\Hypertarget{SDL_8h_a44ecfa058db1f675dc7ad461d5076ae4}\label{SDL_8h_a44ecfa058db1f675dc7ad461d5076ae4}} 
-void {\bfseries draw\+Circle} (\mbox{\hyperlink{structMainWindow}{Main\+Window}} $\ast$widget, float x, float y, float rayon)
-\end{DoxyCompactItemize}
+void \mbox{\hyperlink{SDL_8h_a1f73b2065ef8566eca6c3cfaba3b769a}{Main\+Window\+Constructor}} (\mbox{\hyperlink{structMainWindow}{Main\+Window}} $\ast$widget)
+\begin{DoxyCompactList}\small\item\em Permet de constuire un objet Mainwindow. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{SDL_8h_a803de31c775c84ae71d774397282f127}{affichage\+\_\+graphique}} (\mbox{\hyperlink{structMainWindow}{Main\+Window}} $\ast$widget, \mbox{\hyperlink{structGraphe}{Graphe}} $\ast$G)
+\begin{DoxyCompactList}\small\item\em Permet de visualiser le \mbox{\hyperlink{structGraphe}{Graphe}} G à l\textquotesingle{}aide du widget. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{SDL_8h_a9286e97c5df5a108956fbab96c80bf14}{quitter\+\_\+affichage}} (\mbox{\hyperlink{structMainWindow}{Main\+Window}} $\ast$widget)
+\begin{DoxyCompactList}\small\item\em Quitte l\textquotesingle{}affichage et libère les ressources. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{SDL_8h_a39244a5b6a20d24eaa48ae57571df596}{draw\+Circle}} (\mbox{\hyperlink{structMainWindow}{Main\+Window}} $\ast$widget, float x, float y, float rayon)
+\begin{DoxyCompactList}\small\item\em Permet d\textquotesingle{}afficher un disque dans une \mbox{\hyperlink{structMainWindow}{Main\+Window}}. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Description détaillée}
@@ -50,3 +45,85 @@ Gestion de l\textquotesingle{}affichage et du rendu graphique des résultats.
 Brelot Julien
 \end{DoxyAuthor}
 Permet de gérer l\textquotesingle{}affichage des arbres et de la corde reliante une fois les agrithmes executés et le graphe final obtenu. 
+
+\doxysubsection{Documentation des fonctions}
+\mbox{\Hypertarget{SDL_8h_a803de31c775c84ae71d774397282f127}\label{SDL_8h_a803de31c775c84ae71d774397282f127}} 
+\index{SDL.h@{SDL.h}!affichage\_graphique@{affichage\_graphique}}
+\index{affichage\_graphique@{affichage\_graphique}!SDL.h@{SDL.h}}
+\doxysubsubsection{\texorpdfstring{affichage\_graphique()}{affichage\_graphique()}}
+{\footnotesize\ttfamily affichage\+\_\+graphique (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structMainWindow}{Main\+Window}} $\ast$}]{widget,  }\item[{\mbox{\hyperlink{structGraphe}{Graphe}} $\ast$}]{G }\end{DoxyParamCaption})}
+
+
+
+Permet de visualiser le \mbox{\hyperlink{structGraphe}{Graphe}} G à l\textquotesingle{}aide du widget. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em $\ast$widget} & Pointeur vers la \mbox{\hyperlink{structMainWindow}{Main\+Window}} qui se charge du rendu \\
+\hline
+{\em $\ast$G} & Pointeur vers un \mbox{\hyperlink{structGraphe}{Graphe}} qui contient les données à visualiser \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+void 
+\end{DoxyReturn}
+\mbox{\Hypertarget{SDL_8h_a39244a5b6a20d24eaa48ae57571df596}\label{SDL_8h_a39244a5b6a20d24eaa48ae57571df596}} 
+\index{SDL.h@{SDL.h}!drawCircle@{drawCircle}}
+\index{drawCircle@{drawCircle}!SDL.h@{SDL.h}}
+\doxysubsubsection{\texorpdfstring{drawCircle()}{drawCircle()}}
+{\footnotesize\ttfamily draw\+Circle (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structMainWindow}{Main\+Window}} $\ast$}]{widget,  }\item[{float}]{x,  }\item[{float}]{y,  }\item[{float}]{rayon }\end{DoxyParamCaption})}
+
+
+
+Permet d\textquotesingle{}afficher un disque dans une \mbox{\hyperlink{structMainWindow}{Main\+Window}}. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em $\ast$widget} & Pointeur vers la \mbox{\hyperlink{structMainWindow}{Main\+Window}} qui se charge du rendu \\
+\hline
+{\em x} & coordonée cartésienne x du point dans la fenêtre \\
+\hline
+{\em y} & coordonée cartésienne x du point dans la fenêtre \\
+\hline
+{\em rayon} & rayon du disque \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+
+\end{DoxyReturn}
+\mbox{\Hypertarget{SDL_8h_a1f73b2065ef8566eca6c3cfaba3b769a}\label{SDL_8h_a1f73b2065ef8566eca6c3cfaba3b769a}} 
+\index{SDL.h@{SDL.h}!MainWindowConstructor@{MainWindowConstructor}}
+\index{MainWindowConstructor@{MainWindowConstructor}!SDL.h@{SDL.h}}
+\doxysubsubsection{\texorpdfstring{MainWindowConstructor()}{MainWindowConstructor()}}
+{\footnotesize\ttfamily Main\+Window\+Constructor (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structMainWindow}{Main\+Window}} $\ast$}]{widget }\end{DoxyParamCaption})}
+
+
+
+Permet de constuire un objet Mainwindow. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em $\ast$widget} & Pointeur vers la \mbox{\hyperlink{structMainWindow}{Main\+Window}} à initialiser \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+void 
+\end{DoxyReturn}
+\mbox{\Hypertarget{SDL_8h_a9286e97c5df5a108956fbab96c80bf14}\label{SDL_8h_a9286e97c5df5a108956fbab96c80bf14}} 
+\index{SDL.h@{SDL.h}!quitter\_affichage@{quitter\_affichage}}
+\index{quitter\_affichage@{quitter\_affichage}!SDL.h@{SDL.h}}
+\doxysubsubsection{\texorpdfstring{quitter\_affichage()}{quitter\_affichage()}}
+{\footnotesize\ttfamily quitter\+\_\+affichage (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structMainWindow}{Main\+Window}} $\ast$}]{widget }\end{DoxyParamCaption})}
+
+
+
+Quitte l\textquotesingle{}affichage et libère les ressources. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em $\ast$widget} & Pointeur vers la \mbox{\hyperlink{structMainWindow}{Main\+Window}} gérant l\textquotesingle{}affichage \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+void 
+\end{DoxyReturn}

@@ -6,16 +6,14 @@ Structure de queue pour certains algorithmes.
 
 
 {\ttfamily \#include $<$stdlib.\+h$>$}\newline
-Graphe des dépendances par inclusion de queue.\+h\+:
-\nopagebreak
+Graphe des dépendances par inclusion de queue.\+h\+:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=174pt]{queue_8h__incl}
 \end{center}
 \end{figure}
-Ce graphe montre quels fichiers incluent directement ou indirectement ce fichier \+:
-\nopagebreak
+Ce graphe montre quels fichiers incluent directement ou indirectement ce fichier \+:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -26,25 +24,20 @@ Ce graphe montre quels fichiers incluent directement ou indirectement ce fichier
 \begin{DoxyCompactItemize}
 \item 
 struct \mbox{\hyperlink{structQueue}{Queue}}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Objet représentant une file d\textquotesingle{}attente (FIFO) \mbox{\hyperlink{structQueue}{Queue}} garde les données en mémoire comme un tableau dynamique. Nénanmoins les fonctions associées permettent de gérer ces données comme une file d\textquotesingle{}attente. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsection*{Fonctions}
 \begin{DoxyCompactItemize}
 \item 
-\mbox{\Hypertarget{queue_8h_a62c55a85e7c4854059043b7f61ce3aa6}\label{queue_8h_a62c55a85e7c4854059043b7f61ce3aa6}} 
-void {\bfseries initiate\+\_\+queue} (\mbox{\hyperlink{structQueue}{Queue}} $\ast$q, size\+\_\+t elt\+\_\+size, size\+\_\+t initial\+\_\+memory)
-\item 
-\mbox{\Hypertarget{queue_8h_a18c018263cd2388d45cec5fc1e21a8a4}\label{queue_8h_a18c018263cd2388d45cec5fc1e21a8a4}} 
-void {\bfseries push} (\mbox{\hyperlink{structQueue}{Queue}} $\ast$q, void $\ast$elt)
-\item 
-\mbox{\Hypertarget{queue_8h_ad5fccde91321953d0bf972db6573ce59}\label{queue_8h_ad5fccde91321953d0bf972db6573ce59}} 
-void {\bfseries pop} (\mbox{\hyperlink{structQueue}{Queue}} $\ast$q, void $\ast$ptr\+\_\+value)
-\item 
-\mbox{\Hypertarget{queue_8h_a4e1d7ce234daed76d54bc60ad8f8ce5a}\label{queue_8h_a4e1d7ce234daed76d54bc60ad8f8ce5a}} 
-int {\bfseries is\+\_\+empty} (\mbox{\hyperlink{structQueue}{Queue}} $\ast$q)
-\item 
-\mbox{\Hypertarget{queue_8h_a921eaeeec9019ddbd3f34d9d952e349f}\label{queue_8h_a921eaeeec9019ddbd3f34d9d952e349f}} 
-void {\bfseries free\+\_\+\+Queue} (\mbox{\hyperlink{structQueue}{Queue}} $\ast$q)
-\end{DoxyCompactItemize}
+void \mbox{\hyperlink{queue_8h_a67cb5bdf6f249d90ac4911769fdab0d5}{initiate\+\_\+queue}} (\mbox{\hyperlink{structQueue}{Queue}} $\ast$q, size\+\_\+t elt\+\_\+size, size\+\_\+t initial\+\_\+memory)
+\begin{DoxyCompactList}\small\item\em Initialise la queue et la taille de chaque élément qui sera stocké en mémoire. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{queue_8h_a78d05b28873a9b8dd2535a5e4e10a23a}{push}} (\mbox{\hyperlink{structQueue}{Queue}} $\ast$q, void $\ast$elt)
+\begin{DoxyCompactList}\small\item\em Ajoute un élément à la \mbox{\hyperlink{structQueue}{Queue}}. Attention, la queue doit avoir été initialisée et le pointeur elt doit renvoyer vers une donnée de taille supérieure ou égale à q.\+elt\+\_\+size sinon il risque d\textquotesingle{}y avoir des erreurs d\textquotesingle{}accès à une zone mémoire non autorisée ou des comportements incertains. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{queue_8h_a13a8b20a19867e2a7274e128675c5770}{pop}} (\mbox{\hyperlink{structQueue}{Queue}} $\ast$q, void $\ast$ptr\+\_\+value)
+\begin{DoxyCompactList}\small\item\em Supprime le premier élément de la file et copie sa valeur dans ptr\+\_\+value Attention, il faut que ptr\+\_\+value pointe vers une zone mémoire suffisament grande pour pouvoir copié la tête de la \mbox{\hyperlink{structQueue}{Queue}}. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{queue_8h_af9507c6a49ddd060d63b9bd80adcbf1c}{is\+\_\+empty}} (\mbox{\hyperlink{structQueue}{Queue}} $\ast$q)
+\begin{DoxyCompactList}\small\item\em Test si la \mbox{\hyperlink{structQueue}{Queue}} est vide. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{queue_8h_a95dda562cfd296d53163b26c73c93db1}{free\+\_\+\+Queue}} (\mbox{\hyperlink{structQueue}{Queue}} $\ast$q)
+\begin{DoxyCompactList}\small\item\em Libère la mémoire alllouée pour la \mbox{\hyperlink{structQueue}{Queue}}. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Description détaillée}
@@ -54,3 +47,103 @@ Structure de queue pour certains algorithmes.
 Brelot Julien
 \end{DoxyAuthor}
 Fichier qui définit une structure de queue pour améliorer la complexité et la simplicité de certains algorithmes. 
+
+\doxysubsection{Documentation des fonctions}
+\mbox{\Hypertarget{queue_8h_a95dda562cfd296d53163b26c73c93db1}\label{queue_8h_a95dda562cfd296d53163b26c73c93db1}} 
+\index{queue.h@{queue.h}!free\_Queue@{free\_Queue}}
+\index{free\_Queue@{free\_Queue}!queue.h@{queue.h}}
+\doxysubsubsection{\texorpdfstring{free\_Queue()}{free\_Queue()}}
+{\footnotesize\ttfamily free\+\_\+\+Queue (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structQueue}{Queue}} $\ast$}]{q }\end{DoxyParamCaption})}
+
+
+
+Libère la mémoire alllouée pour la \mbox{\hyperlink{structQueue}{Queue}}. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em $\ast$q} & Pointeur vers la \mbox{\hyperlink{structQueue}{Queue}} \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+void. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{queue_8h_a67cb5bdf6f249d90ac4911769fdab0d5}\label{queue_8h_a67cb5bdf6f249d90ac4911769fdab0d5}} 
+\index{queue.h@{queue.h}!initiate\_queue@{initiate\_queue}}
+\index{initiate\_queue@{initiate\_queue}!queue.h@{queue.h}}
+\doxysubsubsection{\texorpdfstring{initiate\_queue()}{initiate\_queue()}}
+{\footnotesize\ttfamily initiate\+\_\+queue (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structQueue}{Queue}} $\ast$}]{q,  }\item[{size\+\_\+t}]{elt\+\_\+size,  }\item[{size\+\_\+t}]{initial\+\_\+memory }\end{DoxyParamCaption})}
+
+
+
+Initialise la queue et la taille de chaque élément qui sera stocké en mémoire. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em $\ast$q} & Pointeur vers la \mbox{\hyperlink{structQueue}{Queue}} à initialiser \\
+\hline
+{\em elt\+\_\+size} & La taille d\textquotesingle{}un élément \\
+\hline
+{\em initial\+\_\+memory} & Le nombre d\textquotesingle{}éléments qui sera préalloués de taille elt\+\_\+size \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+void. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{queue_8h_af9507c6a49ddd060d63b9bd80adcbf1c}\label{queue_8h_af9507c6a49ddd060d63b9bd80adcbf1c}} 
+\index{queue.h@{queue.h}!is\_empty@{is\_empty}}
+\index{is\_empty@{is\_empty}!queue.h@{queue.h}}
+\doxysubsubsection{\texorpdfstring{is\_empty()}{is\_empty()}}
+{\footnotesize\ttfamily is\+\_\+empty (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structQueue}{Queue}} $\ast$}]{q }\end{DoxyParamCaption})}
+
+
+
+Test si la \mbox{\hyperlink{structQueue}{Queue}} est vide. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em $\ast$q} & Pointeur vers la \mbox{\hyperlink{structQueue}{Queue}} \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+0 si la queue est vide, 1 sinon . 
+\end{DoxyReturn}
+\mbox{\Hypertarget{queue_8h_a13a8b20a19867e2a7274e128675c5770}\label{queue_8h_a13a8b20a19867e2a7274e128675c5770}} 
+\index{queue.h@{queue.h}!pop@{pop}}
+\index{pop@{pop}!queue.h@{queue.h}}
+\doxysubsubsection{\texorpdfstring{pop()}{pop()}}
+{\footnotesize\ttfamily pop (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structQueue}{Queue}} $\ast$}]{q,  }\item[{void $\ast$}]{ptr\+\_\+value }\end{DoxyParamCaption})}
+
+
+
+Supprime le premier élément de la file et copie sa valeur dans ptr\+\_\+value Attention, il faut que ptr\+\_\+value pointe vers une zone mémoire suffisament grande pour pouvoir copié la tête de la \mbox{\hyperlink{structQueue}{Queue}}. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em $\ast$q} & Pointeur vers la \mbox{\hyperlink{structQueue}{Queue}} \\
+\hline
+{\em $\ast$ptr\+\_\+value} & Pointeur vers une variable où copier la valeur de la tête de la \mbox{\hyperlink{structQueue}{Queue}}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+void. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{queue_8h_a78d05b28873a9b8dd2535a5e4e10a23a}\label{queue_8h_a78d05b28873a9b8dd2535a5e4e10a23a}} 
+\index{queue.h@{queue.h}!push@{push}}
+\index{push@{push}!queue.h@{queue.h}}
+\doxysubsubsection{\texorpdfstring{push()}{push()}}
+{\footnotesize\ttfamily push (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structQueue}{Queue}} $\ast$}]{q,  }\item[{void $\ast$}]{elt }\end{DoxyParamCaption})}
+
+
+
+Ajoute un élément à la \mbox{\hyperlink{structQueue}{Queue}}. Attention, la queue doit avoir été initialisée et le pointeur elt doit renvoyer vers une donnée de taille supérieure ou égale à q.\+elt\+\_\+size sinon il risque d\textquotesingle{}y avoir des erreurs d\textquotesingle{}accès à une zone mémoire non autorisée ou des comportements incertains. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em $\ast$q} & Pointeur vers la \mbox{\hyperlink{structQueue}{Queue}} \\
+\hline
+{\em void$\ast$} & elt \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+void. 
+\end{DoxyReturn}

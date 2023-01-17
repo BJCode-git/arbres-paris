@@ -1,3 +1,5 @@
 *.csv
 2021-documentation.pdf
 algos
+include/liste_mot.h
+src/liste_mot.c

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['options_76',['Options',['../structOptions.html',1,'']]]
+  ['queue_88',['Queue',['../structQueue.html',1,'']]]
 ];

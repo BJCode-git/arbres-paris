@@ -54,7 +54,7 @@
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">Arbre couvrant minimum
    </div>
-   <div id="projectbrief">Calcule l\&#39;arbre couvrant minimum à partir d\&#39;un fichier</div>
+   <div id="projectbrief">Calcule l&#39;arbre couvrant minimum à partir d&#39;un fichier</div>
   </td>
  </tr>
  </tbody>
@@ -118,24 +118,31 @@ $(document).ready(function(){initNavTree('queue_8h_source.html',''); initResizab
 <div class="line"><a name="l00010"></a><span class="lineno">   10</span>&#160;<span class="preprocessor">#define QUEUE_H</span></div>
 <div class="line"><a name="l00011"></a><span class="lineno">   11</span>&#160;<span class="preprocessor">#include &lt;stdlib.h&gt;</span></div>
 <div class="line"><a name="l00012"></a><span class="lineno">   12</span>&#160; </div>
-<div class="line"><a name="l00013"></a><span class="lineno">   13</span>&#160; </div>
-<div class="line"><a name="l00014"></a><span class="lineno"><a class="line" href="structQueue.html">   14</a></span>&#160;<span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
-<div class="line"><a name="l00015"></a><span class="lineno">   15</span>&#160;    <span class="keywordtype">void</span> *data;</div>
-<div class="line"><a name="l00016"></a><span class="lineno">   16</span>&#160;    <span class="keywordtype">size_t</span> elt_size;</div>
-<div class="line"><a name="l00017"></a><span class="lineno">   17</span>&#160;    <span class="keywordtype">size_t</span> nb_elt;</div>
-<div class="line"><a name="l00018"></a><span class="lineno">   18</span>&#160;    <span class="keywordtype">size_t</span> nb_allocated;</div>
-<div class="line"><a name="l00019"></a><span class="lineno">   19</span>&#160;}<a class="code" href="structQueue.html">Queue</a>;</div>
-<div class="line"><a name="l00020"></a><span class="lineno">   20</span>&#160; </div>
-<div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160; </div>
-<div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160;<span class="keywordtype">void</span> initiate_queue(<a class="code" href="structQueue.html">Queue</a> *q, <span class="keywordtype">size_t</span> elt_size, <span class="keywordtype">size_t</span> initial_memory);</div>
-<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;<span class="keywordtype">void</span> push(<a class="code" href="structQueue.html">Queue</a> *q, <span class="keywordtype">void</span> * elt);</div>
-<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;<span class="keywordtype">void</span> pop(<a class="code" href="structQueue.html">Queue</a> *q, <span class="keywordtype">void</span>* ptr_value);</div>
-<div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160;<span class="keywordtype">int</span> is_empty(<a class="code" href="structQueue.html">Queue</a> *q);</div>
-<div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;<span class="keywordtype">void</span> free_Queue(<a class="code" href="structQueue.html">Queue</a> *q);</div>
-<div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160; </div>
-<div class="line"><a name="l00028"></a><span class="lineno">   28</span>&#160; </div>
-<div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160;<span class="preprocessor">#endif</span></div>
-<div class="ttc" id="astructQueue_html"><div class="ttname"><a href="structQueue.html">Queue</a></div><div class="ttdef"><b>Definition:</b> queue.h:14</div></div>
+<div class="line"><a name="l00019"></a><span class="lineno"><a class="line" href="structQueue.html">   19</a></span>&#160;<span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
+<div class="line"><a name="l00020"></a><span class="lineno">   20</span>&#160;    <span class="keywordtype">void</span> *data; <span class="comment">/*&lt;!* Poiteur qui pointe vers la zone mémoire allouée dynamiquement pour les données de la Queue */</span></div>
+<div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160;    <span class="keywordtype">size_t</span> elt_size; <span class="comment">/*&lt;! Taille mémoire d&#39;un élément  */</span></div>
+<div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160;    <span class="keywordtype">size_t</span> nb_elt; <span class="comment">/*&lt;! Nombre d&#39;éléments   */</span></div>
+<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;    <span class="keywordtype">size_t</span> nb_allocated; <span class="comment">/*&lt;! Nombre d&#39;éléments alloués */</span></div>
+<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;}<a class="code" href="structQueue.html">Queue</a>;</div>
+<div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160; </div>
+<div class="line"><a name="l00034"></a><span class="lineno"><a class="line" href="queue_8h.html#a67cb5bdf6f249d90ac4911769fdab0d5">   34</a></span>&#160;<span class="keywordtype">void</span> <a class="code" href="queue_8h.html#a67cb5bdf6f249d90ac4911769fdab0d5">initiate_queue</a>(<a class="code" href="structQueue.html">Queue</a> *q, <span class="keywordtype">size_t</span> elt_size, <span class="keywordtype">size_t</span> initial_memory);</div>
+<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160; </div>
+<div class="line"><a name="l00045"></a><span class="lineno"><a class="line" href="queue_8h.html#a78d05b28873a9b8dd2535a5e4e10a23a">   45</a></span>&#160;<span class="keywordtype">void</span> <a class="code" href="queue_8h.html#a78d05b28873a9b8dd2535a5e4e10a23a">push</a>(<a class="code" href="structQueue.html">Queue</a> *q, <span class="keywordtype">void</span> * elt);</div>
+<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160; </div>
+<div class="line"><a name="l00055"></a><span class="lineno"><a class="line" href="queue_8h.html#a13a8b20a19867e2a7274e128675c5770">   55</a></span>&#160;<span class="keywordtype">void</span> <a class="code" href="queue_8h.html#a13a8b20a19867e2a7274e128675c5770">pop</a>(<a class="code" href="structQueue.html">Queue</a> *q, <span class="keywordtype">void</span>* ptr_value);</div>
+<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160; </div>
+<div class="line"><a name="l00063"></a><span class="lineno"><a class="line" href="queue_8h.html#af9507c6a49ddd060d63b9bd80adcbf1c">   63</a></span>&#160;<span class="keywordtype">int</span> <a class="code" href="queue_8h.html#af9507c6a49ddd060d63b9bd80adcbf1c">is_empty</a>(<a class="code" href="structQueue.html">Queue</a> *q);</div>
+<div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160; </div>
+<div class="line"><a name="l00071"></a><span class="lineno"><a class="line" href="queue_8h.html#a95dda562cfd296d53163b26c73c93db1">   71</a></span>&#160;<span class="keywordtype">void</span> <a class="code" href="queue_8h.html#a95dda562cfd296d53163b26c73c93db1">free_Queue</a>(<a class="code" href="structQueue.html">Queue</a> *q);</div>
+<div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160; </div>
+<div class="line"><a name="l00073"></a><span class="lineno">   73</span>&#160; </div>
+<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160;<span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aqueue_8h_html_a13a8b20a19867e2a7274e128675c5770"><div class="ttname"><a href="queue_8h.html#a13a8b20a19867e2a7274e128675c5770">pop</a></div><div class="ttdeci">void pop(Queue *q, void *ptr_value)</div><div class="ttdoc">Supprime le premier élément de la file et copie sa valeur dans ptr_value Attention,...</div></div>
+<div class="ttc" id="aqueue_8h_html_a67cb5bdf6f249d90ac4911769fdab0d5"><div class="ttname"><a href="queue_8h.html#a67cb5bdf6f249d90ac4911769fdab0d5">initiate_queue</a></div><div class="ttdeci">void initiate_queue(Queue *q, size_t elt_size, size_t initial_memory)</div><div class="ttdoc">Initialise la queue et la taille de chaque élément qui sera stocké en mémoire.</div></div>
+<div class="ttc" id="aqueue_8h_html_a78d05b28873a9b8dd2535a5e4e10a23a"><div class="ttname"><a href="queue_8h.html#a78d05b28873a9b8dd2535a5e4e10a23a">push</a></div><div class="ttdeci">void push(Queue *q, void *elt)</div><div class="ttdoc">Ajoute un élément à la Queue. Attention, la queue doit avoir été initialisée et le pointeur elt doit ...</div></div>
+<div class="ttc" id="aqueue_8h_html_a95dda562cfd296d53163b26c73c93db1"><div class="ttname"><a href="queue_8h.html#a95dda562cfd296d53163b26c73c93db1">free_Queue</a></div><div class="ttdeci">void free_Queue(Queue *q)</div><div class="ttdoc">Libère la mémoire alllouée pour la Queue.</div></div>
+<div class="ttc" id="aqueue_8h_html_af9507c6a49ddd060d63b9bd80adcbf1c"><div class="ttname"><a href="queue_8h.html#af9507c6a49ddd060d63b9bd80adcbf1c">is_empty</a></div><div class="ttdeci">int is_empty(Queue *q)</div><div class="ttdoc">Test si la Queue est vide.</div></div>
+<div class="ttc" id="astructQueue_html"><div class="ttname"><a href="structQueue.html">Queue</a></div><div class="ttdoc">Objet représentant une file d'attente (FIFO) Queue garde les données en mémoire comme un tableau dyna...</div><div class="ttdef"><b>Definition:</b> queue.h:19</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

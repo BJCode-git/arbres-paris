@@ -3,16 +3,12 @@ CC=gcc
 LD=gcc
 BIN = exe
 SRCS=$(wildcard src/*.c)
+SRC_FILES:= $(filter-out src/liste_mot.c, $(SRC_FILES))
 OBJS = $(SRCS:src/%.c=object/%.o)
 CFLAGS = -W -Wall  -Wno-implicit-fallthrough -Wunused-result -O #-Werror
 
-docs: 
-	doxygen Doxyfile
-
-clean_docs:
-	rm -r -f doc/*
-
 all: $(BIN)
+	doxygen Doxyfile
 $(BIN): $(OBJS)
 	$(CC) -o $@ main.c $(OBJS) -g $(LIBS) `pkg-config sdl2 --libs`
 #`pkg-config sdl2 --libs` 
@@ -21,8 +17,20 @@ object/%.o: src/%.c
 	$(CC) -o $@ -c $< $(CFLAGS) $(LIBS) `pkg-config sdl2 --cflags`
 #`pkg-config sdl2 --cflags` 
 
+docs: 
+	doxygen Doxyfile
+
+clean_docs:
+	rm -r -f doc/*
+
 clean:
-	rm -f exe *.o object/*.o *.out data/*
+	rm -f exe *.o object/*.o *.out
+
+clean_data:
+	rm -f data/*
+
+clean_all:
+	rm -f exe *.o object/*.o *.out data/* doc/*
 
 # CFLAGS= -g -Wall -Werror
 # liste_mot.o: 

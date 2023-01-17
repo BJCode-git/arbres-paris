@@ -41,9 +41,8 @@ typedef enum Actions{
 
 
 /**
- * \enum bool
- * \brief Définit un type Action 
- * Ce type permet de définir les actions que le programme devra effectuer
+ * \struct Point
+ * \brief Objet qui représentant un point à 2 coordonnées
  */
 typedef struct Point{
 	float x;
@@ -53,10 +52,6 @@ typedef struct Point{
 /**
  * \struct Options
  * \brief Objet qui permet de stocker les options et autres paramètres du programme
- *
- * Str_t est un petit objet de gestion de chaines de caractères. 
- * La chaine se termine obligatoirement par un zéro de fin et l'objet 
- * connait la taille de chaine contient !
  */
 typedef struct Options{
 

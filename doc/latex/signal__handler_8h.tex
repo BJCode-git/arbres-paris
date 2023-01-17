@@ -8,16 +8,14 @@ Gestion des signaux.
 {\ttfamily \#include $<$signal.\+h$>$}\newline
 {\ttfamily \#include $<$unistd.\+h$>$}\newline
 {\ttfamily \#include $<$string.\+h$>$}\newline
-Graphe des dépendances par inclusion de signal\+\_\+handler.\+h\+:
-\nopagebreak
+Graphe des dépendances par inclusion de signal\+\_\+handler.\+h\+:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=281pt]{signal__handler_8h__incl}
 \end{center}
 \end{figure}
-Ce graphe montre quels fichiers incluent directement ou indirectement ce fichier \+:
-\nopagebreak
+Ce graphe montre quels fichiers incluent directement ou indirectement ce fichier \+:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -27,26 +25,14 @@ Ce graphe montre quels fichiers incluent directement ou indirectement ce fichier
 \doxysubsection*{Fonctions}
 \begin{DoxyCompactItemize}
 \item 
-\mbox{\Hypertarget{signal__handler_8h_a049ec5d0d03aee8e9a399b110d3ae9f6}\label{signal__handler_8h_a049ec5d0d03aee8e9a399b110d3ae9f6}} 
-void {\bfseries ignore\+\_\+temporairement\+\_\+signal} (int signum)
-\item 
-\mbox{\Hypertarget{signal__handler_8h_a560588b1949143a72b498dc944b6ac9a}\label{signal__handler_8h_a560588b1949143a72b498dc944b6ac9a}} 
-int {\bfseries is\+\_\+signal\+\_\+blocked} (int signum)
-\item 
-\mbox{\Hypertarget{signal__handler_8h_a6216fd32f2c9af8d1ae7d86ede7dcec4}\label{signal__handler_8h_a6216fd32f2c9af8d1ae7d86ede7dcec4}} 
-void {\bfseries set\+\_\+default\+\_\+handler} (struct sigaction $\ast$sighandler)
-\item 
+void \mbox{\hyperlink{signal__handler_8h_aaf3ead746715933eebddbde707a29b46}{ignore\+\_\+temporairement\+\_\+signal}} (int signum)
+\begin{DoxyCompactList}\small\item\em Permet suspendre le traitement d\textquotesingle{}une interruption et de l\textquotesingle{}ignorer. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{signal__handler_8h_a0a71e785cf6c5fe11d9bc2dfda50ceb9}{is\+\_\+signal\+\_\+blocked}} (int signum)
+\begin{DoxyCompactList}\small\item\em Détermine si un signal a été bloqué et ignoré. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{signal__handler_8h_a6c6bfb77c3741bb7df9abbe0489807f6}{set\+\_\+default\+\_\+handler}} (struct sigaction $\ast$sighandler)
+\begin{DoxyCompactList}\small\item\em Définit le gestionnaire d\textquotesingle{}interruption par défaut. \end{DoxyCompactList}\item 
 \mbox{\Hypertarget{signal__handler_8h_a66513ec1efdd78d96ca68863cac598af}\label{signal__handler_8h_a66513ec1efdd78d96ca68863cac598af}} 
 void {\bfseries reset\+\_\+signal\+\_\+flag} (int signum)
-\end{DoxyCompactItemize}
-\doxysubsection*{Variables}
-\begin{DoxyCompactItemize}
-\item 
-\mbox{\Hypertarget{signal__handler_8h_ac86318e285054a3fd7cad2c76f27e415}\label{signal__handler_8h_ac86318e285054a3fd7cad2c76f27e415}} 
-volatile int {\bfseries SIGNAL\+\_\+\+BLOCKED}
-\item 
-\mbox{\Hypertarget{signal__handler_8h_a7ad665dc68aa59b1884c8ed35bcd1737}\label{signal__handler_8h_a7ad665dc68aa59b1884c8ed35bcd1737}} 
-struct sigaction {\bfseries OLD\+\_\+\+HANDLER}
 \end{DoxyCompactItemize}
 
 
@@ -57,3 +43,59 @@ Gestion des signaux.
 Brelot Julien
 \end{DoxyAuthor}
 Permet de gérer l\textquotesingle{}interruption SIGINT. 
+
+\doxysubsection{Documentation des fonctions}
+\mbox{\Hypertarget{signal__handler_8h_aaf3ead746715933eebddbde707a29b46}\label{signal__handler_8h_aaf3ead746715933eebddbde707a29b46}} 
+\index{signal\_handler.h@{signal\_handler.h}!ignore\_temporairement\_signal@{ignore\_temporairement\_signal}}
+\index{ignore\_temporairement\_signal@{ignore\_temporairement\_signal}!signal\_handler.h@{signal\_handler.h}}
+\doxysubsubsection{\texorpdfstring{ignore\_temporairement\_signal()}{ignore\_temporairement\_signal()}}
+{\footnotesize\ttfamily ignore\+\_\+temporairement\+\_\+signal (\begin{DoxyParamCaption}\item[{int}]{signum }\end{DoxyParamCaption})}
+
+
+
+Permet suspendre le traitement d\textquotesingle{}une interruption et de l\textquotesingle{}ignorer. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em signum} & numéro du signal \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+void 
+\end{DoxyReturn}
+\mbox{\Hypertarget{signal__handler_8h_a0a71e785cf6c5fe11d9bc2dfda50ceb9}\label{signal__handler_8h_a0a71e785cf6c5fe11d9bc2dfda50ceb9}} 
+\index{signal\_handler.h@{signal\_handler.h}!is\_signal\_blocked@{is\_signal\_blocked}}
+\index{is\_signal\_blocked@{is\_signal\_blocked}!signal\_handler.h@{signal\_handler.h}}
+\doxysubsubsection{\texorpdfstring{is\_signal\_blocked()}{is\_signal\_blocked()}}
+{\footnotesize\ttfamily is\+\_\+signal\+\_\+blocked (\begin{DoxyParamCaption}\item[{int}]{signum }\end{DoxyParamCaption})}
+
+
+
+Détermine si un signal a été bloqué et ignoré. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em signum} & numéro du signal \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+
+\end{DoxyReturn}
+\mbox{\Hypertarget{signal__handler_8h_a6c6bfb77c3741bb7df9abbe0489807f6}\label{signal__handler_8h_a6c6bfb77c3741bb7df9abbe0489807f6}} 
+\index{signal\_handler.h@{signal\_handler.h}!set\_default\_handler@{set\_default\_handler}}
+\index{set\_default\_handler@{set\_default\_handler}!signal\_handler.h@{signal\_handler.h}}
+\doxysubsubsection{\texorpdfstring{set\_default\_handler()}{set\_default\_handler()}}
+{\footnotesize\ttfamily set\+\_\+default\+\_\+handler (\begin{DoxyParamCaption}\item[{struct sigaction $\ast$}]{sighandler }\end{DoxyParamCaption})}
+
+
+
+Définit le gestionnaire d\textquotesingle{}interruption par défaut. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em $\ast$sighandler} & Pointeur vers un objet sigaction \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+void 
+\end{DoxyReturn}

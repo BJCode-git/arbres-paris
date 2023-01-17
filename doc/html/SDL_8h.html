@@ -54,7 +54,7 @@
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">Arbre couvrant minimum
    </div>
-   <div id="projectbrief">Calcule l\&#39;arbre couvrant minimum à partir d\&#39;un fichier</div>
+   <div id="projectbrief">Calcule l&#39;arbre couvrant minimum à partir d&#39;un fichier</div>
   </td>
  </tr>
  </tbody>
@@ -125,8 +125,7 @@ $(document).ready(function(){initNavTree('SDL_8h.html',''); initResizable(); });
 </div><div class="textblock"><div class="dynheader">
 Graphe des dépendances par inclusion de SDL.h:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="SDL_8h__incl.svg" width="368" height="336"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe>
-</div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="SDL_8h__incl.svg" width="368" height="336"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="SDL_8h_source.html">Aller au code source de ce fichier.</a></p>
@@ -134,6 +133,7 @@ Graphe des dépendances par inclusion de SDL.h:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
 Structures de données</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structMainWindow.html">MainWindow</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Objet associée à la principale fenêtre Graphique Permet de gérer les paramètres de l' affichage graphique ainsi que le rendu.  <a href="structMainWindow.html#details">Plus de détails...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
@@ -144,24 +144,169 @@ typedef struct <a class="el" href="structMainWindow.html">MainWindow</a>&#160;</
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
 Fonctions</h2></td></tr>
-<tr class="memitem:aebcc0a90f1c1811bf27987ef0f2bbda4"><td class="memItemLeft" align="right" valign="top"><a id="aebcc0a90f1c1811bf27987ef0f2bbda4"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>MainWindowConstructor</b> (<a class="el" href="structMainWindow.html">MainWindow</a> *widget)</td></tr>
-<tr class="separator:aebcc0a90f1c1811bf27987ef0f2bbda4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae943c602002346c9f9b252f08417ec3f"><td class="memItemLeft" align="right" valign="top"><a id="ae943c602002346c9f9b252f08417ec3f"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>affichage_graphique</b> (<a class="el" href="structMainWindow.html">MainWindow</a> *widget, <a class="el" href="structGraphe.html">Graphe</a> *G)</td></tr>
-<tr class="separator:ae943c602002346c9f9b252f08417ec3f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac713e689ffc51c06b3941b04283d7530"><td class="memItemLeft" align="right" valign="top"><a id="ac713e689ffc51c06b3941b04283d7530"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>quitter_affichage</b> (<a class="el" href="structMainWindow.html">MainWindow</a> *widget)</td></tr>
-<tr class="separator:ac713e689ffc51c06b3941b04283d7530"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a44ecfa058db1f675dc7ad461d5076ae4"><td class="memItemLeft" align="right" valign="top"><a id="a44ecfa058db1f675dc7ad461d5076ae4"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>drawCircle</b> (<a class="el" href="structMainWindow.html">MainWindow</a> *widget, float x, float y, float rayon)</td></tr>
-<tr class="separator:a44ecfa058db1f675dc7ad461d5076ae4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1f73b2065ef8566eca6c3cfaba3b769a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="SDL_8h.html#a1f73b2065ef8566eca6c3cfaba3b769a">MainWindowConstructor</a> (<a class="el" href="structMainWindow.html">MainWindow</a> *widget)</td></tr>
+<tr class="memdesc:a1f73b2065ef8566eca6c3cfaba3b769a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Permet de constuire un objet Mainwindow.  <a href="SDL_8h.html#a1f73b2065ef8566eca6c3cfaba3b769a">Plus de détails...</a><br /></td></tr>
+<tr class="separator:a1f73b2065ef8566eca6c3cfaba3b769a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a803de31c775c84ae71d774397282f127"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="SDL_8h.html#a803de31c775c84ae71d774397282f127">affichage_graphique</a> (<a class="el" href="structMainWindow.html">MainWindow</a> *widget, <a class="el" href="structGraphe.html">Graphe</a> *G)</td></tr>
+<tr class="memdesc:a803de31c775c84ae71d774397282f127"><td class="mdescLeft">&#160;</td><td class="mdescRight">Permet de visualiser le <a class="el" href="structGraphe.html" title="Objet qui représente un graphe.">Graphe</a> G à l'aide du widget.  <a href="SDL_8h.html#a803de31c775c84ae71d774397282f127">Plus de détails...</a><br /></td></tr>
+<tr class="separator:a803de31c775c84ae71d774397282f127"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9286e97c5df5a108956fbab96c80bf14"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="SDL_8h.html#a9286e97c5df5a108956fbab96c80bf14">quitter_affichage</a> (<a class="el" href="structMainWindow.html">MainWindow</a> *widget)</td></tr>
+<tr class="memdesc:a9286e97c5df5a108956fbab96c80bf14"><td class="mdescLeft">&#160;</td><td class="mdescRight">Quitte l'affichage et libère les ressources.  <a href="SDL_8h.html#a9286e97c5df5a108956fbab96c80bf14">Plus de détails...</a><br /></td></tr>
+<tr class="separator:a9286e97c5df5a108956fbab96c80bf14"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a39244a5b6a20d24eaa48ae57571df596"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="SDL_8h.html#a39244a5b6a20d24eaa48ae57571df596">drawCircle</a> (<a class="el" href="structMainWindow.html">MainWindow</a> *widget, float x, float y, float rayon)</td></tr>
+<tr class="memdesc:a39244a5b6a20d24eaa48ae57571df596"><td class="mdescLeft">&#160;</td><td class="mdescRight">Permet d'afficher un disque dans une <a class="el" href="structMainWindow.html" title="Objet associée à la principale fenêtre Graphique Permet de gérer les paramètres de l&#39; affichage graph...">MainWindow</a>.  <a href="SDL_8h.html#a39244a5b6a20d24eaa48ae57571df596">Plus de détails...</a><br /></td></tr>
+<tr class="separator:a39244a5b6a20d24eaa48ae57571df596"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Description détaillée</h2>
 <div class="textblock"><p>Gestion de l'affichage et du rendu graphique des résultats. </p>
 <dl class="section author"><dt>Auteur</dt><dd>Brelot Julien</dd></dl>
 <p>Permet de gérer l'affichage des arbres et de la corde reliante une fois les agrithmes executés et le graphe final obtenu. </p>
-</div></div><!-- contents -->
+</div><h2 class="groupheader">Documentation des fonctions</h2>
+<a id="a803de31c775c84ae71d774397282f127"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a803de31c775c84ae71d774397282f127">&#9670;&nbsp;</a></span>affichage_graphique()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">affichage_graphique </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structMainWindow.html">MainWindow</a> *&#160;</td>
+          <td class="paramname"><em>widget</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structGraphe.html">Graphe</a> *&#160;</td>
+          <td class="paramname"><em>G</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Permet de visualiser le <a class="el" href="structGraphe.html" title="Objet qui représente un graphe.">Graphe</a> G à l'aide du widget. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">*widget</td><td>Pointeur vers la <a class="el" href="structMainWindow.html" title="Objet associée à la principale fenêtre Graphique Permet de gérer les paramètres de l&#39; affichage graph...">MainWindow</a> qui se charge du rendu </td></tr>
+    <tr><td class="paramname">*G</td><td>Pointeur vers un <a class="el" href="structGraphe.html" title="Objet qui représente un graphe.">Graphe</a> qui contient les données à visualiser </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>void </dd></dl>
+
+</div>
+</div>
+<a id="a39244a5b6a20d24eaa48ae57571df596"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a39244a5b6a20d24eaa48ae57571df596">&#9670;&nbsp;</a></span>drawCircle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">drawCircle </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structMainWindow.html">MainWindow</a> *&#160;</td>
+          <td class="paramname"><em>widget</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>rayon</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Permet d'afficher un disque dans une <a class="el" href="structMainWindow.html" title="Objet associée à la principale fenêtre Graphique Permet de gérer les paramètres de l&#39; affichage graph...">MainWindow</a>. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">*widget</td><td>Pointeur vers la <a class="el" href="structMainWindow.html" title="Objet associée à la principale fenêtre Graphique Permet de gérer les paramètres de l&#39; affichage graph...">MainWindow</a> qui se charge du rendu </td></tr>
+    <tr><td class="paramname">x</td><td>coordonée cartésienne x du point dans la fenêtre </td></tr>
+    <tr><td class="paramname">y</td><td>coordonée cartésienne x du point dans la fenêtre </td></tr>
+    <tr><td class="paramname">rayon</td><td>rayon du disque </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd></dd></dl>
+
+</div>
+</div>
+<a id="a1f73b2065ef8566eca6c3cfaba3b769a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f73b2065ef8566eca6c3cfaba3b769a">&#9670;&nbsp;</a></span>MainWindowConstructor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">MainWindowConstructor </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structMainWindow.html">MainWindow</a> *&#160;</td>
+          <td class="paramname"><em>widget</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Permet de constuire un objet Mainwindow. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">*widget</td><td>Pointeur vers la <a class="el" href="structMainWindow.html" title="Objet associée à la principale fenêtre Graphique Permet de gérer les paramètres de l&#39; affichage graph...">MainWindow</a> à initialiser </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>void </dd></dl>
+
+</div>
+</div>
+<a id="a9286e97c5df5a108956fbab96c80bf14"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9286e97c5df5a108956fbab96c80bf14">&#9670;&nbsp;</a></span>quitter_affichage()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">quitter_affichage </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structMainWindow.html">MainWindow</a> *&#160;</td>
+          <td class="paramname"><em>widget</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Quitte l'affichage et libère les ressources. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">*widget</td><td>Pointeur vers la <a class="el" href="structMainWindow.html" title="Objet associée à la principale fenêtre Graphique Permet de gérer les paramètres de l&#39; affichage graph...">MainWindow</a> gérant l'affichage </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>void </dd></dl>
+
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->

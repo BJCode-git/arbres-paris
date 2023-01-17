@@ -6,10 +6,11 @@ void initiate_queue(Queue *q, size_t elt_size, size_t nb_elt_allocated){
 	q->elt_size = elt_size;
 	q->data = malloc(nb_elt_allocated*sizeof(elt_size));
 	q->nb_allocated = nb_elt_allocated;
+	if(q->data==NULL)
+		q->nb_allocated = 0;
 }
 
 void push(Queue *q, void *elt){
-
 	if(q->nb_elt+1 > q->nb_allocated){
 		void* ptr = realloc(q->data, (q->nb_elt+1) * q->elt_size);
 		if ( ptr == NULL){

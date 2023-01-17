@@ -11,6 +11,7 @@
 
 #include <SDL2/SDL.h>
 #include <string.h>
+#include <errno.h>  
 
 #include "arbre.h"
 #include "algos.h"
@@ -18,12 +19,6 @@
 
 
 
-//IDBASE;TYPE EMPLACEMENT;DOMANIALITE;ARRONDISSEMENT;COMPLEMENT ADRESSE;NUMERO;LIEU / ADRESSE;IDEMPLACEMENT;LIBELLE FRANCAIS;GENRE;ESPECE;VARIETE OUCULTIVAR;CIRCONFERENCE (cm);HAUTEUR (m);STADE DE DEVELOPPEMENT;REMARQUABLE;geo_point_2d
-
-// permet de parser le fichier csv et de sauver les données dans un fichier .data et retourne un entier indiquant si to s'est bien assé ou non
-// 0 si ok
-// 1 si impossible d'ouvrir le fichier
-// 2 si erreur rencontrée lors de la lecture
 
 /**
  * \var nb_arbres_traites
@@ -61,6 +56,7 @@ void safe_exit(int status,Options *o,Graphe *G);
  */
 void handle_data(Options *o, Graphe *G);
 
+//IDBASE;TYPE EMPLACEMENT;DOMANIALITE;ARRONDISSEMENT;COMPLEMENT ADRESSE;NUMERO;LIEU / ADRESSE;IDEMPLACEMENT;LIBELLE FRANCAIS;GENRE;ESPECE;VARIETE OUCULTIVAR;CIRCONFERENCE (cm);HAUTEUR (m);STADE DE DEVELOPPEMENT;REMARQUABLE;geo_point_2d
 /**
  * \fn parse_csv(Options *o)
  * \brief Fonction qui parse le fichier de données csv
@@ -73,12 +69,44 @@ void handle_data(Options *o, Graphe *G);
  */
 void parse_csv(Options *o);
 
+/**
+ * \fn load_data(Options *o,Graphe *G)
+ * \brief Fonction qui charge les données depuis un fichier binaire dans le graphe G
+ * On procéde ligne par ligne. Si lors de la lecture d'une ligne le format ne correspond, on a un problème, 
+ * on avertit alors l'utilisateur et on quitte le programme. 
+ * \param *o Pointeur d'options
+ * \param *G Pointeur de Graphe
+ * \return void.
+ */
 void load_data(Options *o,Graphe *G);
 
+/**
+ * \fn save_result(Options *o,Graphe *G)
+ * \brief Fonction qui sauvegarde les caractéristiques du graphe G dans le fichier spécifié dans les options
+ * \param *o Pointeur d'options
+ * \param *G Pointeur de Graphe
+ * \return void.
+ */
 void save_result(Options *o,Graphe *G);
 
+/**
+ * \fn save_result(Options *o,Graphe *G)
+ * \brief Fonction qui sauvegarde des statistiques du graphe G dans le fichier spécifié dans les options
+ * \param *o Pointeur d'options
+ * \param *G Pointeur de Graphe
+ * \return void.
+ */
 void save_stats(Options *o,Graphe *G);
 
+/**
+ * \fn save_result(Options *o,Graphe *G)
+ * \brief Fonction définit par défaut pour gérer les interruptions (SIGINT uniquement)
+ * Cette fonction afficher quelques messages à l'utilisateur afin de le prévenir de l'interruption 
+ * et fait appel à safe_exit
+ * \param *o Pointeur d'options
+ * \param *G Pointeur de Graphe
+ * \return void.
+ */
 void clean_exit_on_sig(int signum,Options *o,Graphe *G);
 
 

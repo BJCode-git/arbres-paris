@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="node2" class="node">
 <title>Node2</title>
-<g id="a_node2"><a xlink:href="structPoint.html" target="_top" xlink:title=" ">
+<g id="a_node2"><a xlink:href="structPoint.html" target="_top" xlink:title="Objet qui représentant un point à 2 coordonnées.">
 <polygon fill="none" stroke="black" points="1,-67.5 1,-86.5 42,-86.5 42,-67.5 1,-67.5"/>
 <text text-anchor="middle" x="21.5" y="-74.5" font-family="Helvetica,sans-Serif" font-size="10.00">Point</text>
 </a>

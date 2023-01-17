@@ -54,7 +54,7 @@
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">Arbre couvrant minimum
    </div>
-   <div id="projectbrief">Calcule l\&#39;arbre couvrant minimum à partir d\&#39;un fichier</div>
+   <div id="projectbrief">Calcule l&#39;arbre couvrant minimum à partir d&#39;un fichier</div>
   </td>
  </tr>
  </tbody>
@@ -123,14 +123,12 @@ $(document).ready(function(){initNavTree('queue_8h.html',''); initResizable(); }
 </div><div class="textblock"><div class="dynheader">
 Graphe des dépendances par inclusion de queue.h:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="queue_8h__incl.svg" width="136" height="112"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe>
-</div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="queue_8h__incl.svg" width="136" height="112"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div><div class="textblock"><div class="dynheader">
 Ce graphe montre quels fichiers incluent directement ou indirectement ce fichier :</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="queue_8h__dep__incl.svg" width="166" height="187"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe>
-</div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="queue_8h__dep__incl.svg" width="166" height="187"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="queue_8h_source.html">Aller au code source de ce fichier.</a></p>
@@ -138,31 +136,208 @@ Ce graphe montre quels fichiers incluent directement ou indirectement ce fichier
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
 Structures de données</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structQueue.html">Queue</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Objet représentant une file d'attente (FIFO) <a class="el" href="structQueue.html" title="Objet représentant une file d&#39;attente (FIFO) Queue garde les données en mémoire comme un tableau dyna...">Queue</a> garde les données en mémoire comme un tableau dynamique. Nénanmoins les fonctions associées permettent de gérer ces données comme une file d'attente.  <a href="structQueue.html#details">Plus de détails...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
 Fonctions</h2></td></tr>
-<tr class="memitem:a62c55a85e7c4854059043b7f61ce3aa6"><td class="memItemLeft" align="right" valign="top"><a id="a62c55a85e7c4854059043b7f61ce3aa6"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>initiate_queue</b> (<a class="el" href="structQueue.html">Queue</a> *q, size_t elt_size, size_t initial_memory)</td></tr>
-<tr class="separator:a62c55a85e7c4854059043b7f61ce3aa6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a18c018263cd2388d45cec5fc1e21a8a4"><td class="memItemLeft" align="right" valign="top"><a id="a18c018263cd2388d45cec5fc1e21a8a4"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>push</b> (<a class="el" href="structQueue.html">Queue</a> *q, void *elt)</td></tr>
-<tr class="separator:a18c018263cd2388d45cec5fc1e21a8a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad5fccde91321953d0bf972db6573ce59"><td class="memItemLeft" align="right" valign="top"><a id="ad5fccde91321953d0bf972db6573ce59"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>pop</b> (<a class="el" href="structQueue.html">Queue</a> *q, void *ptr_value)</td></tr>
-<tr class="separator:ad5fccde91321953d0bf972db6573ce59"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4e1d7ce234daed76d54bc60ad8f8ce5a"><td class="memItemLeft" align="right" valign="top"><a id="a4e1d7ce234daed76d54bc60ad8f8ce5a"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>is_empty</b> (<a class="el" href="structQueue.html">Queue</a> *q)</td></tr>
-<tr class="separator:a4e1d7ce234daed76d54bc60ad8f8ce5a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a921eaeeec9019ddbd3f34d9d952e349f"><td class="memItemLeft" align="right" valign="top"><a id="a921eaeeec9019ddbd3f34d9d952e349f"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>free_Queue</b> (<a class="el" href="structQueue.html">Queue</a> *q)</td></tr>
-<tr class="separator:a921eaeeec9019ddbd3f34d9d952e349f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a67cb5bdf6f249d90ac4911769fdab0d5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="queue_8h.html#a67cb5bdf6f249d90ac4911769fdab0d5">initiate_queue</a> (<a class="el" href="structQueue.html">Queue</a> *q, size_t elt_size, size_t initial_memory)</td></tr>
+<tr class="memdesc:a67cb5bdf6f249d90ac4911769fdab0d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialise la queue et la taille de chaque élément qui sera stocké en mémoire.  <a href="queue_8h.html#a67cb5bdf6f249d90ac4911769fdab0d5">Plus de détails...</a><br /></td></tr>
+<tr class="separator:a67cb5bdf6f249d90ac4911769fdab0d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a78d05b28873a9b8dd2535a5e4e10a23a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="queue_8h.html#a78d05b28873a9b8dd2535a5e4e10a23a">push</a> (<a class="el" href="structQueue.html">Queue</a> *q, void *elt)</td></tr>
+<tr class="memdesc:a78d05b28873a9b8dd2535a5e4e10a23a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ajoute un élément à la <a class="el" href="structQueue.html" title="Objet représentant une file d&#39;attente (FIFO) Queue garde les données en mémoire comme un tableau dyna...">Queue</a>. Attention, la queue doit avoir été initialisée et le pointeur elt doit renvoyer vers une donnée de taille supérieure ou égale à q.elt_size sinon il risque d'y avoir des erreurs d'accès à une zone mémoire non autorisée ou des comportements incertains.  <a href="queue_8h.html#a78d05b28873a9b8dd2535a5e4e10a23a">Plus de détails...</a><br /></td></tr>
+<tr class="separator:a78d05b28873a9b8dd2535a5e4e10a23a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a13a8b20a19867e2a7274e128675c5770"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="queue_8h.html#a13a8b20a19867e2a7274e128675c5770">pop</a> (<a class="el" href="structQueue.html">Queue</a> *q, void *ptr_value)</td></tr>
+<tr class="memdesc:a13a8b20a19867e2a7274e128675c5770"><td class="mdescLeft">&#160;</td><td class="mdescRight">Supprime le premier élément de la file et copie sa valeur dans ptr_value Attention, il faut que ptr_value pointe vers une zone mémoire suffisament grande pour pouvoir copié la tête de la <a class="el" href="structQueue.html" title="Objet représentant une file d&#39;attente (FIFO) Queue garde les données en mémoire comme un tableau dyna...">Queue</a>.  <a href="queue_8h.html#a13a8b20a19867e2a7274e128675c5770">Plus de détails...</a><br /></td></tr>
+<tr class="separator:a13a8b20a19867e2a7274e128675c5770"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af9507c6a49ddd060d63b9bd80adcbf1c"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="queue_8h.html#af9507c6a49ddd060d63b9bd80adcbf1c">is_empty</a> (<a class="el" href="structQueue.html">Queue</a> *q)</td></tr>
+<tr class="memdesc:af9507c6a49ddd060d63b9bd80adcbf1c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Test si la <a class="el" href="structQueue.html" title="Objet représentant une file d&#39;attente (FIFO) Queue garde les données en mémoire comme un tableau dyna...">Queue</a> est vide.  <a href="queue_8h.html#af9507c6a49ddd060d63b9bd80adcbf1c">Plus de détails...</a><br /></td></tr>
+<tr class="separator:af9507c6a49ddd060d63b9bd80adcbf1c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a95dda562cfd296d53163b26c73c93db1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="queue_8h.html#a95dda562cfd296d53163b26c73c93db1">free_Queue</a> (<a class="el" href="structQueue.html">Queue</a> *q)</td></tr>
+<tr class="memdesc:a95dda562cfd296d53163b26c73c93db1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Libère la mémoire alllouée pour la <a class="el" href="structQueue.html" title="Objet représentant une file d&#39;attente (FIFO) Queue garde les données en mémoire comme un tableau dyna...">Queue</a>.  <a href="queue_8h.html#a95dda562cfd296d53163b26c73c93db1">Plus de détails...</a><br /></td></tr>
+<tr class="separator:a95dda562cfd296d53163b26c73c93db1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Description détaillée</h2>
 <div class="textblock"><p>Structure de queue pour certains algorithmes. </p>
 <dl class="section author"><dt>Auteur</dt><dd>Brelot Julien</dd></dl>
 <p>Fichier qui définit une structure de queue pour améliorer la complexité et la simplicité de certains algorithmes. </p>
-</div></div><!-- contents -->
+</div><h2 class="groupheader">Documentation des fonctions</h2>
+<a id="a95dda562cfd296d53163b26c73c93db1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a95dda562cfd296d53163b26c73c93db1">&#9670;&nbsp;</a></span>free_Queue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">free_Queue </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structQueue.html">Queue</a> *&#160;</td>
+          <td class="paramname"><em>q</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Libère la mémoire alllouée pour la <a class="el" href="structQueue.html" title="Objet représentant une file d&#39;attente (FIFO) Queue garde les données en mémoire comme un tableau dyna...">Queue</a>. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">*q</td><td>Pointeur vers la <a class="el" href="structQueue.html" title="Objet représentant une file d&#39;attente (FIFO) Queue garde les données en mémoire comme un tableau dyna...">Queue</a> </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>void. </dd></dl>
+
+</div>
+</div>
+<a id="a67cb5bdf6f249d90ac4911769fdab0d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67cb5bdf6f249d90ac4911769fdab0d5">&#9670;&nbsp;</a></span>initiate_queue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">initiate_queue </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structQueue.html">Queue</a> *&#160;</td>
+          <td class="paramname"><em>q</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>elt_size</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>initial_memory</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Initialise la queue et la taille de chaque élément qui sera stocké en mémoire. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">*q</td><td>Pointeur vers la <a class="el" href="structQueue.html" title="Objet représentant une file d&#39;attente (FIFO) Queue garde les données en mémoire comme un tableau dyna...">Queue</a> à initialiser </td></tr>
+    <tr><td class="paramname">elt_size</td><td>La taille d'un élément </td></tr>
+    <tr><td class="paramname">initial_memory</td><td>Le nombre d'éléments qui sera préalloués de taille elt_size </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>void. </dd></dl>
+
+</div>
+</div>
+<a id="af9507c6a49ddd060d63b9bd80adcbf1c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af9507c6a49ddd060d63b9bd80adcbf1c">&#9670;&nbsp;</a></span>is_empty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">is_empty </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structQueue.html">Queue</a> *&#160;</td>
+          <td class="paramname"><em>q</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Test si la <a class="el" href="structQueue.html" title="Objet représentant une file d&#39;attente (FIFO) Queue garde les données en mémoire comme un tableau dyna...">Queue</a> est vide. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">*q</td><td>Pointeur vers la <a class="el" href="structQueue.html" title="Objet représentant une file d&#39;attente (FIFO) Queue garde les données en mémoire comme un tableau dyna...">Queue</a> </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>0 si la queue est vide, 1 sinon . </dd></dl>
+
+</div>
+</div>
+<a id="a13a8b20a19867e2a7274e128675c5770"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a13a8b20a19867e2a7274e128675c5770">&#9670;&nbsp;</a></span>pop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">pop </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structQueue.html">Queue</a> *&#160;</td>
+          <td class="paramname"><em>q</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname"><em>ptr_value</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Supprime le premier élément de la file et copie sa valeur dans ptr_value Attention, il faut que ptr_value pointe vers une zone mémoire suffisament grande pour pouvoir copié la tête de la <a class="el" href="structQueue.html" title="Objet représentant une file d&#39;attente (FIFO) Queue garde les données en mémoire comme un tableau dyna...">Queue</a>. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">*q</td><td>Pointeur vers la <a class="el" href="structQueue.html" title="Objet représentant une file d&#39;attente (FIFO) Queue garde les données en mémoire comme un tableau dyna...">Queue</a> </td></tr>
+    <tr><td class="paramname">*ptr_value</td><td>Pointeur vers une variable où copier la valeur de la tête de la <a class="el" href="structQueue.html" title="Objet représentant une file d&#39;attente (FIFO) Queue garde les données en mémoire comme un tableau dyna...">Queue</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>void. </dd></dl>
+
+</div>
+</div>
+<a id="a78d05b28873a9b8dd2535a5e4e10a23a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a78d05b28873a9b8dd2535a5e4e10a23a">&#9670;&nbsp;</a></span>push()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">push </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structQueue.html">Queue</a> *&#160;</td>
+          <td class="paramname"><em>q</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname"><em>elt</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ajoute un élément à la <a class="el" href="structQueue.html" title="Objet représentant une file d&#39;attente (FIFO) Queue garde les données en mémoire comme un tableau dyna...">Queue</a>. Attention, la queue doit avoir été initialisée et le pointeur elt doit renvoyer vers une donnée de taille supérieure ou égale à q.elt_size sinon il risque d'y avoir des erreurs d'accès à une zone mémoire non autorisée ou des comportements incertains. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">*q</td><td>Pointeur vers la <a class="el" href="structQueue.html" title="Objet représentant une file d&#39;attente (FIFO) Queue garde les données en mémoire comme un tableau dyna...">Queue</a> </td></tr>
+    <tr><td class="paramname">void*</td><td>elt </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>void. </dd></dl>
+
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->

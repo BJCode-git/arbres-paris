@@ -6,17 +6,6 @@
 #include <signal.h>
 #include <unistd.h>
 
-
-/* #define SIGACTION(signum, handler){\
-	struct sigaction action; \
-	sigemptyset(&action.sa_mask); \
-	action.sa_flags = 0; \
-	action.sa_handler = handler; \
-  if(sigaction( signum, &action,NULL) == SIG_ERR) {\
-    perror("Tentative de récupération de l'erreur échouée \n");\
-    exit(2);\
-  }\
-}  */
  
 /* Personnal headers */
 
@@ -24,9 +13,9 @@
 	#include "include/parse_files.h"
 	#include "include/SDL.h"
 
-Options options;
-Graphe graphe;
-MainWindow w;
+static Options options;
+static Graphe graphe;
+static MainWindow w;
 
 void interrupt_handler(int signum){
 	clean_exit_on_sig(signum,&options,&graphe);
@@ -35,18 +24,16 @@ void interrupt_handler(int signum){
 
 
 int main(int argc, char **argv){
+
+	// mise en place du gestionnaire d'interruption par défaut
 	struct sigaction action;
-	//bzero(&action, sizeof(action));
 	sigemptyset(&action.sa_mask); 
 	action.sa_flags = 0;
 	action.sa_handler = &interrupt_handler;
-	
 	set_default_handler(&action);
-	//sigaction((int) SIGINT, &action,NULL);
 
 	
 	parse_cmd(argc,argv,&options);
-	//print_options(&options);
 	handle_data(&options,&graphe);
 	
 	if(options.action==trouve_poids_min || options.action == genere_et_trouve){
@@ -57,8 +44,35 @@ int main(int argc, char **argv){
 	}
 	
 	
-	//free_dicos();
 	free_Graphe(&graphe);
 	free_Options(&options);
+	
 	return 0;
 }
+
+
+/*! \mainpage Arbre couvrant minimum 
+ *
+ * \section presentation_sec Présentation du programme
+ *
+ * This is the Plegat documentation.
+ * 
+ * \section requis_sec Outils requis 
+ * - <a href="https://wiki.libsdl.org/SDL2/Installation"> SDL2 </a>
+ * 	 <CODE>sudo apt-get install libsdl2-dev</CODE>
+ * - <a href="https://www.doxygen.nl/index.html"> Doxygen </a>
+ * 	<CODE>sudo apt install doxygen-doc doxygen </CODE>
+ *
+ * \section compilation_sec Options de compilations et make
+ *ziuegfeziu 
+ *
+ 
+ *
+ * 
+ * \subsection running Running the program	
+ * In a command window, etc etc...
+ *
+ * \tableofcontents
+ */
+
+//\tableofcontents

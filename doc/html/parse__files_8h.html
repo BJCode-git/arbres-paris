@@ -54,7 +54,7 @@
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">Arbre couvrant minimum
    </div>
-   <div id="projectbrief">Calcule l\&#39;arbre couvrant minimum à partir d\&#39;un fichier</div>
+   <div id="projectbrief">Calcule l&#39;arbre couvrant minimum à partir d&#39;un fichier</div>
   </td>
  </tr>
  </tbody>
@@ -121,14 +121,14 @@ $(document).ready(function(){initNavTree('parse__files_8h.html',''); initResizab
 <a href="#details">Plus de détails...</a></p>
 <div class="textblock"><code>#include &lt;SDL2/SDL.h&gt;</code><br />
 <code>#include &lt;string.h&gt;</code><br />
+<code>#include &lt;errno.h&gt;</code><br />
 <code>#include &quot;<a class="el" href="arbre_8h_source.html">arbre.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="algos_8h_source.html">algos.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="signal__handler_8h_source.html">signal_handler.h</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Graphe des dépendances par inclusion de parse_files.h:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="parse__files_8h__incl.svg" width="760" height="411"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe>
-</div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="parse__files_8h__incl.svg" width="760" height="411"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="parse__files_8h_source.html">Aller au code source de ce fichier.</a></p>
@@ -144,12 +144,12 @@ Fonctions</h2></td></tr>
 <tr class="memitem:a4937c246a14bb406c833c642b2685ff6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="parse__files_8h.html#a4937c246a14bb406c833c642b2685ff6">parse_csv</a> (<a class="el" href="structOptions.html">Options</a> *o)</td></tr>
 <tr class="memdesc:a4937c246a14bb406c833c642b2685ff6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fonction qui parse le fichier de données csv On procéde ligne par ligne. Si lors de la lecture d'une ligne le format ne correspond, on a un problème, on avertit alors l'utilisateur et on quitte le programme.  <a href="parse__files_8h.html#a4937c246a14bb406c833c642b2685ff6">Plus de détails...</a><br /></td></tr>
 <tr class="separator:a4937c246a14bb406c833c642b2685ff6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aeef8ca1b81da46c7936d7be2f01ede8f"><td class="memItemLeft" align="right" valign="top"><a id="aeef8ca1b81da46c7936d7be2f01ede8f"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>load_data</b> (<a class="el" href="structOptions.html">Options</a> *o, <a class="el" href="structGraphe.html">Graphe</a> *G)</td></tr>
-<tr class="separator:aeef8ca1b81da46c7936d7be2f01ede8f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae0291360b521b92bdf44c74ac6fd4c59"><td class="memItemLeft" align="right" valign="top"><a id="ae0291360b521b92bdf44c74ac6fd4c59"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>save_result</b> (<a class="el" href="structOptions.html">Options</a> *o, <a class="el" href="structGraphe.html">Graphe</a> *G)</td></tr>
-<tr class="separator:ae0291360b521b92bdf44c74ac6fd4c59"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afc64b12ccbd015df3d9ef1e32e27042c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="parse__files_8h.html#afc64b12ccbd015df3d9ef1e32e27042c">load_data</a> (<a class="el" href="structOptions.html">Options</a> *o, <a class="el" href="structGraphe.html">Graphe</a> *G)</td></tr>
+<tr class="memdesc:afc64b12ccbd015df3d9ef1e32e27042c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fonction qui charge les données depuis un fichier binaire dans le graphe G On procéde ligne par ligne. Si lors de la lecture d'une ligne le format ne correspond, on a un problème, on avertit alors l'utilisateur et on quitte le programme.  <a href="parse__files_8h.html#afc64b12ccbd015df3d9ef1e32e27042c">Plus de détails...</a><br /></td></tr>
+<tr class="separator:afc64b12ccbd015df3d9ef1e32e27042c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0ac4e2c45ec8767ac5ad07223f2410ce"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="parse__files_8h.html#a0ac4e2c45ec8767ac5ad07223f2410ce">save_result</a> (<a class="el" href="structOptions.html">Options</a> *o, <a class="el" href="structGraphe.html">Graphe</a> *G)</td></tr>
+<tr class="memdesc:a0ac4e2c45ec8767ac5ad07223f2410ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fonction qui sauvegarde les caractéristiques du graphe G dans le fichier spécifié dans les options.  <a href="parse__files_8h.html#a0ac4e2c45ec8767ac5ad07223f2410ce">Plus de détails...</a><br /></td></tr>
+<tr class="separator:a0ac4e2c45ec8767ac5ad07223f2410ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a47a7c0514a5b79f7bc6dbf12dba00d8f"><td class="memItemLeft" align="right" valign="top"><a id="a47a7c0514a5b79f7bc6dbf12dba00d8f"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>save_stats</b> (<a class="el" href="structOptions.html">Options</a> *o, <a class="el" href="structGraphe.html">Graphe</a> *G)</td></tr>
 <tr class="separator:a47a7c0514a5b79f7bc6dbf12dba00d8f"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -202,6 +202,44 @@ size_t&#160;</td><td class="memItemRight" valign="bottom"><b>indice_arbre_traite
   <table class="params">
     <tr><td class="paramname">*o</td><td>Pointeur d'<a class="el" href="structOptions.html" title="Objet qui permet de stocker les options et autres paramètres du programme.">Options</a> </td></tr>
     <tr><td class="paramname">*G</td><td>Pointeur de <a class="el" href="structGraphe.html" title="Objet qui représente un graphe.">Graphe</a> sur lequel vont travailler les algorithmes </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>void. </dd></dl>
+
+</div>
+</div>
+<a id="afc64b12ccbd015df3d9ef1e32e27042c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afc64b12ccbd015df3d9ef1e32e27042c">&#9670;&nbsp;</a></span>load_data()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">load_data </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structOptions.html">Options</a> *&#160;</td>
+          <td class="paramname"><em>o</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structGraphe.html">Graphe</a> *&#160;</td>
+          <td class="paramname"><em>G</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Fonction qui charge les données depuis un fichier binaire dans le graphe G On procéde ligne par ligne. Si lors de la lecture d'une ligne le format ne correspond, on a un problème, on avertit alors l'utilisateur et on quitte le programme. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">*o</td><td>Pointeur d'options </td></tr>
+    <tr><td class="paramname">*G</td><td>Pointeur de <a class="el" href="structGraphe.html" title="Objet qui représente un graphe.">Graphe</a> </td></tr>
   </table>
   </dd>
 </dl>
@@ -276,6 +314,46 @@ size_t&#160;</td><td class="memItemRight" valign="bottom"><b>indice_arbre_traite
     <tr><td class="paramname">status</td><td>statut de sortie du porgramme </td></tr>
     <tr><td class="paramname">*o</td><td>Pointeur d'<a class="el" href="structOptions.html" title="Objet qui permet de stocker les options et autres paramètres du programme.">Options</a> pour libérer les ressources associées </td></tr>
     <tr><td class="paramname">*G</td><td>Pointeur de <a class="el" href="structGraphe.html" title="Objet qui représente un graphe.">Graphe</a> pour libérer les ressources associées </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>void. </dd></dl>
+
+</div>
+</div>
+<a id="a0ac4e2c45ec8767ac5ad07223f2410ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ac4e2c45ec8767ac5ad07223f2410ce">&#9670;&nbsp;</a></span>save_result()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">save_result </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structOptions.html">Options</a> *&#160;</td>
+          <td class="paramname"><em>o</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structGraphe.html">Graphe</a> *&#160;</td>
+          <td class="paramname"><em>G</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Fonction qui sauvegarde les caractéristiques du graphe G dans le fichier spécifié dans les options. </p>
+<p>Fonction définit par défaut pour gérer les interruptions (SIGINT uniquement) Cette fonction afficher quelques messages à l'utilisateur afin de le prévenir de l'interruption et fait appel à safe_exit.</p>
+<p>Fonction qui sauvegarde des statistiques du graphe G dans le fichier spécifié dans les options.</p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">*o</td><td>Pointeur d'options </td></tr>
+    <tr><td class="paramname">*G</td><td>Pointeur de <a class="el" href="structGraphe.html" title="Objet qui représente un graphe.">Graphe</a> </td></tr>
   </table>
   </dd>
 </dl>
