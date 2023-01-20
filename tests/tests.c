@@ -195,6 +195,8 @@ void print_help_test(){
 		1 : test les options après le premier nombre entré \
 		2 : test l'interruption avec le handler \
 		3 : test l'ignorance et la reprise d'interruption \
+		4 :test_connexite \
+		5 : test_arbre_couvrant \
 		""");
 }
 
@@ -227,26 +229,13 @@ int main(int argc, char **argv){
 		break;
 
 		case 5:
-
+			test_arbre_couvrant();
 		break;
 
 		case 6:
 
 		break;
 
-		case 7:
-
-		break;
-
-		case 8:
-
-		break;
-
-		case 9:
-
-		break;
-
-		case 10:
 
 		break;
 
