@@ -14,14 +14,12 @@
 	#include "../include/SDL.h"
 
 
+void construit_echantillons_graphes(Graphe *G1,Graphe *G2,Graphe *G3){
 
-
-void test_options(int argc, char **argv){
-	Options o;
-	parse_cmd(argc,argv,&o);
-	print_options(&o);
-	free_Options(&o);
 }
+
+
+
 
 void interrupt_handler(int signum){
 	Options options; 
@@ -31,6 +29,13 @@ void interrupt_handler(int signum){
 	clean_exit_on_sig(0,&options,&G);
 	printf("Quittons le programme.");
 };
+
+void test_options(int argc, char **argv){
+	Options o;
+	parse_cmd(argc,argv,&o);
+	print_options(&o);
+	free_Options(&o);
+}
 
 void test_sigaction(){
 	

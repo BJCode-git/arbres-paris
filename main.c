@@ -95,6 +95,22 @@ int main(int argc, char **argv){
  * - limiter hauteur à HAUTEUR : -> -h HAUTEUR 
  * - donner des statisques sur le graphe : -> -s 
  * - fenêtre d'affichage graphique : -> -w
+ * 
+ * \subsection Fonctionnement
+ * On doit d'abord choisir l'action désirée : génère le fichier binaire des arbres à partir du .csv, trouver l'arbre couvrant à partir du fichier binaire, faire les deux successivement.
+ * Le programme commence par parser les arguments et met à jour les options ou affiche le détail de erreurs de commande ainsi que l'aide.
+ * Ensuite, on va gérér l'action à effectuer selon ce qui a été choisit.
+ * Notons d'abord que dès que quelque chose ne va pas, le programme le notifie à l'utilisateur et s'interrompt.
+ * Si l'on veut générer le fichier binaire, on parse le fichier csv lign par ligne, en prenant soin, de vérifier le bon format des lignes, sinon on notifie où s'arrête l'analyse du fichier et on arrête le programme.
+ * Ces données sont directement sauver dans le fichier binaire à chaque fois que la ligne a fini d'être lu et l'arbre correspondant créé.
+ * Si maintenant,l'on veut trouver l'arbre binaire, on procède de façon quasiment analogue en simplifiant la structure d'arbre récupéré depuis le fichier binaire, pour constuire le graphe avec les données utiles aux algorithmes seulement.
+ * On prend soin de vérifier évidemment que l'arbre correspond aux contraintes.
+ * Ensuite, si l'on doit trouver l'arbre couvrant, on le calcul avec Prim, en upposant que le Graphe est complet, ainsi on ne construit pas tous les n2 arcs, on ne construit au fil de l'algorithme seulement les n-1 qui vont permettre de former l'arbre couvrant.
+ * Au passage, si l'option -l induit une restrictio sur l'ajout d'un arc, on détermine avec un premier indicateur si le graphe n'est pas Connexe. Cela permet de ne pas avoir à faire appel au test de connexité qu rajoute du temps de calcul en plus, quand on est assuré que tous les arcs ont bien pu être ajoutés.
+ * Ensuite, avec une fonction, on vérifie si le graphe est finalement connexe ou non.
+ * Si le graphe n'est pas connexe, on détermine ses composantes connexes et on garde la plus grande.
+ * Il s'agit alors plus que de sauver les resultats (sous forme de fichier texte), dans le fichier correspondant et éventuellement de faire un affichage.
+ * 
  *
  * \tableofcontents
  */

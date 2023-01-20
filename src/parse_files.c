@@ -225,8 +225,10 @@ void parse_csv(Options *o){
 		//if(counter_l%50000==0)
 			//fprint_arbre(stdout,a);
 			//fprintf(stdout,"\n");
-		
-		save_arbre(o->f2,a);
+
+		//Si l'arbre correspond bien aux contraintes définies ( 0 contrainte par défaut)
+		if(match_options(a,o))
+			save_arbre(o->f2,a);
 		free(a->libellefrancais);
 		free(a->genre);
 		free(a);
