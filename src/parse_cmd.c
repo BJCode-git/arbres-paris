@@ -5,7 +5,7 @@ void afficher_erreur(char *format,...){
   	va_start(args, format);
 
 	fprintf(stderr,"\t\033[0;31m");
-	fprintf(stderr, format,args);
+	vfprintf(stderr, format,args);
 	fprintf(stderr,"\033[0m\n");
 	va_end(args);
 }
@@ -15,7 +15,7 @@ void afficher_avertissement(char *format,...){
   	va_start(args, format);
 
 	fprintf(stderr,"\t\033[0;33m");
-	fprintf(stderr, format,args);
+	vfprintf(stderr, format,args);
 	fprintf(stderr,"\033[0m\n");
 	va_end(args);
 }
@@ -75,7 +75,7 @@ void print_help(void){
 	limiter hauteur à HAUTEUR : -> -h HAUTEUR \n\
 	donner des statisques sur le graphe : -> -s \n\
 	fenêtre d'affichage graphique : -> -w \n\
-	""");
+	afficher cette aide : --h ou --help\n""");
 
 	exit(EXIT_SUCCESS);
 }

@@ -5,7 +5,6 @@
 		errno = 0; \
 	}
 
-
 #define FGETS(restrict_char,n,__restrict_stream) \
 	if( fgets(restrict_char, n,__restrict_stream) && errno!=0 ){ \
 		perror("Erreur lors de la lecture du fichier avec fgets"); \
@@ -24,7 +23,6 @@ void safe_exit(int status,Options *o,Graphe *G){
 		remove(o->fichier_binaire_sauvegarde);
 	*/
 
-	//free_dicos();
 	free_Graphe(G);
 	free_Options(o);
 
@@ -369,7 +367,7 @@ void load_data(Options *o, Graphe *G){
 		if(ret==-1){
 			free(a);
 			afficher_erreur("Le fichier ne semble pas correspondre au bon format, il n'a pas été possible de lire correctement les données ");
-			continue;
+			safe_exit(1,o,G);
 			//break;
 		}
 		//fprint_arbre(stdout,a);
