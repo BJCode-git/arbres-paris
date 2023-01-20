@@ -142,7 +142,8 @@ int arbre_couvrant_heavy_memory(Graphe *G, float longueur_max){
 
 // Fonctionnel, trop long, O(n3)
 void arbre_couvrant_light_memory_(Graphe *G,__attribute_maybe_unused__ float longueur_max){
-
+	if(G==NULL)
+		return;
 	if(G->n_arcs!=0)
 		G->n_arcs=0;
 	
@@ -187,7 +188,9 @@ void arbre_couvrant_light_memory_(Graphe *G,__attribute_maybe_unused__ float lon
 }
 
 int est_connexe(Graphe *G){
-
+	if(G==NULL)
+		return -1;
+	
 	unsigned char *sommet_visite = (unsigned char *) calloc(sizeof(unsigned char), G->n_sommets);
 	if(sommet_visite==NULL)
 		return -1;
@@ -238,6 +241,10 @@ int est_connexe(Graphe *G){
 
 
 int extrait_plus_grande_composante_connexe(Graphe *G,Options *o){
+
+	if(G==NULL)
+		return -1;
+
 	// chaque composante est définie par un numéro distinct de 0
 	size_t *composantes_connexes = (size_t*) calloc(sizeof(size_t), G->n_sommets);
 	size_t composante_actuelle = 1, taille_composante = 1;
@@ -401,6 +408,9 @@ int extrait_plus_grande_composante_connexe(Graphe *G,Options *o){
 }
 
 float diametre(Graphe *G){
+	if(G==NULL)
+		return -1;
+	
 	float d =0, t=0;
 	for(size_t i=0; i<G->n_arcs; i++){
 		t = distance(&G->S[G->A[i].g].position, &G->S[G->A[i].d].position);
@@ -411,6 +421,8 @@ float diametre(Graphe *G){
 }
 
 float degre_moyen(Graphe *G){
+	if(G==NULL)
+		return -1;
 
 	float deg_tot = 0;
 

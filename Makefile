@@ -9,6 +9,7 @@ CFLAGS = -W -Wall -Wno-implicit-fallthrough -Wunused-result -O3 #-Werror
 
 all: $(BIN)
 	doxygen Doxyfile
+
 $(BIN): $(OBJS)
 	$(CC) -o $@ main.c $(OBJS) -g $(LIBS) `pkg-config sdl2 --libs`
 #`pkg-config sdl2 --libs` 
@@ -17,6 +18,10 @@ object/%.o: src/%.c
 	$(CC) -o $@ -c $< $(CFLAGS) $(LIBS) `pkg-config sdl2 --cflags`
 #`pkg-config sdl2 --cflags` 
 
+test: $(OBJS)
+	$(CC) -o $@ tests/tests.c $(OBJS) -g $(LIBS) `pkg-config sdl2 --libs`
+#`pkg-config sdl2 --libs` 
+
 docs: 
 	doxygen Doxyfile
 
@@ -24,7 +29,7 @@ clean_docs:
 	rm -r -f doc/*
 
 clean:
-	rm -f exe *.o object/*.o *.out
+	rm -f exe *.o object/*.o *.out tests/test
 
 clean_data:
 	rm -f data/*

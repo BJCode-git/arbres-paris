@@ -22,7 +22,6 @@ void interrupt_handler(int signum){
 	quitter_affichage(&w);
 }
 
-
 int main(int argc, char **argv){
 
 	// mise en place du gestionnaire d'interruption par défaut
