@@ -68,6 +68,46 @@ Arbre_Algos* ajout_Arbre_Graphe(Graphe *G,Arbre *a){
 
 }
 
+Arbre_Algos* ajout_Arbre_algos_Graphe(Graphe *G,Arbre_Algos *a){
+	if(G==NULL)
+		return NULL;
+
+	size_t n_allocated = G->n_sommets_allocated;
+
+	if(G->n_sommets_allocated < G->n_sommets+1){
+
+		Arbre_Algos *temp = (Arbre_Algos *) realloc(G->S,G->n_sommets_allocated*2*sizeof(Arbre_Algos));
+		G->n_sommets_allocated=2*n_allocated;
+
+		if(temp==NULL){
+
+			temp = (Arbre_Algos *) realloc(G->S,(n_allocated + n_allocated/2)*sizeof(Arbre_Algos));
+			G->n_sommets_allocated = n_allocated + n_allocated/2;
+			
+			if(temp==NULL){
+				
+
+				temp = (Arbre_Algos *) realloc(G->S,n_allocated*sizeof(Arbre_Algos));
+				G->n_sommets_allocated=n_allocated + 1;
+
+				if(temp ==NULL){
+					afficher_erreur("Impossible de prendre plus d'arbres en compte dans la résolution");
+					return NULL;
+				}
+			}
+
+		}
+		G->S =temp;
+	}
+
+	G->S[G->n_sommets].idbase=a->idbase;
+	G->S[G->n_sommets].position=a->position;
+	G->n_sommets+=1;
+
+	return &G->S[G->n_sommets-1];
+
+}
+
 
 Arc* ajout_Arc_Graphe(Graphe *G,size_t u,size_t v){
 	if(G==NULL)

@@ -31,6 +31,18 @@ void construit_echantillons_graphes(Graphe *G1,Graphe *G2,Graphe *G3){
 		a[i].idbase =i;
 	}
 
+	//ajout des sommets aux graphes
+
+	for(int i = 0; i<5;i++){
+		ajout_Arbre_algos_Graphe(G1,a+i);
+	}
+	for(int i = 0; i<5;i++){
+		ajout_Arbre_algos_Graphe(G2,a+i);
+	}
+	for(int i = 0; i<5;i++){
+		ajout_Arbre_algos_Graphe(G3,a+i);
+	}
+
 	// on contruit G1 pou qu'il ne soit pas connexe
 	G1->A[0].g = 0; G1->A[0].d = 1;
 
@@ -125,6 +137,8 @@ void test_sigaction2(){
 
 }
 
+
+
 void test_connexite(){
 	Graphe G1,G2,G3;
 
@@ -149,11 +163,31 @@ void test_connexite(){
 	init_Options(&o);
 	o.afficher_statistiques = true;
 	o.fichier_sauvegarde_resultats = "test-4/resultats.txt";
+
 	
 	extrait_plus_grande_composante_connexe(&G1,&o);
 	extrait_plus_grande_composante_connexe(&G2,&o);
 	extrait_plus_grande_composante_connexe(&G3,&o);
 
+}
+
+void test_arbre_couvrant(){
+	Graphe G1,G2,G3;
+	construit_echantillons_graphes(&G1,&G2,&G3);
+
+
+	Options o;
+	init_Options(&o);
+	o.afficher_statistiques = true;
+	o.fichier_sauvegarde_resultats = "test-4/resultats.txt";
+
+	arbre_couvrant_heavy_memory(&G1,o.distance_limite);
+	arbre_couvrant_heavy_memory(&G2,o.distance_limite);
+	arbre_couvrant_heavy_memory(&G3,o.distance_limite);
+
+	save_result(&o,&G1);
+	save_result(&o,&G2);
+	save_result(&o,&G3);
 }
 
 void print_help_test(){

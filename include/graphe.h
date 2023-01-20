@@ -64,6 +64,8 @@ void initiate_Graphe(Graphe *G, size_t memory_dedicated_to_edges, size_t memory_
  */
 Arbre_Algos* ajout_Arbre_Graphe(Graphe *G,Arbre *a);
 
+Arbre_Algos* ajout_Arbre_algos_Graphe(Graphe *G,Arbre_Algos *a);
+
 /**
  * \fn Arc* ajout_Arc_Graphe(Graphe *G,Arbre *a)
  * \brief Ajout un arbre (simplifié sous forme d'un Arbre_Algos) dans le graphe
