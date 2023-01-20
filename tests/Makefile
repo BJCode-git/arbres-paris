@@ -11,7 +11,7 @@ test: $(OBJS)
 	$(CC) -o $@ tests.c $(OBJS) -g $(LIBS) `pkg-config sdl2 --libs`
 #`pkg-config sdl2 --libs` 
 
-object/%.o: src/%.c
+../object/%.o: ../src/%.c
 	$(CC) -o $@ -c $< $(CFLAGS) $(LIBS) `pkg-config sdl2 --cflags`
 #`pkg-config sdl2 --cflags` 
 
