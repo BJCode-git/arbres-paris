@@ -34,13 +34,13 @@ void construit_echantillons_graphes(Graphe *G1,Graphe *G2,Graphe *G3){
 	//ajout des sommets aux graphes
 
 	for(int i = 0; i<5;i++){
-		ajout_Arbre_algos_Graphe(G1,a+i);
+		ajout_Arbre_algos_Graphe(G1,&a[i]);
 	}
 	for(int i = 0; i<5;i++){
-		ajout_Arbre_algos_Graphe(G2,a+i);
+		ajout_Arbre_algos_Graphe(G2,&a[i]);
 	}
 	for(int i = 0; i<5;i++){
-		ajout_Arbre_algos_Graphe(G3,a+i);
+		ajout_Arbre_algos_Graphe(G3,&a[i]);
 	}
 
 	// on contruit G1 pou qu'il ne soit pas connexe
