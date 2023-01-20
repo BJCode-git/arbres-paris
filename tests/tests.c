@@ -15,6 +15,39 @@
 
 
 void construit_echantillons_graphes(Graphe *G1,Graphe *G2,Graphe *G3){
+	initiate_Graphe(G1,5,4);
+	initiate_Graphe(G2,5,4);
+	initiate_Graphe(G3,5,4);
+
+	Arbre_Algos a[6];
+	a[0].position.x=0;a[0].position.y=0;
+	a[1].position.x=1;a[1].position.y=0;
+	a[2].position.x=1;a[2].position.y=1;
+	a[3].position.x=2;a[3].position.y=0;
+	a[4].position.x=2;a[4].position.y=1;
+	a[5].position.x=2;a[5].position.y=2;
+
+	for(int i = 0; i<5;i++){
+		a[i].idbase =i;
+	}
+
+	// on contruit G1 pou qu'il ne soit pas connexe
+	G1->A[0].g = 0; G1->A[0].d = 1;
+
+	// on construit G2 pour qu'il soit connexe
+	for(int i = 0; i<5;i++){
+		G2->A[i].g=i;
+		G2->A[i].d=i+1;
+	}
+
+	// on construit G3 pour qu'il est une plus grande composante connexe à 4 sommets et une autre à 2 sommets
+	G3->A[0].g = 0; G3->A[0].d = 1;
+	G3->A[1].g = 1; G3->A[1].d = 2;
+	G3->A[2].g = 2; G3->A[2].d = 3;
+
+	G3->A[1].g = 4; G3->A[1].d = 5;
+
+
 
 }
 
@@ -92,6 +125,37 @@ void test_sigaction2(){
 
 }
 
+void test_connexite(){
+	Graphe G1,G2,G3;
+
+	construit_echantillons_graphes(&G1,&G2,&G3);
+
+	if(est_connexe(&G1))
+		printf("G1 est connexe \n");
+	else
+		printf("G1 n'est pas connexe \n");
+
+	if(est_connexe(&G2))
+		printf("G2 est connexe \n");
+	else
+		printf("G2 n'est pas connexe \n");
+
+	if(est_connexe(&G3))
+		printf("G3 est connexe \n");
+	else
+		printf("G3 n'est pas connexe \n");
+
+	Options o;
+	init_Options(&o);
+	o.afficher_statistiques = true;
+	o.fichier_sauvegarde_resultats = "test-4/resultats.txt";
+	
+	extrait_plus_grande_composante_connexe(&G1,&o);
+	extrait_plus_grande_composante_connexe(&G2,&o);
+	extrait_plus_grande_composante_connexe(&G3,&o);
+
+}
+
 void print_help_test(){
 	printf("""\
 		1 : test les options après le premier nombre entré \
@@ -125,7 +189,7 @@ int main(int argc, char **argv){
 		break;
 
 		case 4:
-
+			test_connexite();
 		break;
 
 		case 5:
