@@ -14,6 +14,8 @@
 #include <string.h>
 #include <getopt.h>
 #include <stdarg.h>
+#include <errno.h>
+#include <sys/stat.h>
 //#include <time.h> 
 
 #define min(a,b) a < b ? a : b

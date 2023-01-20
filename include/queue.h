@@ -9,6 +9,7 @@
 #ifndef QUEUE_H
 #define QUEUE_H
 #include <stdlib.h>
+#include "parse_cmd.h"
 
 /**
  * \struct Queue

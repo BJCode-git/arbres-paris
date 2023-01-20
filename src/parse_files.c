@@ -1,12 +1,16 @@
 #include "../include/parse_files.h"
 #define FREAD(restrict_ptr,size,n,restrict_stream) \
-	if(fread(restrict_ptr ,size , n , restrict_stream)==0 && errno!=0) \
-		perror("Erreur lors de la lecture du fichier avec fread"); 
+	if(fread(restrict_ptr ,size , n , restrict_stream)==0 && errno!=0){ \
+		perror("Erreur lors de la lecture du fichier avec fread"); \
+		errno = 0; \
+	}
 
 
 #define FGETS(restrict_char,n,__restrict_stream) \
-	if( fgets(restrict_char, n,__restrict_stream) && errno!=0 ) \
-		perror("Erreur lors de la lecture du fichier avec fgets"); 
+	if( fgets(restrict_char, n,__restrict_stream) && errno!=0 ){ \
+		perror("Erreur lors de la lecture du fichier avec fgets"); \
+		errno = 0;\
+	}
 
 
 void safe_exit(int status,Options *o,Graphe *G){
@@ -15,8 +19,10 @@ void safe_exit(int status,Options *o,Graphe *G){
 	if(o->f2!=NULL)
 		fclose(o->f2);
 
+	/*
 	if(o->action != trouve_poids_min)
 		remove(o->fichier_binaire_sauvegarde);
+	*/
 
 	//free_dicos();
 	free_Graphe(G);
@@ -55,7 +61,7 @@ void handle_data(Options *o,Graphe *G){
 
 		case trouve_poids_min :
 			if( o->n_limite != __INT_MAX__ )
-				initiate_Graphe(G,o->n_limite,o->n_limite -1);
+				initiate_Graphe(G,o->n_limite,o->n_limite-1);
 			else
 				initiate_Graphe(G,0,0);
 				
@@ -169,6 +175,7 @@ void parse_csv(Options *o){
 		
 
 		Arbre *a = (Arbre *) malloc(sizeof(Arbre));//={}.;
+		initialiser_arbre(a);
 		char *end= words[1];
 
         a->idbase = strtol( words[0], &end, 10 );
@@ -248,16 +255,24 @@ void parse_csv(Options *o){
 
 }
 
+/**
+ * \fn int load_arbre_bis(FILE *f, Arbre *a)
+ * \brief Afficher les options de ligne de commande du programme.
+ * \param f Pointeur vers le flux de fichier à lire
+ * \param a Pointeur vers un arbre dans lequel charger les données
+ * \return 0 si l'arbre est lu, 2 si on a lu un arbre et est arrivé à la fin du fichier,
+ *  -1 s'il y a un problème
+ */
+#define limite_char 60
 int load_arbre_bis(FILE *f, Arbre *a){
 	
 	size_t i=0;
-	size_t limite_char=60;
-	char temp[limite_char+1];
+	char temp[limite_char+1]="\0";
 	char c='\0';
 
 	FREAD( &(a->idbase),sizeof(a->idbase),1,f)
 	
-	if(feof(f)) return 1;
+	if(feof(f)) return -1;
 
 	//lecture du libelle
 	FREAD( &c,1,sizeof(char),f)
@@ -271,7 +286,11 @@ int load_arbre_bis(FILE *f, Arbre *a){
 	a->libellefrancais = (char *) malloc(strlen(temp)+1);
 	strcpy(a->libellefrancais, temp);
 
-	if(feof(f) || i==limite_char) return 1;
+	if(feof(f) || i==limite_char){
+		free(a->genre);
+		free(a->libellefrancais);
+		return -1;
+	}
 
 	//lecture du genre
 	FREAD( &c,1,sizeof(char),f)
@@ -285,18 +304,30 @@ int load_arbre_bis(FILE *f, Arbre *a){
 	a->genre = (char *) malloc(strlen(temp)+1);
 	strcpy(a->genre,temp);
 
-	if(feof(f) || i==limite_char) return 1;
+	if(feof(f) || i==limite_char){
+		free(a->genre);
+		free(a->libellefrancais);
+		return -1;
+	}
 
 	// Lecture circonferenceencm
 	
 	FREAD( &(a->circonferenceencm),sizeof(a->circonferenceencm),1,f)
 
-	if(feof(f)) return 1;
+	if(feof(f)) {
+		free(a->genre);
+		free(a->libellefrancais);
+		return -1;
+	}
 	
 	// Lecture hauteur
 	FREAD( &(a->hauteurenm),sizeof(a->hauteurenm),1,f)
 
-	if(feof(f)) return 1;
+	if(feof(f)) {
+		free(a->genre);
+		free(a->libellefrancais);
+		return -1;
+	}
 	
 	// Lecture position
 	FREAD( &(a->position),sizeof(a->position),1,f)
@@ -332,11 +363,14 @@ void load_data(Options *o, Graphe *G){
 		count++;
 
 		Arbre *a = (Arbre *) malloc(sizeof(Arbre));
+		initialiser_arbre(a);
 		ret=load_arbre_bis(o->f,a);
 		//printf("Arbre lu \n");
-		if(ret==1){
+		if(ret==-1){
 			free(a);
-			break;
+			afficher_erreur("Le fichier ne semble pas correspondre au bon format, il n'a pas été possible de lire correctement les données ");
+			continue;
+			//break;
 		}
 		//fprint_arbre(stdout,a);
 		
@@ -354,7 +388,7 @@ void load_data(Options *o, Graphe *G){
 		free(a);
 	}
 	if(unmatched)
-		printf("\t -> %i arbres ne insatisfont les contraintes en options \n", unmatched);
+		printf("\t -> %i arbres insatisfont les contraintes en options \n", unmatched);
 	//print_Graphe(G);
 
 	//free_dicos();

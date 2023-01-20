@@ -147,24 +147,24 @@ void realloc_Arcs(Graphe *G,size_t number){
 void shrink_to_fit_sommets(Graphe *G){
 	if(G->n_sommets < G->n_sommets_allocated){
 		Arbre_Algos *temp = (Arbre_Algos *) realloc(G->S,G->n_sommets*sizeof(Arbre_Algos));
-		if( temp !=NULL){
+		if( temp !=NULL || G->n_sommets==0){
 			G->S = temp;
 			G->n_sommets_allocated = G->n_sommets;
 		}
 		else
-			afficher_avertissement("Edges shrink failed \n"); 
+			afficher_avertissement("Sommets -> reduction mémoire allouée échoué \n"); 
 	}
 }
 
 void shrink_to_fit_arcs(Graphe *G){
 	if(G->n_arcs < G->n_arcs_allocated){
 		Arc *temp = (Arc *) realloc(G->A,G->n_arcs*sizeof(Arc));
-		if( temp !=NULL){
+		if( temp !=NULL || G->n_arcs==0){
 			G->A = temp;
 			G->n_arcs_allocated = G->n_sommets;
 		}
 		else
-			afficher_avertissement("Vertices shrink failed"); 
+			afficher_avertissement("Arcs -> reduction mémoire allouée échoué"); 
 	}
 }
 

@@ -34,6 +34,8 @@ int main(int argc, char **argv){
 
 	
 	parse_cmd(argc,argv,&options);
+	print_options(&options);
+
 	handle_data(&options,&graphe);
 	
 	if( (options.action==trouve_poids_min || options.action == genere_et_trouve) && options.affichage_graphique){

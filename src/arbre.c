@@ -33,3 +33,13 @@ bool match_options(Arbre *a,Options *o){
 	return true;
 }
 
+void initialiser_arbre(Arbre *a){
+	a->genre = NULL;
+	a->libellefrancais = NULL;
+	
+	a->circonferenceencm = 0;
+	a->hauteurenm = 0;
+	a->idbase = 0;
+	a->position.x =0.0;
+	a->position.y =0.0;
+}

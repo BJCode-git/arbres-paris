@@ -49,6 +49,13 @@ void fprint_arbre(FILE *f, Arbre *a);
  */
 bool match_options(Arbre *a,Options *o);
 
+/**
+ * \fn void initialiser_arbre(Arbre *a)
+ * \brief Initialise par défaut les données d'un arbre
+ * \param *a Pointeur vers l'arbre.
+ * \return void
+ */
+void initialiser_arbre(Arbre *a);
 
 
 #endif

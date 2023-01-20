@@ -1,6 +1,9 @@
 #include "../include/algos.h"
 //#include <windows.h>
 
+size_t nb_arbres_traites=0;
+size_t indice_arbre_traite=0;
+
 void loadingBar(float percent){
 // 0 - black background,
 // A - Green Foreground
@@ -35,10 +38,6 @@ void loadingBar(float percent){
 	fflush(stdout);
 } 
 
-size_t nb_arbres_traites=0;
-size_t indice_arbre_traite=0;
-
-
 float distance_euclidienne_au_carre(Point *a, Point *b){
 	return (b->x - a->x)*(b->x - a->x) + (b->y - a->y)*(b->y - a->y);
 }
@@ -47,7 +46,7 @@ float distance(Point *a, Point *b){
 	return 2*asin( sqrt( pow(sin((a->x-b->x)/2),2) + cos(a->x)*cos(b->x)*pow(sin((a->y-b->y)/2),2) ) );
 }
 
-int arbre_couvrant_heavy_memory(Graphe *G, double longueur_max){
+int arbre_couvrant_heavy_memory(Graphe *G, float longueur_max){
 
 	if(G==NULL){
 		afficher_erreur("!! Problème rencontré : Graphe NULL !!");
@@ -63,7 +62,7 @@ int arbre_couvrant_heavy_memory(Graphe *G, double longueur_max){
 		G->n_arcs=0;
 
 	
-	size_t *index_u_distances= (size_t *) malloc(G->n_sommets*sizeof(double));
+	size_t *index_u_distances= (size_t *) malloc(G->n_sommets*sizeof(size_t));
 	if(index_u_distances == NULL){
 		perror("Allocation error : Impossible de trouver l'arbre couvrant rapidement \n");
 		arbre_couvrant_light_memory_(G,longueur_max);
@@ -76,11 +75,11 @@ int arbre_couvrant_heavy_memory(Graphe *G, double longueur_max){
 	}
 
 	size_t index_u=0,index_v=1;
-	double poids_min;
+	float poids_min;
 	
 	ignore_temporairement_signal(SIGINT);
 	int est_connexe=1;
-	for(size_t i=0;i<G->n_sommets;i++){
+	for(size_t i=0;i<G->n_sommets-1;i++){
 		
 		index_u = i;
 		index_v = i+1;
@@ -94,8 +93,8 @@ int arbre_couvrant_heavy_memory(Graphe *G, double longueur_max){
 			}
 		
 			
-			double d = distance(&G->S[i].position,&G->S[j].position);
-			double d_min = distance(&G->S[index_u_distances[j]].position,&G->S[j].position);
+			float d = distance(&G->S[i].position,&G->S[j].position);
+			float d_min = distance(&G->S[index_u_distances[j]].position,&G->S[j].position);
 
 			if(d <= poids_min){
 				poids_min = d;
@@ -110,9 +109,11 @@ int arbre_couvrant_heavy_memory(Graphe *G, double longueur_max){
 		if(is_signal_blocked(SIGINT))
 			break;
 
+		
 		Arbre_Algos temp=G->S[i+1];
 		G->S[i+1]= G->S[index_v];
 		G->S[index_v]=temp;
+		
 
 		if(poids_min<= longueur_max)
 			ajout_Arc_Graphe(G,index_u,i+1);
@@ -140,7 +141,7 @@ int arbre_couvrant_heavy_memory(Graphe *G, double longueur_max){
 }
 
 // Fonctionnel, trop long, O(n3)
-void arbre_couvrant_light_memory_(Graphe *G,__attribute_maybe_unused__ double longueur_max){
+void arbre_couvrant_light_memory_(Graphe *G,__attribute_maybe_unused__ float longueur_max){
 
 	if(G->n_arcs!=0)
 		G->n_arcs=0;
@@ -223,6 +224,7 @@ int est_connexe(Graphe *G){
 	}
 
 	free_Queue(&A_explorer);
+	free(sommet_visite);
 
 	int b = is_signal_blocked(SIGINT);
 	reset_signal_flag(SIGINT);
@@ -303,7 +305,7 @@ int extrait_plus_grande_composante_connexe(Graphe *G,Options *o){
 	// Réduction des sommets à ceux appartenants à la plus grande composante
 	last_index = 0;
 	size_t last_index_arc=0;
-	for(size_t i = 0; i<=G->n_sommets && !is_signal_blocked(SIGINT);i++){
+	for(size_t i = 0; i<G->n_sommets && !is_signal_blocked(SIGINT);i++){
 
 		if(composantes_connexes[i]==composante_max){
 			//printf("\t CMax %i ( %lf ; %lf ) vs ", G->S[i].idbase,G->S[i].position.x,G->S[i].position.y);
@@ -398,8 +400,8 @@ int extrait_plus_grande_composante_connexe(Graphe *G,Options *o){
 	return 0;
 }
 
-double diametre(Graphe *G){
-	double d =0, t=0;
+float diametre(Graphe *G){
+	float d =0, t=0;
 	for(size_t i=0; i<G->n_arcs; i++){
 		t = distance(&G->S[G->A[i].g].position, &G->S[G->A[i].d].position);
 		if ( t> d)
@@ -410,10 +412,10 @@ double diametre(Graphe *G){
 
 float degre_moyen(Graphe *G){
 
-	double deg_tot = 0;
+	float deg_tot = 0;
 
 
-	int *id_d = (int*) calloc(G->n_sommets,sizeof(int));
+	size_t *id_d = (size_t*) calloc(G->n_sommets,sizeof(size_t));
 	if(id_d==NULL)
 		return -1;
 
@@ -426,6 +428,8 @@ float degre_moyen(Graphe *G){
 	for(size_t i=0;i<G->n_sommets && !is_signal_blocked(SIGINT); i++){
 		deg_tot += id_d[i];
 	}
+
+	free(id_d);
 
 	int b = is_signal_blocked(SIGINT);
 	reset_signal_flag(SIGINT);

@@ -42,7 +42,7 @@ float distance_euclidienne_au_carre(Point *a, Point *b);
 float distance(Point *a, Point *b);
 
 /**
- * \fn int arbre_couvrant_heavy_memory(Graphe *G,double longueur_max)
+ * \fn int arbre_couvrant_heavy_memory(Graphe *G,float longueur_max)
  * \brief Fonction qui calcule l'arbre couvrant de poids minimum en utilisant Prim.
  * 
  * On suppose le graphe en entré complet (tous les arbres peuvent à priori être relié à tous les autres).
@@ -58,10 +58,10 @@ float distance(Point *a, Point *b);
  * \param *longueur_max Longueur max d'un arc entre 2 sommets.
  * \return -1 s'il y a eu une interruption (SIGINT) ou un problème, 1 si l'arbre est connexe, 0 s'il ne l'est pas à priori.
  */
-int arbre_couvrant_heavy_memory(Graphe *G,double longueur_max);
+int arbre_couvrant_heavy_memory(Graphe *G,float longueur_max);
 
 /**
- * \fn int arbre_couvrant_light_memory_(Graphe *G,double longueur_max)
+ * \fn int arbre_couvrant_light_memory_(Graphe *G,float longueur_max)
  * \brief Fonction qui calcule l'arbre couvrant de poids minimum en utilisant Prim.
  * Fonction analogue à arbre_couvrant_heavy_memory.
  * Celle-ci est en O(n³) en temps et O(1) en espace.
@@ -70,9 +70,9 @@ int arbre_couvrant_heavy_memory(Graphe *G,double longueur_max);
  * \param *longueur_max Longueur max d'un arc entre 2 sommets.
  * \return void
  */
-void arbre_couvrant_light_memory_(Graphe *G,double longueur_max);
+void arbre_couvrant_light_memory_(Graphe *G,float longueur_max);
 
-//void arbre_couvrant(Graphe *G,double longueur_max);
+//void arbre_couvrant(Graphe *G,float longueur_max);
 
 /**
  * \fn int est_connexe(Graphe *G)
@@ -95,13 +95,13 @@ int est_connexe(Graphe *G);
 int extrait_plus_grande_composante_connexe(Graphe *G,Options *o);
 
 /**
- * \fn double diametre(Graphe *G)
+ * \fn float diametre(Graphe *G)
  * \brief Fonction qui calcul le diamètre du graphe.
  * 
  * \param *G Pointeur vers le Graphe.
  * \return -1 s'il y a un problème, le diamètre sinon.
  */
-double diametre(Graphe *G);
+float diametre(Graphe *G);
 
 /**
  * \fn float degre_moyen(Graphe *G)

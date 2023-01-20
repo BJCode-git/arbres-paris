@@ -258,38 +258,48 @@ void parse_cmd(int argc, char **argv,Options *o){
 		afficher_erreur("\n Veuillez indiquer une action et un fichier à exploiter ! \n");
 	}
 
+	struct stat dir_data;
+	if(stat("data",&dir_data)==-1 && errno!=0){
+		mkdir("data",S_IRWXU | S_IRWXG | S_IXOTH);
+	}
+	errno=0;
+
 	if(o->base_de_donnees!=NULL && o->fichier_binaire_sauvegarde==NULL && o->action!=trouve_poids_min){
 
-		o->fichier_binaire_sauvegarde = (char *) malloc(strlen(o->base_de_donnees)+11);//+".data"
-		int k=5;
-		o->fichier_binaire_sauvegarde[0]='d';o->fichier_binaire_sauvegarde[1]='a';o->fichier_binaire_sauvegarde[2]='t';o->fichier_binaire_sauvegarde[3]='a';o->fichier_binaire_sauvegarde[4]='/';
+		int taille = strlen(o->base_de_donnees);
+		o->fichier_binaire_sauvegarde = (char *) calloc(taille+11,1);//+".data"
 
-		for(k=0;o->base_de_donnees[k]!='\0' && o->base_de_donnees[k]!='.';k++){
-			o->fichier_binaire_sauvegarde[k+5]=o->base_de_donnees[k];
+		if(o->fichier_binaire_sauvegarde!=NULL){
+	
+			strcat(o->fichier_binaire_sauvegarde,"data/");
+			memccpy(o->fichier_binaire_sauvegarde+5,o->base_de_donnees,'.',taille);
+			strcat(o->fichier_binaire_sauvegarde,"data");
 		}
-
-		o->fichier_binaire_sauvegarde[k+5]='.';o->fichier_binaire_sauvegarde[k+6]='d';o->fichier_binaire_sauvegarde[k+7]='a';o->fichier_binaire_sauvegarde[k+8]='t';o->fichier_binaire_sauvegarde[k+9]='a';o->fichier_binaire_sauvegarde[k+10]='\0';
+		else
+			afficher_erreur("Impossible de générer dynamiquement un nom de fichier binaire, rééssayer en précisant un nom manuellement.");
+		
 		o->dynamically_allocated+=1;
 	}
 
 	
 	if(o->base_de_donnees!=NULL && o->fichier_sauvegarde_resultats==NULL && o->action!=generer_fichier_binaire){
-		int k=0;
+
 		if(o->action==trouve_poids_min){
-			o->fichier_sauvegarde_resultats = (char *) malloc(strlen(o->base_de_donnees)+5);//+".data"
-			for(;o->base_de_donnees[k]!='\0' && o->base_de_donnees[k]!='.';k++){
-				o->fichier_sauvegarde_resultats[k] =  o->base_de_donnees[k];
-			}
+			int taille = strlen(o->base_de_donnees);
+			o->fichier_sauvegarde_resultats = (char *) calloc(taille+5,1);//+"res"
+			memccpy(o->fichier_sauvegarde_resultats,o->base_de_donnees,'.',taille);
 		}
 		else{
-			o->fichier_sauvegarde_resultats = (char *) malloc(strlen(o->fichier_binaire_sauvegarde)+5);//+".data"
-			for(;o->fichier_binaire_sauvegarde[k]!='\0' && o->fichier_binaire_sauvegarde[k]!='.';k++){
-				o->fichier_sauvegarde_resultats[k] = o->fichier_binaire_sauvegarde[k];
-			}
+			int taille = strlen(o->fichier_binaire_sauvegarde);
+			o->fichier_sauvegarde_resultats = (char *) calloc(taille+5,1);//+"res"
+			memccpy(o->fichier_sauvegarde_resultats,o->fichier_binaire_sauvegarde,'.',taille);
+		
 		}
-
+		strcat(o->fichier_sauvegarde_resultats,"res");
+		/*
 		o->fichier_sauvegarde_resultats[k]='.';o->fichier_sauvegarde_resultats[k+1]='r';o->fichier_sauvegarde_resultats[k+2]='e';o->fichier_sauvegarde_resultats[k+3]='s';
 		o->fichier_sauvegarde_resultats[k+4]='\0';
+		*/
 
 		o->dynamically_allocated+=2;
 	}
@@ -311,256 +321,3 @@ void free_Options(Options *o){
 	if(o->dynamically_allocated & 0x2)
 		free(o->fichier_sauvegarde_resultats);
 }
-
-/* Structure qui servait à définir les arguments attendu lorsque je parsais
-
-typedef enum{
-	rien =0,
-	nom_fichier_donnees,
-	nom_fichier,
-	genre,
-	options,
-	entier,
-	reel,
-	points, 
-	repetition_action, 
-	action_non_definie,
-	ouverture_impossible
-
-}Argument_attendu;
-
-*/
-
-/* Fonction qui servait à afficher les erreurs lorsque je parsais 
-// fonction qui sert à indiquer l'erreur rencontrée (s'il y a lieu),
-// lorsque l'on parse les commandes et quitte le programme avec une erreur
-
-void erreur_argument_attendu(char *arg_i,Argument_attendu expected){
-	//fprintf(stderr,"Erreur argument \n");
-	fprintf(stderr,"Erreur argument %s inattendu, ",arg_i);
-	switch (expected){
-		case nom_fichier:
-			fprintf(stderr,"attendu : nom de fichier");
-			break;
-		case genre:
-			fprintf(stderr,"attendu : nom de genre");
-			break;
-		case reel:
-			fprintf(stderr,"attendu : reel");
-			break;
-		case entier:
-			fprintf(stderr,"attendu : entier");
-			break;
-		case options:
-			fprintf(stderr,"attendu : h,-h, l, s,f,g help ou f (--h pour l'utilisation)");
-			break;
-		case points:
-			printf("attendu : 4 flottants séparés par une virgule");
-			break;
-		case repetition_action:
-			printf("action répétée");
-			break;
-		case ouverture_impossible:
-			printf("ouverture du fichier impossible");
-		default:
-
-		break;
-	
-	}
-	fprintf(stderr,"\n");
-	exit(EXIT_FAILURE);
-}
-*/
-
-/* Ancienne fonction pour parser les arguments
-void parse_cmd(int argc, char **argv,Options *o){
-	if(argc==1)
-		return print_help();
-
-	init_Options(o);
-	argc--;
-	for(int i=1; i<=argc;i++){
-		//int j=0;
-		Argument_attendu expect=rien;
-		char *arg= argv[i];
-
-		if(expect==rien){
-			Actions defaut=action_indefinie;
-			switch(arg[0]){
-				case 'g':
-					defaut=generer_fichier_binaire;
-				case 't':
-					defaut= defaut == action_indefinie ? trouve_poids_min : defaut;
-				case 'b':
-
-					defaut= defaut == action_indefinie ? genere_et_trouve : defaut;
-					expect = nom_fichier_donnees;
-					o->action = defaut;
-
-					if(i<argc) i++;
-					else erreur_argument_attendu(argv[i],nom_fichier);
-
-					//o->fichier_sauvegarde_resultats = argv[i];
-
-					break;
-				case '-':
-					expect = options;
-					///i--;
-					break;
-				default: 
-					erreur_argument_attendu(argv[i],expect);
-			}
-			//i++;
-		}
-
-		if(expect==nom_fichier_donnees && i<argc){
-
-			if(strcmp(argv[i],"-i")==0 ){
-				
-				if(o->base_de_donnees != NULL)
-					erreur_argument_attendu(argv[i],repetition_action);
-
-				if(i<argc) i++;
-				else break;
-				
-				o->base_de_donnees = argv[i];
-
-				if(o->base_de_donnees[0]=='-')
-					erreur_argument_attendu(argv[i],nom_fichier_donnees);
-					
-				if(i<argc && strcmp(argv[i],"-t")==0 &&!fopen(o->base_de_donnees,"rb"))
-					erreur_argument_attendu(argv[i],ouverture_impossible);
-
-				expect = rien;
-			}
-			else
-				erreur_argument_attendu(argv[i],expect);
-
-		}
-
-		else if(expect==options){
-			if(strcmp(argv[i],"-help")==0 || strcmp(argv[i],"--h")==0)
-				print_help();
-			printf(" \t lecture options : %s, argc = %i, i= %i\n", argv[i],argc,i);
-
-			char * endPtr;
-
-			switch(argv[i][1]){
-				case 't':
-
-					if(i<argc) i++;
-					else erreur_argument_attendu(argv[i],nom_fichier);
-
-					if(argv[i][0]=='-')
-						erreur_argument_attendu(argv[i],nom_fichier);
-
-					o->fichier_sauvegarde_resultats = argv[i];
-					
-					expect=rien;
-
-				break;
-
-				case 's':
-					
-					o->afficher_statistiques = true;
-					expect=rien;
-
-				break;
-
-				case 'g':
-
-					if(i<argc) i++;
-					else erreur_argument_attendu(argv[i],genre);
-
-					o->genre= argv[i];
-					expect=rien;
-
-				break;
-
-				case 'l':
-
-					if(i<argc) i++;
-					else erreur_argument_attendu(argv[i],reel);
-
-					//char * endPtr;
-					float value = strtod( argv[i], &endPtr ); 
-
-					if ( endPtr == argv[i] ) 
-						erreur_argument_attendu(argv[i],expect);
-					
-
-					o->distance_limite = value;
-					expect=rien;
-
-				break;
-
-				case 'h':
-
-					if(i<argc) i++;
-					else erreur_argument_attendu(argv[i],entier);
-
-					//char * endPtr;
-					unsigned char val = (unsigned char) strtol( argv[i], &endPtr, 10 ); 
-
-					if ( endPtr == argv[i] ) 
-						erreur_argument_attendu(argv[i],expect);
-					
-
-					o->hauteur_limite = val;
-					expect=rien;
-
-				break;
-
-				case 'f':
-
-					if(i<argc) i++;
-					else erreur_argument_attendu(argv[i],reel);
-
-					char *str_points[2];
-					split_string(str_points,argv[i],',');
-
-					Point p={.x=0,.y=0};
-					for(int j =0;j<4; j++){
-						
-						//char * endPtr;
-						float x = strtod( str_points[j], &endPtr ); 
-
-						if ( endPtr == str_points[j] ) {
-							erreur_argument_attendu(str_points[j],expect);
-						} 
-						
-						if(j%2==0){
-							p.x=x;
-						}
-						else{
-							p.y=x;
-							if(j==1)
-								o->p_limite_1 = p;
-							else 
-								o->p_limite_2 = p;
-						}
-
-					}
-
-					expect=rien;
-
-				break; 
-
-				default:
-					erreur_argument_attendu(argv[i],options);
-				break;
-			}
-
-		}
-
-	}
-
-	print_options(o);
-
-	if(o->action==action_indefinie || o->base_de_donnees ==NULL){
-		fprintf(stderr,"Action non définie ou fichier de données non fournit \n");
-		fprintf(stderr,"Action : %i, Fichier : %s",o->action, o->base_de_donnees);
-		exit(EXIT_FAILURE);
-	}
-}
-*/
