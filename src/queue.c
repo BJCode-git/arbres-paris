@@ -47,7 +47,7 @@ void pop(Queue *q, void* ptr_value){
 
 	void* ptr = realloc(q->data, (q->nb_allocated-1) * q->elt_size);
 	if ( ptr == NULL && q->nb_elt!=0){
-		fprintf(stderr,"Impossible de désallouer le dernier élément de la file ( %lu éléments, %lu alloués )\n",q->nb_elt,q->nb_allocated);
+		afficher_avertissement("Impossible de désallouer le dernier élément de la file ( %lu éléments, %lu alloués )\n",q->nb_elt,q->nb_allocated);
 		return;
 	}
 	q->data = ptr;

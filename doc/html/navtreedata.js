@@ -28,7 +28,7 @@ var NAVTREE =
     [ "Présentation du programme", "index.html#presentation_sec", null ],
     [ "Outils requis", "index.html#requis_sec", null ],
     [ "Options de compilations et make", "index.html#compilation_sec", [
-      [ "Running the program    <br>", "index.html#running", null ]
+      [ "du programme", "index.html#Utilisation", null ]
     ] ],
     [ "Structures de données", "annotated.html", [
       [ "Structures de données", "annotated.html", "annotated_dup" ],

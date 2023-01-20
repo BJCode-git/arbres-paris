@@ -13,6 +13,7 @@
 #include <stdlib.h> 
 #include <string.h>
 #include <getopt.h>
+#include <stdarg.h>
 //#include <time.h> 
 
 #define min(a,b) a < b ? a : b
@@ -64,6 +65,7 @@ typedef struct Options{
 	char dynamically_allocated; /*!< Variable qui prmet de savoir si les les noms précédents ont été alloués et générés par le programme. */ // 
 	FILE *f,*f2; /*!< Variable qui permet de pointer sur un descripteur de fichier ouvert */
 	bool afficher_statistiques; /*!< Booléen pour savoir si l'on doit calculer et afficher des statistiques sur le graphe  -s*/
+	bool affichage_graphique; /*!< Booléen pour savoir si l'on doit gfaire un affichage graphique du graphe -s*/
 
 	char *genre; /*!< Définit le genre que doivent avoir les arbres  -g*/
 	float distance_limite;/*!< Définit la distance maximum d'un arc reliant deux arbres -l*/
@@ -126,7 +128,20 @@ void parse_cmd(int argc, char **argv,Options *o);
  */
 void free_Options(Options *o);
 
-//void parse_cmd_bis(int argc, char **argv,Options *o);
+/*
+* \fn void afficher_erreur(char *format,...)
+ * \brief Affiche une erreur sur stderr
+ * \param *format,... Format et message à afficher
+ * \return void.
+*/
+void afficher_erreur(char *format,...);
 
+/*
+* \fn void afficher_erreur(char *format,...)
+ * \brief Affiche un avertissement sur stderr
+ * \param *format,... Format et message à afficher
+ * \return void.
+*/
+void afficher_avertissement(char *format,...);
 
 #endif

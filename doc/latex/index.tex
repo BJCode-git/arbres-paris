@@ -5,5 +5,38 @@ This is the Plegat documentation.\hypertarget{index_requis_sec}{}\doxysection{Ou
 \item \href{https://wiki.libsdl.org/SDL2/Installation}{\texttt{ SDL2 }} {\ttfamily sudo apt-\/get install libsdl2-\/dev}
 \item \href{https://www.doxygen.nl/index.html}{\texttt{ Doxygen }} {\ttfamily sudo apt install doxygen-\/doc doxygen }
 \end{DoxyItemize}\hypertarget{index_compilation_sec}{}\doxysection{Options de compilations et make}\label{index_compilation_sec}
-ziuegfeziu\hypertarget{index_running}{}\doxysubsection{Running the program    $<$br$>$}\label{index_running}
-In a command window, etc etc... 
+
+\begin{DoxyItemize}
+\item {\ttfamily make } \+: Génère le programme avec le nom \char`\"{}exe\char`\"{} ainsi que la documentation.
+\item {\ttfamily make all } \+: Génère le programme avec le nom \char`\"{}exe\char`\"{} ainsi que la documentation.
+\item {\ttfamily make exe } \+: Génère le programme avec le nom \char`\"{}exe\char`\"{}.
+\item {\ttfamily make BIN=\char`\"{}nom\+\_\+programme\char`\"{} nom\+\_\+programme } \+: Génère le programme avec le nom \char`\"{}nom\+\_\+programme\char`\"{}.
+\item {\ttfamily make docs } \+: Génère la documentation.
+\item {\ttfamily make clean\+\_\+docs } \+: Supprime la documentation générée.
+\item {\ttfamily make clean } \+: Supprime les fichiers objet ainsi que le programme \char`\"{}exe\char`\"{}.
+\item {\ttfamily make clean BIN=\char`\"{}nom\+\_\+programme\char`\"{} nom\+\_\+programme } \+: Supprime les fichiers objet ainsi que le programme \char`\"{}nom\+\_\+programme\char`\"{}.
+\item {\ttfamily make clean\+\_\+data } \+: Supprime les données générées par le programme.
+\item {\ttfamily make clean\+\_\+all } \+: Supprime la documentation, les données générées et le programme \char`\"{}exe\char`\"{}.
+\end{DoxyItemize}\hypertarget{index_Utilisation}{}\doxysubsection{du programme}\label{index_Utilisation}
+
+\begin{DoxyItemize}
+\item exemple minimal \+: {\ttfamily  ./exe g -\/i arbres.\+csv }
+\item actions \+:
+\begin{DoxyItemize}
+\item g (génère le fichier binaire) ~\newline
+
+\item t (trouve l\textquotesingle{}arbre couvrant à partir du fichier binaire) ~\newline
+
+\item b (génère le fichier binaire et trouve l\textquotesingle{}arbre couvrant) ~\newline
+
+\end{DoxyItemize}
+\item fichier de données \+: -\/$>$ -\/i FILE
+\item sauver fichier binaire OUTPUT\+\_\+\+FILE \+: -\/$>$ -\/o OUTPUT\+\_\+\+FILE
+\item sauver arbre couvrant dans FILE \+: -\/$>$ -\/t FILE
+\item limiter distance des liens max à D\+\_\+\+LIMITE \+: -\/$>$ -\/l D\+\_\+\+LIMITE
+\item délimiter les arbres par X1,Y1,X2,Y2 \+: -\/$>$ -\/f X1,Y1,X2,Y2
+\item considérer seulement les arbres GENRE \+: -\/$>$ -\/g GENRE
+\item limiter hauteur à HAUTEUR \+: -\/$>$ -\/h HAUTEUR
+\item donner des statisques sur le graphe \+: -\/$>$ -\/s
+\item fenêtre d\textquotesingle{}affichage graphique \+: -\/$>$ -\/w 
+\end{DoxyItemize}

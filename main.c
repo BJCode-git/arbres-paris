@@ -36,7 +36,7 @@ int main(int argc, char **argv){
 	parse_cmd(argc,argv,&options);
 	handle_data(&options,&graphe);
 	
-	if(options.action==trouve_poids_min || options.action == genere_et_trouve){
+	if( (options.action==trouve_poids_min || options.action == genere_et_trouve) && options.affichage_graphique){
 		MainWindowConstructor(&w);
 		affichage_graphique(&w,&graphe);
 		quitter_affichage(&w);
@@ -64,15 +64,36 @@ int main(int argc, char **argv){
  * 	<CODE>sudo apt install doxygen-doc doxygen </CODE>
  *
  * \section compilation_sec Options de compilations et make
- *ziuegfeziu 
- *
- 
+ * 
+ * - <CODE>make </CODE> : Génère le programme avec le nom "exe" ainsi que la documentation.
+ * - <CODE>make all </CODE> : Génère le programme avec le nom "exe" ainsi que la documentation.
+ * - <CODE>make exe </CODE> : Génère le programme avec le nom "exe".
+ * - <CODE>make BIN="nom_programme" nom_programme </CODE> : Génère le programme avec le nom "nom_programme".
+ * - <CODE>make docs </CODE> : Génère la documentation.
+ * 
+ * - <CODE>make clean_docs </CODE> : Supprime la documentation générée.
+ * - <CODE>make clean </CODE> : Supprime les fichiers objet ainsi que le programme "exe".
+ * - <CODE>make clean BIN="nom_programme" nom_programme  </CODE> : Supprime les fichiers objet ainsi que le programme "nom_programme".
+ * - <CODE>make clean_data </CODE> : Supprime les données générées par le programme.
+ * - <CODE>make clean_all </CODE> : Supprime la documentation, les données générées et le programme "exe".
  *
  * 
- * \subsection running Running the program	
- * In a command window, etc etc...
+ * \subsection Utilisation du programme
+ * 
+ * - exemple minimal : <CODE> ./exe g -i arbres.csv  </CODE>
+ * - actions : 
+ *            * g (génère le fichier binaire) <br>
+ *            * t (trouve l'arbre couvrant à partir du fichier binaire) <br>
+ *            * b (génère le fichier binaire et trouve l'arbre couvrant) <br>
+ * - fichier de données : -> -i FILE 
+ * - sauver fichier binaire OUTPUT_FILE : -> -o OUTPUT_FILE 
+ * - sauver arbre couvrant dans FILE : -> -t FILE 
+ * - limiter distance des liens max à D_LIMITE : -> -l D_LIMITE 
+ * - délimiter les arbres par X1,Y1,X2,Y2 : -> -f X1,Y1,X2,Y2 
+ * - considérer seulement les arbres GENRE : -> -g GENRE 
+ * - limiter hauteur à HAUTEUR : -> -h HAUTEUR 
+ * - donner des statisques sur le graphe : -> -s 
+ * - fenêtre d'affichage graphique : -> -w
  *
  * \tableofcontents
  */
-
-//\tableofcontents

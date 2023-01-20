@@ -29,12 +29,13 @@ void clean_exit_on_sig(int signum, Options *o,Graphe *G){
 	
 	/** 
 	 * Permet de rétablir l'affichage par défaut dans la console si jamais 
-	 * une interruption survient lors des algorithmes ou un barre de progression est affichée.
+	 * une interruption survient lors des algorithmes où une barre de progression est affichée.
 	*/
 	printf("\033[0;0m");
-	fprintf(stderr,"\033[0;0m");
-	fprintf(stderr,"\n Interruption programme : %s \n",strsignal(signum));
-	fprintf(stderr,"\n \t  Arbre couvrant := nb_arbres_traites : %lu | indice_arbre_traite : %lu \n",nb_arbres_traites, indice_arbre_traite);
+	
+	afficher_avertissement("Interruption programme : %s",strsignal(signum));
+	afficher_avertissement("Arbre couvrant := nombre d'arbres traités : %lu | indice dernier arbre traité : %lu",nb_arbres_traites, indice_arbre_traite);
+	
 	safe_exit(1,o,G);
 }
 
@@ -72,11 +73,11 @@ void handle_data(Options *o,Graphe *G){
 			//arbre_couvrant(G);
 			int connexe = -1;
 			connexe = arbre_couvrant_heavy_memory(G,o->distance_limite);
-			printf("arbre couvrant-> ok\n");
+			printf("Arbre couvrant-> ok\n");
 
 			
 			if(connexe==-1){
-				fprintf(stderr,"Problème lors du calcul de l'arbre couvrant \n");
+				afficher_erreur("Problème lors du calcul de l'arbre couvrant");
 				clean_exit_on_sig(SIGINT,o,G);
 			}
 			else{
@@ -91,6 +92,9 @@ void handle_data(Options *o,Graphe *G){
 					if(est_connexe(G)) printf("G est connexe \n");
 					else{
 						printf("G n'est pas connexe \n");
+						o->afficher_statistiques = true;
+						// petite technique pour que dans save result on n'écrase pas le fichier existant
+						// car extrait_plus_grande_composante_connexe  va écrire dedans.
 						extrait_plus_grande_composante_connexe(G,o);
 					}
 				}
@@ -231,7 +235,7 @@ void parse_csv(Options *o){
 	//fprintf(stdout,"Memory = %lu \n",memory);
 
 	if(error_occured){
-		fprintf(stderr,"Erreur lors de la lecture du fichier, l'intégrité a été compromise à l'étape : %i, à la ligne : %i \n", pas_ok_etape,counter_l);
+		afficher_erreur("Erreur lors de la lecture du fichier, l'intégrité a été compromise à l'étape : %i, à la ligne : %i \n", pas_ok_etape,counter_l);
 		safe_exit(1,o,NULL);
 	}
 
@@ -248,7 +252,7 @@ int load_arbre_bis(FILE *f, Arbre *a){
 	
 	size_t i=0;
 	size_t limite_char=60;
-	char temp[limite_char];
+	char temp[limite_char+1];
 	char c='\0';
 
 	FREAD( &(a->idbase),sizeof(a->idbase),1,f)
@@ -313,7 +317,7 @@ void load_data(Options *o, Graphe *G){
 	else
 		o->f = fopen(o->fichier_binaire_sauvegarde,"rb");
 	if(o->f==NULL){
-		fprintf(stderr,"\n Impossible d'ouvrir le fichier ! \n");
+		afficher_erreur("Impossible d'ouvrir le fichier !");
 		safe_exit(1,o,G);
 	}
 
@@ -338,7 +342,7 @@ void load_data(Options *o, Graphe *G){
 		
 		if(match_options(a,o)){
 			//printf("\t match -> ajout ... \n");
-			if(ajout_Arbre_Graphe(G,a)==NULL) fprintf(stderr,"\t Problème lors de l'ajout d'un arbre \n");
+			if(ajout_Arbre_Graphe(G,a)==NULL) afficher_avertissement("Problème lors de l'ajout d'un arbre");
 			
 		}
 		else{
@@ -368,9 +372,9 @@ void save_result(Options *o,Graphe *G){
 	if(o->afficher_statistiques)
 		o->f = fopen(o->fichier_sauvegarde_resultats,"a");
 	else
-		o->f = fopen(o->fichier_sauvegarde_resultats,"a");
+		o->f = fopen(o->fichier_sauvegarde_resultats,"w");
 	if(o->f==NULL){
-		fprintf(stderr,"\n Impossible d'ouvrir le fichier ! \n");
+		afficher_erreur("Impossible d'ouvrir le fichier !");
 		safe_exit(1,o,G);
 	}
 
@@ -382,10 +386,12 @@ void save_result(Options *o,Graphe *G){
 
 void save_stats(Options *o,Graphe *G){
 
-	o->f = fopen(o->fichier_sauvegarde_resultats,"a");
+	o->f = fopen(o->fichier_sauvegarde_resultats,"w");
 	if(o->f==NULL){
-		fprintf(stderr,"\n Impossible d'ouvrir le fichier %s ! \n",o->fichier_sauvegarde_resultats);
+		
+		afficher_avertissement("Impossible d'ouvrir le fichier %s !",o->fichier_sauvegarde_resultats);
 		return;
+
 	}
 
 	float deg=0.0,d=0.0;

@@ -1,11 +1,11 @@
-LIBS=-lm #-lSDL2
+LIBS=-lm  #-lSDL2
 CC=gcc
 LD=gcc
 BIN = exe
 SRCS=$(wildcard src/*.c)
 SRC_FILES:= $(filter-out src/liste_mot.c, $(SRC_FILES))
 OBJS = $(SRCS:src/%.c=object/%.o)
-CFLAGS = -W -Wall  -Wno-implicit-fallthrough -Wunused-result -O #-Werror
+CFLAGS = -W -Wall -Wno-implicit-fallthrough -Wunused-result -O3 #-Werror
 
 all: $(BIN)
 	doxygen Doxyfile
@@ -30,7 +30,7 @@ clean_data:
 	rm -f data/*
 
 clean_all:
-	rm -f exe *.o object/*.o *.out data/* doc/*
+	rm -f $(BIN) *.o object/*.o *.out data/* doc/*
 
 # CFLAGS= -g -Wall -Werror
 # liste_mot.o: 

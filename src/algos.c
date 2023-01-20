@@ -50,12 +50,12 @@ float distance(Point *a, Point *b){
 int arbre_couvrant_heavy_memory(Graphe *G, double longueur_max){
 
 	if(G==NULL){
-		fprintf(stderr,"!! Problème rencontré : Graphe NULL !!\n");
+		afficher_erreur("!! Problème rencontré : Graphe NULL !!");
 		return -1;
 	}
 
 	if(G->n_sommets==0){
-		fprintf(stderr,"!! Problème rencontré : Graphe vide !!\n");
+		afficher_erreur("!! Problème rencontré : Graphe vide !!");
 		return -1;
 	}
 
@@ -350,10 +350,15 @@ int extrait_plus_grande_composante_connexe(Graphe *G,Options *o){
 
 	}
 
-	if(is_signal_blocked(SIGINT)){
-		o->f = fopen(o->fichier_sauvegarde_resultats,"a");
+	if(!is_signal_blocked(SIGINT)){
+		
+		if(o->afficher_statistiques)
+			o->f = fopen(o->fichier_sauvegarde_resultats,"a");
+		else
+			o->f = fopen(o->fichier_sauvegarde_resultats,"w");
+
 		if(o->f==NULL){
-			fprintf(stderr,"\n Impossible de sauvegarder les données sur les composantes connexes! \n");
+			afficher_erreur("Impossible de sauvegarder les données sur les composantes connexes!");
 			return -1;
 		}
 
@@ -432,85 +437,3 @@ float degre_moyen(Graphe *G){
 
 }
 
-
-/*
-
-//non fonctionnel en l'état
-void arbre_couvrant(Graphe *G,__attribute_maybe_unused__ double longueur_max){
-
-	if(G->n_arcs!=0)
-		G->n_arcs=0;
-
-	
-	
-	if(G==NULL){
-		fprintf(stderr,"!! Problème rencontré : Graphe NULL !!\n");
-		return;
-	}
-
-	if(G->n_sommets==0){
-		fprintf(stderr,"!! Problème rencontré : Graphe vide !!\n");
-		return;
-	}
-	printf("""\t Calcul arbre couvrant, caractéristiques graphes : \n \
-			   \t  n_sommets -> %lu | n_allocated : %lu \n \
-			   \t  n_arcs -> %lu | n_allocated : %lu \n""", G->n_sommets, G->n_sommets_allocated, G->n_arcs, G->n_arcs_allocated);
-	
-	
-
-	size_t index_u=0,index_v=1;
-	double poids_min;
-	double second_poids_min=FLT_MAX;
-	//size_t index_u_second_min;
-	size_t index_v_second_min=0;
-
-	for(size_t i=0;i<G->n_sommets-1 ;i++){
-
-		poids_min = second_poids_min;
-		second_poids_min = FLT_MAX;
-
-		index_v = index_v_second_min;
-		
-		index_v_second_min = i+2;
-		
-		// recherche des distances min
-		for(size_t j=i+1;j<G->n_sommets;j++){
-			
-			double d = distance(&G->S[i].position,&G->S[j].position);
-			
-			if(d < second_poids_min && d>= poids_min && i != index_v){
-				second_poids_min = d;
-				index_second_min = j;
-				
-			
-			if(d < poids_min){
-				poids_min = d;
-				index_u = i;
-				index_v = j;
-				
-			}
-			
-		}
-		
-		index_v_second_min = i+1==index_v_second_min ? index_v : index_v_second_min;
-
-		Arbre_Algos temp=G->S[i+1];
-		G->S[i+1]= G->S[index_v];
-		G->S[index_v]=temp;
-
-		ajout_Arc_Graphe(G,index_u,i+1);
-
-		index_u = i;
-
-		indice_arbre_traite = i;
-		nb_arbres_traites++;
-		loadingBar((float) nb_arbres_traites/G->n_sommets);
-	}
-	loadingBar(1.0);
-	printf("\033[0;0m");
-	printf("\n\n");
-	
-}
-
-
-*/

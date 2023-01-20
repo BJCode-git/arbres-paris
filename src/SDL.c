@@ -1,6 +1,6 @@
 #include "../include/SDL.h" 
-#define FAILURE (a) fprintf(stderr,a); return;
-#define SDL_ERROR(widget) {fprintf(stderr, "Erreur SDL_Init : %s",SDL_GetError()); quitter_affichage(widget); return;}
+//#define FAILURE (a) fprintf(stderr,a); return;
+#define SDL_ERROR(widget) {afficher_erreur("Erreur SDL_Init : %s",SDL_GetError()); quitter_affichage(widget); return;}
 //#define WIN_WIDTH 1400
 //#define WIN_HEIGHT 1000
 
@@ -78,7 +78,7 @@ void renderEdges(MainWindow *widget, Graphe *G){
 void AdaptWindowToScreenAvalaibleSize(MainWindow *widget){
 	SDL_DisplayMode dm;
 	if (SDL_GetDesktopDisplayMode(0, &dm) != 0){
-		fprintf(stderr,"SDL_GetDesktopDisplayMode failed: %s", SDL_GetError());
+		afficher_avertissement("SDL_GetDesktopDisplayMode a échoué: %s", SDL_GetError());
 		return;
 	}
 	widget->width = 0.9*dm.w;

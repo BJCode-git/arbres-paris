@@ -1,5 +1,25 @@
 #include "../include/parse_cmd.h"
 
+void afficher_erreur(char *format,...){
+	va_list args;
+  	va_start(args, format);
+
+	fprintf(stderr,"\t\033[0;31m");
+	fprintf(stderr, format,args);
+	fprintf(stderr,"\033[0m\n");
+	va_end(args);
+}
+
+void afficher_avertissement(char *format,...){
+	va_list args;
+  	va_start(args, format);
+
+	fprintf(stderr,"\t\033[0;33m");
+	fprintf(stderr, format,args);
+	fprintf(stderr,"\033[0m\n");
+	va_end(args);
+}
+
 void init_Options(Options *o){
 	
 	o->action=action_indefinie;
@@ -11,6 +31,7 @@ void init_Options(Options *o){
 	o->f=NULL; o->f2=NULL;
 	o->dynamically_allocated=0x0;
 	o->afficher_statistiques = false; // -s
+	o->affichage_graphique = false;
 
 	o->genre =NULL; // -g
 	o->distance_limite=__FLT_MAX__;// -l
@@ -48,10 +69,13 @@ void print_help(void){
 	sauver fichier binaire OUTPUT_FILE : -> -o OUTPUT_FILE \n\
 	sauver arbre couvrant dans FILE : -> -t FILE \n\
 	limiter distance des liens max à D_LIMITE : -> -l D_LIMITE \n\
+	limiter le nombre d'arbres à prendre en compte : -> -n N_LIMITE \n\
 	délimiter les arbres par X1,Y1,X2,Y2 : -> -f X1,Y1,X2,Y2 \n\
 	considérer seulement les arbres GENRE : -> -g GENRE \n\
 	limiter hauteur à HAUTEUR : -> -h HAUTEUR \n\
-	donner des statisques sur le graphe : -> -s \n""");
+	donner des statisques sur le graphe : -> -s \n\
+	fenêtre d'affichage graphique : -> -w \n\
+	""");
 
 	exit(EXIT_SUCCESS);
 }
@@ -85,7 +109,7 @@ void parse_cmd(int argc, char **argv,Options *o){
 
 	while (true){
 
-		int c = getopt_long(argc, argv, "-i:n:o:t:g:l:sh:f:", long_options, &option_index);
+		int c = getopt_long(argc, argv, "-i:n:o:t:g:l:wsh:f:", long_options, &option_index);
 		if (c == -1)
 			break;
 
@@ -168,6 +192,10 @@ void parse_cmd(int argc, char **argv,Options *o){
 				o->afficher_statistiques = true;
 			break;
 
+			case 'w': // fenêtre graphique
+				o->affichage_graphique = true;
+			break;
+
 			case 'h': //hauteur
 				//char * endPtr;
 				unsigned char valueh = (unsigned char) strtol( optarg, &endPtr,10); 
@@ -226,8 +254,8 @@ void parse_cmd(int argc, char **argv,Options *o){
 		}
 	}
 	if(o->action==action_indefinie || o->base_de_donnees==NULL){
-		fprintf(stderr,"Veuillez indiquer une action et un fichier à exploiter ! \n");
 		print_help();
+		afficher_erreur("\n Veuillez indiquer une action et un fichier à exploiter ! \n");
 	}
 
 	if(o->base_de_donnees!=NULL && o->fichier_binaire_sauvegarde==NULL && o->action!=trouve_poids_min){

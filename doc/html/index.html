@@ -116,7 +116,7 @@ $(document).ready(function(){initNavTree('index.html',''); initResizable(); });
 <div class="toc"><h3>Table des matières</h3>
 <ul><li class="level1"><a href="#presentation_sec">Présentation du programme</a></li>
 <li class="level1"><a href="#requis_sec">Outils requis</a></li>
-<li class="level1"><a href="#compilation_sec">Options de compilations et make</a><ul><li class="level2"><a href="#running">Running the program    &lt;br&gt;</a></li>
+<li class="level1"><a href="#compilation_sec">Options de compilations et make</a><ul><li class="level2"><a href="#Utilisation">du programme</a></li>
 </ul>
 </li>
 </ul>
@@ -132,10 +132,41 @@ Outils requis</h1>
 </ul>
 <h1><a class="anchor" id="compilation_sec"></a>
 Options de compilations et make</h1>
-<p>ziuegfeziu</p>
-<h2><a class="anchor" id="running"></a>
-Running the program    &lt;br&gt;</h2>
-<p>In a command window, etc etc... </p>
+<ul>
+<li><code>make </code> : Génère le programme avec le nom "exe" ainsi que la documentation.</li>
+<li><code>make all </code> : Génère le programme avec le nom "exe" ainsi que la documentation.</li>
+<li><code>make exe </code> : Génère le programme avec le nom "exe".</li>
+<li><code>make BIN="nom_programme" nom_programme </code> : Génère le programme avec le nom "nom_programme".</li>
+<li><code>make docs </code> : Génère la documentation.</li>
+<li><code>make clean_docs </code> : Supprime la documentation générée.</li>
+<li><code>make clean </code> : Supprime les fichiers objet ainsi que le programme "exe".</li>
+<li><code>make clean BIN="nom_programme" nom_programme </code> : Supprime les fichiers objet ainsi que le programme "nom_programme".</li>
+<li><code>make clean_data </code> : Supprime les données générées par le programme.</li>
+<li><code>make clean_all </code> : Supprime la documentation, les données générées et le programme "exe".</li>
+</ul>
+<h2><a class="anchor" id="Utilisation"></a>
+du programme</h2>
+<ul>
+<li>exemple minimal : <code> ./exe g -i arbres.csv </code></li>
+<li>actions :<ul>
+<li>g (génère le fichier binaire) <br  />
+</li>
+<li>t (trouve l'arbre couvrant à partir du fichier binaire) <br  />
+</li>
+<li>b (génère le fichier binaire et trouve l'arbre couvrant) <br  />
+</li>
+</ul>
+</li>
+<li>fichier de données : -&gt; -i FILE</li>
+<li>sauver fichier binaire OUTPUT_FILE : -&gt; -o OUTPUT_FILE</li>
+<li>sauver arbre couvrant dans FILE : -&gt; -t FILE</li>
+<li>limiter distance des liens max à D_LIMITE : -&gt; -l D_LIMITE</li>
+<li>délimiter les arbres par X1,Y1,X2,Y2 : -&gt; -f X1,Y1,X2,Y2</li>
+<li>considérer seulement les arbres GENRE : -&gt; -g GENRE</li>
+<li>limiter hauteur à HAUTEUR : -&gt; -h HAUTEUR</li>
+<li>donner des statisques sur le graphe : -&gt; -s</li>
+<li>fenêtre d'affichage graphique : -&gt; -w </li>
+</ul>
 </div></div><!-- PageDoc -->
 </div><!-- contents -->
 </div><!-- doc-content -->

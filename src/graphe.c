@@ -51,7 +51,7 @@ Arbre_Algos* ajout_Arbre_Graphe(Graphe *G,Arbre *a){
 				G->n_sommets_allocated=n_allocated + 1;
 
 				if(temp ==NULL){
-					fprintf(stderr,"Impossible de prendre plus d'arbres en compte dans la résolution");
+					afficher_erreur("Impossible de prendre plus d'arbres en compte dans la résolution");
 					return NULL;
 				}
 			}
@@ -96,7 +96,7 @@ Arc* ajout_Arc_Graphe(Graphe *G,size_t u,size_t v){
 
 				if(temp == NULL){
 
-					fprintf(stderr,"Impossible d'ajouter plus d'arcs pour la résolution");
+					afficher_erreur("Impossible d'ajouter plus d'arcs pour la résolution");
 					return NULL;
 
 				}
@@ -152,7 +152,7 @@ void shrink_to_fit_sommets(Graphe *G){
 			G->n_sommets_allocated = G->n_sommets;
 		}
 		else
-			fprintf(stderr,"Edges shrink failed \n"); 
+			afficher_avertissement("Edges shrink failed \n"); 
 	}
 }
 
@@ -164,7 +164,7 @@ void shrink_to_fit_arcs(Graphe *G){
 			G->n_arcs_allocated = G->n_sommets;
 		}
 		else
-			fprintf(stderr,"Vertices shrink failed \n"); 
+			afficher_avertissement("Vertices shrink failed"); 
 	}
 }
 
@@ -176,14 +176,14 @@ void shrink_to_fit(Graphe *G){
 void fprint_Graphe(FILE *f,Graphe *G){
 
 
-	fprintf(f," Nb Sommets : %lu || Nb allocated : %lu \n",G->n_sommets,G->n_sommets_allocated);
-	fprintf(f,"Sommets : \n");
+	fprintf(f,"Nombre de sommets : %lu  \n",G->n_sommets);
+	fprintf(f,"***** Sommets *****\n");
 	for(size_t i=0; i<G->n_sommets;i++){
 		fprintf(f,"\t Arbre n°%i, position : (%lf ; %lf) \n",G->S[i].idbase,G->S[i].position.x,G->S[i].position.y);
 	}
 
-	fprintf(f," Nb arcs : %lu || Nb allocated : %lu \n",G->n_arcs,G->n_arcs_allocated);
-	fprintf(f,"Arcs : \n");
+	fprintf(f,"\n\nNombre d'arcs : %lu \n",G->n_arcs);
+	fprintf(f,"***** Arcs ***** \n");
 	for(size_t i=0; i<G->n_arcs;i++){
 		fprintf(f,"\t ( n°%i ; n°%i ) \n",G->S[G->A[i].g].idbase, G->S[G->A[i].d].idbase);
 	}
