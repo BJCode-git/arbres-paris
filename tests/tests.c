@@ -179,7 +179,7 @@ void test_arbre_couvrant(){
 	Options o;
 	init_Options(&o);
 	o.afficher_statistiques = true;
-	o.fichier_sauvegarde_resultats = "test-4/resultats.txt";
+	o.fichier_sauvegarde_resultats = "test-5/resultats.txt";
 
 	arbre_couvrant_heavy_memory(&G1,o.distance_limite);
 	arbre_couvrant_heavy_memory(&G2,o.distance_limite);

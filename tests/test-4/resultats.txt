@@ -1,0 +1,72 @@
+***** Composantes Connexes *****
+	Nombre de composantes connexes : 5 
+	Population dans la plus grande composante : 1 
+	 Population dans la composante 1: 1 
+	 Population dans la composante 2: 1 
+	 Population dans la composante 3: 1 
+	 Population dans la composante 4: 1 
+	 Population dans la composante 5: 1 
+*******************************
+***** Composantes Connexes *****
+	Nombre de composantes connexes : 5 
+	Population dans la plus grande composante : 1 
+	 Population dans la composante 1: 1 
+	 Population dans la composante 2: 1 
+	 Population dans la composante 3: 1 
+	 Population dans la composante 4: 1 
+	 Population dans la composante 5: 1 
+*******************************
+***** Composantes Connexes *****
+	Nombre de composantes connexes : 5 
+	Population dans la plus grande composante : 1 
+	 Population dans la composante 1: 1 
+	 Population dans la composante 2: 1 
+	 Population dans la composante 3: 1 
+	 Population dans la composante 4: 1 
+	 Population dans la composante 5: 1 
+*******************************
+Nombre de sommets : 5  
+***** Sommets *****
+	 Arbre n°0, position : (0.000000 ; 0.000000) 
+	 Arbre n°1, position : (1.000000 ; 0.000000) 
+	 Arbre n°2, position : (1.000000 ; 1.000000) 
+	 Arbre n°3, position : (2.000000 ; 0.000000) 
+	 Arbre n°4, position : (2.000000 ; 1.000000) 
+
+
+Nombre d'arcs : 4 
+***** Arcs ***** 
+	 ( n°0 ; n°1 ) 
+	 ( n°1 ; n°2 ) 
+	 ( n°2 ; n°3 ) 
+	 ( n°3 ; n°4 ) 
+Nombre de sommets : 5  
+***** Sommets *****
+	 Arbre n°0, position : (0.000000 ; 0.000000) 
+	 Arbre n°1, position : (1.000000 ; 0.000000) 
+	 Arbre n°2, position : (1.000000 ; 1.000000) 
+	 Arbre n°3, position : (2.000000 ; 0.000000) 
+	 Arbre n°4, position : (2.000000 ; 1.000000) 
+
+
+Nombre d'arcs : 4 
+***** Arcs ***** 
+	 ( n°0 ; n°1 ) 
+	 ( n°1 ; n°2 ) 
+	 ( n°2 ; n°3 ) 
+	 ( n°3 ; n°4 ) 
+Nombre de sommets : 5  
+***** Sommets *****
+	 Arbre n°0, position : (0.000000 ; 0.000000) 
+	 Arbre n°1, position : (1.000000 ; 0.000000) 
+	 Arbre n°2, position : (1.000000 ; 1.000000) 
+	 Arbre n°3, position : (2.000000 ; 0.000000) 
+	 Arbre n°4, position : (2.000000 ; 1.000000) 
+
+
+Nombre d'arcs : 4 
+***** Arcs ***** 
+	 ( n°0 ; n°1 ) 
+	 ( n°1 ; n°2 ) 
+	 ( n°2 ; n°3 ) 
+	 ( n°3 ; n°4 ) 
